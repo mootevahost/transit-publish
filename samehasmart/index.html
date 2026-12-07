@@ -37,24 +37,23 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
 #main.winter-main:not([data-uncovering]):not([data-revealed]){visibility:hidden}
 @font-face{font-family:CoverPlayball;src:url("./cover-playball-2.woff") format("woff");font-display:swap}
 .sameha-cover-wrap{container-type:inline-size;display:flow-root;direction:ltr;width:100%}
-.sameha-cover-anchor{position:relative;min-block-size:77cqw;padding-block-end:2.5cqw;isolation:isolate}
-.sameha-cover-panel{position:relative;aspect-ratio:851/376;overflow:hidden;background:#4e0e16}
+.sameha-cover-anchor{position:relative;display:flex;flex-direction:column;min-block-size:83cqw;padding-block-end:2.5cqw;isolation:isolate}
+.sameha-cover-panel{position:relative;flex:none;aspect-ratio:851/376;overflow:hidden;background:#4e0e16}
 .sameha-cover-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .sameha-cover-panel::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 58% 43%,transparent 20%,#39070a36 88%);pointer-events:none}
-.sameha-cover-copy{position:absolute;z-index:1;left:38%;right:3%;top:8%;bottom:8%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.1cqw;color:#fff0cf;text-align:center;white-space:nowrap;line-height:1.1;text-shadow:0 1px 3px #310406}
+.sameha-cover-copy{position:absolute;z-index:1;left:41%;right:3%;top:8%;bottom:8%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.1cqw;color:#fff0cf;text-align:center;white-space:nowrap;line-height:1.1;text-shadow:0 1px 3px #310406}
 .sameha-cover-logo{display:block;width:15cqw;height:6.6cqw;object-fit:contain;filter:brightness(0) invert(95%) sepia(25%) saturate(750%) hue-rotate(310deg)}
 .sameha-cover-edition{font-size:2.16cqw;letter-spacing:.17cqw;color:#ffdea0;font-weight:700}
-.sameha-cover-headline{margin:0;color:#ffdf9b;font:400 8.05cqw/.99 CoverPlayball,Georgia,serif}
+.sameha-cover-headline{margin:0;color:#ffdf9b;font:400 7.7cqw/.99 CoverPlayball,Georgia,serif}
 .sameha-cover-tag{margin:0;font-size:2.48cqw;font-weight:700}
 .sameha-cover-details{display:flex;align-items:center;gap:1.05cqw;border:1px solid #b98448a8;border-radius:1cqw;padding:1.45cqw 1.75cqw;background:#2c080bcc;font-size:2.4cqw;font-weight:700;color:#ffe1a5}
 .sameha-cover-details span+span{border-inline-start:1px solid #dbac7791;padding-inline-start:1.05cqw}
-#main.winter-main .sameha-cover-sellers{position:relative;margin:2.6cqw 3% 0 38.5%;padding:1.7cqw 1.55cqw 1.1cqw}
-#main.winter-main .sameha-cover-sellers .es-vendors-head{margin-bottom:1.05cqw}
-#main.winter-main .sameha-cover-sellers #es-vendors-title{font:400 clamp(21px,6.5cqw,32px)/.96 CoverPlayball,Georgia,serif;color:#ffdf9b}
-#main.winter-main .sameha-cover-sellers #es-vendor-toggle{min-width:30px;min-height:27px}
-#main.winter-main .sameha-cover-sellers .es-vendor-strip li{flex-basis:21cqw;width:21cqw;height:clamp(38px,12.7cqw,58px)}
-#main.winter-main .sameha-cover-sellers p{font-size:clamp(9px,2.6cqw,11px);line-height:1.25}
-.sameha-cover-character{display:block;position:absolute;z-index:2;width:33%;height:auto;left:3%;top:44.183cqw;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(2px 4px 6px #17000380)}
+#main.winter-main .sameha-cover-sellers{position:relative;margin:auto 3% 0 43%;padding:1.4cqw 1.35cqw .65cqw}
+#main.winter-main .sameha-cover-sellers .es-vendors-head{justify-content:center;text-align:center;margin-bottom:.95cqw}
+#main.winter-main .sameha-cover-sellers #es-vendors-title{font:400 clamp(24px,7.7cqw,35px)/1 CoverPlayball,Georgia,serif;color:#ffdf9b}
+#main.winter-main .sameha-cover-sellers .es-vendor-strip{gap:5px;padding-block-end:2px}
+#main.winter-main .sameha-cover-sellers .es-vendor-strip li{flex-basis:19cqw;width:19cqw;height:clamp(30px,9cqw,44px);padding:3px;font-size:clamp(8px,2.24cqw,10px)}
+.sameha-cover-character{display:block;position:absolute;z-index:2;width:39%;height:auto;left:2%;bottom:2.5cqw;pointer-events:none;filter:drop-shadow(2px 4px 6px #17000380)}
 </style><style>
 #snow-accents{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .winter-crystal{position:absolute;display:block;width:var(--flake-size);height:var(--flake-size);color:#fff8e9;filter:drop-shadow(0 0 4px #ffffff79);opacity:0;animation:crystal-drift 3.4s ease-out both}
@@ -88,7 +87,7 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
 #main.winter-main .hero .gift-curtain:focus-visible{outline:2px solid #ffe5a7}
 @media(prefers-reduced-motion:reduce){.gift-curtain :is(.curtain-left,.curtain-right){transition:none;translate:none!important}}
 </style>
-<link rel="stylesheet" href="./gift-wheel/style.css?v=gold-greeting-shot"><script type="module" src="./gift-wheel/game.mjs?v=sequential-exit-audio-1"></script><link rel="stylesheet" href="./esqat/layout.css"><link rel="stylesheet" href="./esqat/footer.css"><script type="module" src="./esqat/layout.mjs"></script><style id="phone-width-layout">
+<link rel="stylesheet" href="./gift-wheel/style.css?v=gold-greeting-shot"><script type="module" src="./gift-wheel/game.mjs?v=sequential-exit-audio-1"></script><link rel="stylesheet" href="./esqat/layout.css"><link rel="stylesheet" href="./esqat/footer.css"><script type="module" src="./esqat/layout.mjs?v=compact-sellers-1"></script><style id="phone-width-layout">
 :root{--esqat-phone-width:430px}
 .gg-zoom-frame{position:fixed;inset:0;z-index:2147483000;pointer-events:none;clip-path:inset(0)}
 @media(min-width:431px){
@@ -121,11 +120,10 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
    </section>
    <img class="sameha-cover-character" src="./sameha-cover-character.webp" loading="eager" alt="">
  <section class="es-vendors sameha-cover-sellers" aria-labelledby="es-vendors-title">
-  <div class="es-vendors-head"><h2 id="es-vendors-title" lang="en" dir="ltr">Sellers</h2><button type="button" id="es-vendor-toggle" aria-pressed="false" aria-label="وقف اللف التلقائي">Ⅱ</button></div>
+  <div class="es-vendors-head"><h2 id="es-vendors-title" lang="en" dir="ltr">Sellers</h2></div>
   <div id="es-vendor-scroll" class="es-vendor-scroll" tabindex="0" aria-label="اسحب عشان تشوف باقي البائعين" dir="ltr">
    <ul id="es-vendor-strip" class="es-vendor-strip"></ul>
   </div>
-  <p>مساحة لوجوهات البائعين، لحد ما توصل الملفات.</p>
  </section>
   </div>
  </div>

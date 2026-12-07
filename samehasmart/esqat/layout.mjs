@@ -31,7 +31,7 @@ for(const platform of social){
 for(const b of document.querySelectorAll('[data-es-info]'))b.addEventListener('click',()=>{
  const modal=one(b.dataset.esInfo);if(b.dataset.esChannel)one('es-contact-title').textContent=b.dataset.esChannel;modal.showModal();
 });
-const strip=one('es-vendor-strip'), scroll=one('es-vendor-scroll'), control=one('es-vendor-toggle');
+const strip=one('es-vendor-strip'), scroll=one('es-vendor-scroll');
 for(let copy=0;copy<2;copy++)for(const v of vendors){
  const li=document.createElement('li');if(copy)li.setAttribute('aria-hidden','true');
  if(v.logo){const img=document.createElement('img');img.src=v.logo;img.alt=copy?'':v.name;img.loading='lazy';li.append(img)}else li.textContent=v.name;
@@ -39,11 +39,8 @@ for(let copy=0;copy<2;copy++)for(const v of vendors){
 }
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=reduce.matches, grab=false, resume=0, position=0, then=0, visible=false, mouse=false;
-function label(){
- control.setAttribute('aria-label',paused?'شغّل اللف التلقائي':'وقف اللف التلقائي');control.setAttribute('aria-pressed',String(paused));control.textContent=paused?'▶':'Ⅱ';
-}
-label();control.onclick=()=>{paused=!paused;label();};
-reduce.addEventListener('change',e=>{if(e.matches)paused=true;label()});
+
+reduce.addEventListener('change',e=>{paused=e.matches;});
 new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;},{threshold:.15}).observe(scroll);
 scroll.addEventListener('pointerdown',()=>{grab=true});
 for(const e of ['pointerup','pointercancel'])window.addEventListener(e,()=>{if(grab){grab=false;position=scroll.scrollLeft;resume=performance.now()+2800;}},{passive:true});
