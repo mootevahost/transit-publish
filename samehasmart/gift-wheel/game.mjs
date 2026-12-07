@@ -173,15 +173,25 @@ entry.addEventListener('click',()=>{
  if(!reduced())register.animate([{opacity:0},{opacity:1}],{duration:230});
  form.elements.displayName.focus({preventScroll:true});
 });
-function closePortal(){
+async function closePortal(){
+ if(!dialog.open||dialog.classList.contains('gg-exiting'))return;
+ const closed=++sceneKey, duration=reduced()?150:720;
+ dialog.style.setProperty('--gg-exit-ms',duration+'ms');
+ dialog.classList.add('gg-exiting');
+ dialog.inert=true;
+ bedReady=false;music.dataset.scene='fading';
+ if(tickGain)tickGain.gain.setTargetAtTime(0,ctx.currentTime,.07);
+ sceneVolume(0,duration);sceneVoice(0,duration);
+ window.setGiftAudioFocus?.(false);
+ // Keep the game rendered during the fade; closing a modal first cuts its top layer.
+ const fade=dialog.animate([{opacity:1},{opacity:0}],{duration,easing:'ease-in-out',fill:'forwards'});
+ await fade.finished.catch(()=>{});
+ if(closed!==sceneKey){fade.cancel();dialog.classList.remove('gg-exiting');dialog.inert=false;return;}
  santaMotion.stop();resetGreeting();
  hideGuide();interstitial.hidden=true;interstitial.classList.remove('gg-after-prize');closeCelebration();shade.hidden=true;entry.hidden=true;registering=false;stage.classList.remove('gg-approach');playMotion.forEach(a=>a.cancel());playMotion=[];
- sceneKey++;opening=false;dialog.close();dialog.classList.remove('gg-cinematic','gg-frozen','gg-locked');stage.removeAttribute('aria-busy');stage.inert=false;flight.hidden=true;board.hidden=true;register.hidden=true;freeze.hidden=true;padlock.hidden=true;padlock.disabled=false;padlock.classList.remove('gg-key-turn','gg-unlatch');startTag.setAttribute('hidden','');formStatus.textContent='';
+ opening=false;dialog.close();fade.cancel();dialog.inert=false;dialog.classList.remove('gg-exiting','gg-cinematic','gg-frozen','gg-locked');stage.removeAttribute('aria-busy');stage.inert=false;flight.hidden=true;board.hidden=true;register.hidden=true;freeze.hidden=true;padlock.hidden=true;padlock.disabled=false;padlock.classList.remove('gg-key-turn','gg-unlatch');startTag.setAttribute('hidden','');formStatus.textContent='';
  form.reset();$('play').hidden=true;card.hidden=true;status.textContent='';readyDate=null;
- bedReady=false;music.dataset.scene='fading';if(tickGain)tickGain.gain.value=0;sceneVolume(0,700);sceneVoice(0,700);
- const closed=sceneKey;
- setTimeout(()=>{if(closed!==sceneKey||opening||dialog.open)return;music.pause();laughTrack.pause();music.dataset.scene='waiting';},735);
- window.setGiftAudioFocus?.(false);
+ music.pause();laughTrack.pause();music.dataset.scene='waiting';
  portal.focus({preventScroll:true});
 }
 portal.addEventListener('pointerenter',warmFlight,{once:true,passive:true});
