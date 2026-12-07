@@ -1,0 +1,422 @@
+#main.winter-main #gifts.gift-game{margin-block:2.5rem;text-align:center;padding:clamp(16px,4vw,32px);width:min(100%,580px);border:1px solid #eeb24654;background:linear-gradient(150deg,#361217,#240608 48%,#20080e);color:#fff0da;box-shadow:0 22px 72px #17040965;border-radius:24px;scroll-margin-top:22px;font:400 1rem/1.7 Cairo,Arial,sans-serif}
+#main.winter-main #gifts .gg-kicker{font:650 .8rem/1.2 Alexandria,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ecc887;margin-bottom:.65rem}
+#main.winter-main #gifts h2{font-size:clamp(1.7rem,5vw,2.2rem);margin:0;color:#fff2de}
+#main.winter-main #gifts .gg-note{color:#efd6bf;margin:.6rem auto;max-width:30ch}
+#main.winter-main #gifts .gg-board{width:min(100%,430px);margin:.8rem auto;aspect-ratio:1;position:relative;isolation:isolate}
+#main.winter-main #gifts .gg-board svg{width:100%;height:100%;display:block;overflow:visible}
+#main.winter-main #gifts .gg-disc{transform-origin:535px 451px;transform-box:view-box;will-change:transform}
+#main.winter-main #gifts :is(.gg-form,.gg-card,.gg-actions){width:min(100%,420px);margin-inline:auto}
+#main.winter-main #gifts .gg-fields{display:grid;grid-template-columns:2fr 1fr;gap:.65rem;text-align:start}
+#main.winter-main #gifts .gg-name,#main.winter-main #gifts .gg-phone{grid-column:1/-1}
+#main.winter-main #gifts label{display:grid;gap:.35rem;color:#fff0d8;font-size:.94rem}
+#main.winter-main #gifts input{font:inherit;width:100%;min-height:44px;border:1px solid #b78956;border-radius:9px;background:#170407;color:#fff1da;padding:.55rem .8rem}
+#main.winter-main #gifts .gg-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.45rem 1.35rem;border:1px solid #eeb246;border-radius:9px;color:#241014;background:#eeb246;font:700 1rem/1.45 Cairo,Arial,sans-serif;cursor:pointer}
+#main.winter-main #gifts .gg-button:disabled{opacity:.6;cursor:not-allowed}
+#main.winter-main #gifts .gg-button:focus-visible,#main.winter-main #gifts input:focus-visible{outline:2px solid #fff1d0;outline-offset:3px}
+#main.winter-main #gifts .gg-ready{margin-top:.9rem}
+#main.winter-main #gifts .gg-cta{min-width:min(100%,220px)}
+#main.winter-main #gifts .gg-card{padding:1rem;margin:1rem auto 0;border:1px solid #eeb2467c;background:#253426;border-radius:13px}
+#main.winter-main #gifts .gg-card h3{color:#fff1d9;margin:.4rem 0}
+#main.winter-main #gifts .gg-card code{display:inline-block;font-size:1rem;background:#152218;padding:.35rem .6rem;border-radius:6px;color:#ffe1a5;user-select:all}
+#main.winter-main #gifts .gg-actions{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:.75rem}
+#main.winter-main #gifts .gg-actions .gg-button{padding-inline:.65rem;font-size:.9rem;background:transparent;color:#ffdfa4}
+#main.winter-main #gifts .gg-status{min-height:1.7em}
+#main.winter-main #gifts .gg-status:empty{min-height:0}
+#main.winter-main .gg-portal{display:inline-grid;justify-items:center;gap:6px;width:max-content;padding:7px 13px;border:0;background:transparent;text-decoration:none;color:#ffddb0;font:650 .82rem Alexandria,Arial,sans-serif}
+.gg-portal-medallion{display:block;border-radius:50%;overflow:hidden;width:clamp(66px,14vw,88px);aspect-ratio:1;box-shadow:0 0 0 1px #ffe2a85c,0 5px 24px #20020685;transition:transform .23s ease,box-shadow .23s ease}
+.gg-portal-medallion img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.13)}
+.gg-portal:hover .gg-portal-medallion,.gg-portal:focus-visible .gg-portal-medallion{transform:scale(1.08) rotate(-6deg);box-shadow:0 0 25px #ffbb5280}
+.gg-zoom-clone{position:fixed;z-index:2147483000;pointer-events:none;border-radius:50%;object-fit:cover;box-shadow:0 0 45px #efd18d69;will-change:transform}
+#main.winter-main #gifts.gift-game{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;overflow:auto;overscroll-behavior:contain;isolation:isolate;padding:max(3.75rem,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 0%,#4f2936 0%,#2b0d1b 41%,#14070e 86%)}
+#main.winter-main #gifts:not([open]){display:none}
+#main.winter-main #gifts::backdrop{background:#14060b}
+#main.winter-main #gifts .gg-stage{width:min(100%,510px);position:relative;margin:auto;z-index:2}
+#main.winter-main #gifts .gg-close,#main.winter-main #gifts .gg-sound{position:absolute;z-index:5;top:max(12px,env(safe-area-inset-top));width:44px;height:44px;color:#ffdfac;border:1px solid #ecc88772;border-radius:50%;background:#1b0719c9;font:400 1.5rem/1 Arial,sans-serif;cursor:pointer}
+#main.winter-main #gifts .gg-close{right:max(14px,env(safe-area-inset-right))}
+#main.winter-main #gifts .gg-sound{left:max(14px,env(safe-area-inset-left))}
+#main.winter-main #gifts .gg-board{width:min(85vw,38svh,405px);margin:0 auto .35rem;touch-action:none}
+#main.winter-main #gifts .gg-stage[aria-busy=true]{visibility:hidden}
+#main.winter-main #gifts .gg-flight{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 23% 20%,#826069,#322031 47%,#190b1b 87%)}
+.gg-flight::before{content:'';position:absolute;inset:0;opacity:.62;background-image:radial-gradient(1px 1px at 12% 18%,#fff7dd 94%,transparent),radial-gradient(1px 1px at 68% 48%,#fff5d2 94%,transparent),radial-gradient(2px 2px at 45% 24%,#f9deb7 57%,transparent),radial-gradient(1px 1px at 85% 33%,#ffe5be 94%,transparent),radial-gradient(1px 1px at 30% 68%,#ffedc8 94%,transparent),radial-gradient(1px 1px at 77% 82%,#ffe5be 94%,transparent);background-size:240px 270px,335px 277px,372px 229px,301px 191px,397px 360px,420px 360px}
+.gg-moon{position:absolute;display:block;top:11%;left:11%;width:clamp(62px,15vw,180px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 41% 39%,#faecd4 14%,#ffe6b6 64%,#d99c67 98%);box-shadow:0 0 45px #ffd7a979,0 0 150px #ffc58c34}
+.gg-santa{position:absolute;width:min(96vw,1100px);height:auto;left:50%;top:50%;filter:drop-shadow(0 0 10px #efa97753);will-change:transform;opacity:0;transform-origin:center}
+.gg-santa-near{animation:gg-fly-close 1.27s linear both}
+.gg-santa-far{animation:gg-fly-far 1.60s 1.23s cubic-bezier(.27,.49,.61,.92) both}
+@keyframes gg-fly-close{0%{opacity:1;transform:translate(-164%,-41%) scale(.7) rotate(-3deg)}64%{opacity:1;transform:translate(-45%,-53%) scale(1.6) rotate(-6deg)}100%{opacity:1;transform:translate(102%,-68%) scale(1.94) rotate(-7deg)}}
+@keyframes gg-fly-far{0%{opacity:0;transform:translate(32%,-50%) scale(-.70,.70) rotate(-1deg)}15%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-87%,-170%) scale(-.025,.025) rotate(19deg)}}
+#main.winter-main #gifts .gg-board.gg-arrived{animation:gg-wheel-in .9s cubic-bezier(.18,.79,.29,1) both}
+.gg-needle-art{transform-origin:539px 160px;transform-box:view-box}
+#main.winter-main #gifts .gg-cta{font:700 .97rem/1.4 Alexandria,Arial,sans-serif;letter-spacing:.03em;touch-action:manipulation}
+#main.winter-main #gifts .gg-left{font-size:.84rem;margin-top:.45rem}
+#main.winter-main #gifts .gg-card{margin-top:.45rem}
+@keyframes gg-wheel-in{from{opacity:0;transform:translateY(55vh) scale(.65)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gg-santa-near{animation:none}.gg-santa-far{animation:none;opacity:1;transform:translate(-50%,-62%) scale(.58)}#main.winter-main #gifts .gg-board.gg-arrived{animation:none}}
+
+/* Portal montage: wheel zoom under a full-frame black matte, then hard cut. */
+.gg-full-black{position:fixed;inset:0;z-index:2147483646;pointer-events:auto;background:#000}
+.gg-zoom-clone{overflow:hidden;transform-origin:center;pointer-events:none}
+.gg-zoom-clone img{display:block;width:100%;height:100%;object-fit:cover}
+#main.winter-main #gifts.gg-cinematic{background:#000}
+#main.winter-main #gifts.gg-cinematic :is(.gg-close,.gg-sound){visibility:hidden}
+#main.winter-main #gifts .gg-flight{background:radial-gradient(ellipse at 24% 17%,#463744 0%,#241729 48%,#050309 95%)}
+.gg-santa-near{animation-duration:1.29s}
+.gg-santa-far{animation:gg-fly-away 1.82s 1.18s cubic-bezier(.22,.52,.49,.97) both}
+@keyframes gg-fly-away{
+  0%{opacity:0;transform:translate(30%,-36%) scale(-.68,.68) rotate(-4deg)}
+  17%{opacity:1}
+  62%{opacity:1;transform:translate(-38%,-100%) scale(-.24,.24) rotate(15deg)}
+  100%{opacity:0;transform:translate(-72%,-255%) scale(-.019,.019) rotate(27deg)}
+}
+@media(prefers-reduced-motion:reduce){.gg-santa-far{animation:none;opacity:1;transform:translate(-50%,-62%) scale(.58)}}
+/* The main-page centering rule must not shrink this fixed full-bleed shot. */
+#main.winter-main #gifts .gg-flight{width:100vw;height:100vh;height:100dvh;max-inline-size:none;margin:0;justify-self:stretch}
+
+/* Freeze-frame registration. The wheel is already in the scene, underneath the black plate. */
+#main.winter-main #gifts .gg-stage{isolation:isolate}
+#main.winter-main #gifts .gg-board{width:min(89vw,54svh,460px);margin:.35rem auto;position:relative}
+#main.winter-main #gifts #gg-title{margin:.4rem auto .2rem}
+#main.winter-main #gifts .gg-lock{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:2;display:grid;justify-items:center;align-content:center;padding:8px;width:clamp(85px,25%,122px);min-width:70px;aspect-ratio:1;border:1px solid #efc788;border-radius:16px;background:radial-gradient(ellipse at 45% 0%,#76423c,#271323 80%);color:#ffe4a9;cursor:pointer;box-shadow:0 12px 40px #19060f,0 0 32px #ffd18737}
+#main.winter-main #gifts .gg-lock-label{font:800 1rem/1.1 Cairo,Arial,sans-serif;letter-spacing:.02em;transform:translateY(2px)}
+#main.winter-main #gifts .gg-lock svg{width:76%;height:auto;filter:drop-shadow(0 2px 4px #18030e66)}
+#main.winter-main #gifts .gg-lock svg .gg-shackle{transform-box:fill-box;transform-origin:26% 95%}
+#main.winter-main #gifts .gg-lock:hover{box-shadow:0 12px 40px #19060f,0 0 40px #ffd18768}
+#main.winter-main #gifts .gg-lock.gg-key-turn{pointer-events:none}
+#main.winter-main #gifts .gg-lock.gg-key-turn .gg-shackle{animation:gg-half-open .58s cubic-bezier(.32,.05,.38,1) forwards}
+#main.winter-main #gifts .gg-lock.gg-unlatch .gg-shackle{animation:gg-full-open .56s cubic-bezier(.23,.63,.33,1) forwards}
+#main.winter-main #gifts .gg-key-turn.gg-unlatch{opacity:0;transform:translate(-50%,-54%) scale(.86);transition:opacity .39s .24s,transform .4s .24s}
+@keyframes gg-half-open{0%{transform:rotate(0)}45%{transform:translateY(-4px) rotate(-8deg)}100%{transform:translateY(-6px) rotate(-16deg)}}
+@keyframes gg-full-open{from{transform:translateY(-6px) rotate(-16deg)}to{transform:translateY(-9px) rotate(-47deg)}}
+#main.winter-main #gifts.gg-frozen .gg-stage *{animation-play-state:paused!important}
+#main.winter-main #gifts .gg-freeze{position:fixed;inset:0;z-index:3;background:rgba(1,0,4,.84);pointer-events:none;width:100vw;height:100vh;height:100dvh;margin:0;max-inline-size:none}
+#main.winter-main #gifts .gg-register{position:fixed;inset:0;z-index:6;display:grid;align-items:center;justify-items:center;overflow:auto;padding:3.35rem 1rem 1.4rem;width:100vw;height:100vh;height:100dvh;margin:0;max-inline-size:none}
+#main.winter-main #gifts .gg-register .gg-form{padding:1rem;border:1px solid #d4a464a0;background:#24101cf8;box-shadow:0 25px 80px #030005be;border-radius:14px}
+#main.winter-main #gifts .gg-register h3{margin:0 0 .8rem;color:#ffeac7;font-size:1.35rem}
+#main.winter-main #gifts .gg-register-note{font-size:.8rem;line-height:1.45;margin:.6rem auto 0}
+#main.winter-main #gifts .gg-register #gg-register-status{font-size:.84rem;color:#ffc397;margin:.45rem 0 0}
+#main.winter-main #gifts .gg-register #gg-register-status:empty{margin:0}
+#main.winter-main #gifts.gg-frozen .gg-close{z-index:7}
+#main.winter-main #gifts.gg-frozen .gg-sound{visibility:hidden}
+#main.winter-main #gifts .gg-left{font-size:1rem;color:#ffe0ab}
+#main.winter-main #gifts .gg-card{position:relative;isolation:isolate;overflow:hidden;text-align:center;background:linear-gradient(140deg,#364435,#172b25 63%,#243e30);border-color:#e1ac6d;padding:.8rem 1rem}
+#main.winter-main #gifts .gg-card .gg-card-character{display:block;width:88px;height:120px;object-fit:contain;margin:0 auto .2rem;filter:drop-shadow(0 9px 17px #0d1d18)}
+@media(prefers-reduced-motion:reduce){#main.winter-main #gifts .gg-lock{transition:none}#main.winter-main #gifts .gg-lock .gg-shackle{animation-duration:.01ms!important}}
+#main.winter-main #gifts>.gg-freeze{z-index:4}
+.gg-santa-near{animation:gg-cartoon-pass 2.45s cubic-bezier(.25,.12,.48,.89) both}
+.gg-santa-far{animation:gg-cartoon-away 2.35s 2.22s cubic-bezier(.3,.61,.57,.92) both}
+@keyframes gg-cartoon-pass{
+  0%{opacity:1;transform:translate(-140%,-37%) scale(.58) rotate(-7deg)}
+  29%{opacity:1;transform:translate(-91%,-45%) scale(.96) rotate(-3deg)}
+  58%{opacity:1;transform:translate(-46%,-50%) scale(1.27) rotate(-1deg)}
+  100%{opacity:1;transform:translate(100%,-65%) scale(1.5) rotate(-8deg)}
+}
+@keyframes gg-cartoon-away{
+  0%{opacity:0;transform:translate(33%,-36%) scale(-.68,.68) rotate(-5deg)}
+  16%{opacity:1}
+  60%{opacity:1;transform:translate(-38%,-104%) scale(-.28,.28) rotate(13deg)}
+  100%{opacity:0;transform:translate(-70%,-238%) scale(-.025,.025) rotate(24deg)}
+}
+@media(prefers-reduced-motion:reduce){.gg-santa-near{animation:none}.gg-santa-far{animation:none;opacity:1;transform:translate(-50%,-62%) scale(.58)}}
+#main.winter-main #gifts .gg-credits{margin:1.25rem auto 0;color:#ddbca9;font-size:.74rem}
+#main.winter-main #gifts .gg-credits summary{width:max-content;margin-inline:auto;cursor:pointer}
+#main.winter-main #gifts .gg-credits a{color:#eebd82;text-decoration:underline}
+#main.winter-main #gifts:is(.gg-cinematic,.gg-frozen) .gg-credits{visibility:hidden}
+#main.winter-main #gifts .gg-card{max-width:405px;margin:1.2rem auto 0;padding:0;border:0;overflow:visible;background:none;box-shadow:none}
+#main.winter-main #gifts .gg-card-art{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 12px 30px #11070e80}
+#main.winter-main #gifts .gg-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#main.winter-main #gifts .gg-actions{display:flex;flex-direction:column;gap:1px;align-items:center;margin:.42rem auto 0}
+#main.winter-main #gifts .gg-actions button{min-height:44px;padding:0 .3rem;border:0;background:none;color:#ffe1aa;font:700 1rem Cairo,Arial,sans-serif;text-decoration:underline;text-decoration-color:#eeb2469e;text-underline-offset:.23em;cursor:pointer}
+#main.winter-main #gifts .gg-actions button:hover{color:white}
+#main.winter-main .gg-source-note{font:400 .65rem Alexandria,Arial,sans-serif;text-align:center}
+#main.winter-main .gg-source-note a{color:#c5aa9d}
+
+/* Moon-lit vector silhouettes: larger near pass, smooth parabolic retreat. */
+.gg-santa {width:min(118vw,1360px);filter:drop-shadow(-4px -2px 7px #f8d59c52)}
+.gg-santa-near{animation:gg-moon-near 2.72s cubic-bezier(.24,.31,.44,.8) both}
+.gg-santa-far{animation:gg-moon-away 2.25s 2.45s cubic-bezier(.27,.33,.44,.92) both}
+@keyframes gg-moon-near{
+ 0%{opacity:1;transform:translate(-147%,-28%) scale(.69) rotate(-8deg)}
+ 44%{opacity:1;transform:translate(-68%,-42%) scale(1.21) rotate(-4deg)}
+ 67%{opacity:1;transform:translate(-25%,-47%) scale(1.45) rotate(-3deg)}
+ 100%{opacity:1;transform:translate(106%,-62%) scale(1.58) rotate(-6deg)}
+}
+@keyframes gg-moon-away{
+ 0%{opacity:0;transform:translate(42%,-32%) scale(-.83,.83) rotate(-4deg)}
+ 18%{opacity:1}
+ 65%{opacity:.96;transform:translate(-29%,-87%) scale(-.36,.36) rotate(13deg)}
+ 100%{opacity:0;transform:translate(-67%,-170%) scale(-.032,.032) rotate(24deg)}
+}
+@media(prefers-reduced-motion:reduce){.gg-santa-near{animation:none}.gg-santa-far{animation:none;opacity:1;transform:translate(-50%,-62%) scale(.55)}}
+
+#main.winter-main #gifts .gg-register .gg-form:has(.gg-marketing-choice){width:min(100%,420px);border-radius:18px;border-color:#d7ae698d;background:linear-gradient(155deg,#321320,#21121dfc 70%);text-align:start;padding:clamp(14px,4vw,21px)}
+.gg-form-kicker{color:#f3cc88;letter-spacing:.105em;font:700 .62rem/1.5 Alexandria,Arial,sans-serif;text-align:center;margin:0 auto .35rem}
+#main.winter-main #gifts .gg-register h3{text-align:center}
+#main.winter-main .gg-marketing-choice{display:flex;align-items:flex-start;gap:.55rem;margin:.7rem 0 0;font-size:.87rem;line-height:1.45}
+#main.winter-main .gg-marketing-choice input{width:18px;height:18px;min-width:18px;margin:.1rem 0 0;accent-color:#eeb246}
+#main.winter-main .gg-marketing-choice:has(input:disabled){opacity:.65}
+#main.winter-main .gg-consent-info{font-size:.73rem;line-height:1.55;color:#f2cdb0;margin:.32rem 0 0}
+#main.winter-main #gifts .gg-register .gg-ready{display:block;margin:.8rem auto 0}
+
+#main.winter-main #gifts .gg-board .gg-lock{top:41.76%;left:49.54%}
+
+/* PSD stage: x=103/692 and y=42/1080 for the gold bubble.
+   The source intentionally crops Sameha on the left and at the bottom. */
+#main.winter-main #gifts .gg-guide-scene{position:fixed;bottom:0;left:0;right:0;z-index:4;width:min(100%,var(--esqat-phone-width),64.075dvh);aspect-ratio:692/1080;margin-inline:auto;overflow:hidden;direction:rtl;pointer-events:none;isolation:isolate}
+#main.winter-main #gifts .gg-guide-character{position:absolute;z-index:1;left:-20.52%;top:40.55%;width:92.2%;height:auto;max-width:none;filter:drop-shadow(0 6px 10px #10020948);animation:gg-guide-rise .56s cubic-bezier(.17,.74,.31,1) both}
+#main.winter-main #gifts .gg-guide-bubble-art{position:absolute;z-index:2;left:14.88%;top:3.89%;width:76.30%;height:50.55%;background:url('./guide/bubble.webp') center/100% 100% no-repeat;display:grid;place-items:center;padding:11% 9% 19% 10%;animation:gg-guide-drop .52s cubic-bezier(.19,.67,.33,1) both}
+#main.winter-main #gifts .gg-guide-speech{position:relative;min-width:0;margin:0;text-align:center;white-space:pre-line;overflow-wrap:normal;color:#fff9ed;text-shadow:0 1px 2px #5e330f;font:900 clamp(1.05rem,5.5vw,1.6rem)/1.45 Cairo,Arial,sans-serif}
+#main.winter-main #gifts .gg-guide-play{position:absolute;right:5.7%;bottom:max(5%,env(safe-area-inset-bottom));z-index:3;pointer-events:auto;min-width:95px;min-height:48px;padding:.3rem .9rem;border:1px solid #ffde93;border-radius:13px;color:#2e1218;background:#eeb246;font:900 1.23rem/1.25 Cairo,Arial,sans-serif;box-shadow:0 6px 25px #23090dbb;transition:opacity .2s}
+#main.winter-main #gifts .gg-guide-play:disabled{pointer-events:none;opacity:0}
+#main.winter-main #gifts:has(.gg-guide-scene:not([hidden])) #gg-play{visibility:hidden}
+#main.winter-main #gifts .gg-test-only{color:#d9b8a0;font-size:.7rem;margin:0 auto .25rem;text-align:center}
+@keyframes gg-guide-rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes gg-guide-drop{from{transform:translateY(-118%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){#main.winter-main #gifts .gg-guide-scene img,#main.winter-main #gifts .gg-guide-bubble-art{animation:none}#main.winter-main #gifts .gg-guide-play{transition:none}}
+
+/* Registration, original PSD interstitial, then a single camera push into play. */
+#main.winter-main #gifts .gg-board{isolation:auto}
+#main.winter-main #gifts .gg-entry-shade{position:fixed;inset:0;z-index:1;background:#01000388;pointer-events:none;animation:gg-wheel-matte .32s ease-out both;width:100%;height:100%;max-width:none;margin:0}
+#main.winter-main #gifts .gg-entry-play{position:fixed;left:50%;right:auto;bottom:max(12%,72px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;min-width:min(180px,68vw);cursor:pointer;animation:gg-wheel-matte .28s ease both}
+#main.winter-main #gifts .gg-lock{cursor:default}
+#main.winter-main #gifts .gg-interstitial{position:fixed;inset:0;z-index:5;overflow:hidden;isolation:isolate;width:100%;height:100%;max-width:none;margin:0;background:linear-gradient(180deg,#0f050b68,#170713b5);animation:gg-interstitial 3s linear both}
+#main.winter-main #gifts .gg-interstitial.gg-after-prize{pointer-events:none;background:transparent;animation:gg-interstitial 2.7s linear both}
+#main.winter-main #gifts .gg-stage{transition:transform .82s cubic-bezier(.18,.68,.33,1);transform-origin:50% 46%}
+#main.winter-main #gifts .gg-stage.gg-approach{transform:scale(1.1)}
+#main.winter-main #gifts .gg-next-hint{font:700 .91rem/1.5 Cairo,Arial,sans-serif;margin:.28rem auto 0;color:#f5d8aa}
+#main.winter-main #gifts .gg-next-hint:empty{display:none}
+#main.winter-main #gifts .gg-register .gg-marketing-choice{display:flex;align-items:center;gap:.4rem;font-size:.74rem;line-height:1.35;margin:.55rem 0 0}
+#main.winter-main #gifts .gg-register .gg-marketing-choice input{flex:0 0 16px;width:16px;height:16px;min-width:0;min-height:0;margin:0;padding:0;accent-color:#eeb246}
+#main.winter-main #gifts .gg-register .gg-fields{grid-template-columns:1fr;gap:.52rem}
+#main.winter-main #gifts .gg-close{z-index:8}
+@keyframes gg-wheel-matte{from{opacity:0}to{opacity:1}}
+@keyframes gg-interstitial{0%,88%{opacity:1}100%{opacity:0}}
+
+/* Crop the jump to the phone frame; scale the actual PSD box under the pin. */
+#main.winter-main #gifts .gg-celebrate{position:fixed;inset:0;z-index:6;isolation:isolate;overflow:auto;overscroll-behavior:contain;display:grid;place-items:center;width:min(100%,var(--esqat-phone-width));height:100%;max-width:none;margin:0 auto;padding:54px 15px 19px;background:radial-gradient(ellipse at 50% 38%,#56303c 0%,#29121ef5 57%,#170912fa 87%);animation:gg-wheel-matte .45s ease both}
+#main.winter-main #gifts .gg-winning-box{position:absolute;inset:0;margin:auto;width:min(96%,65dvh);max-width:none;height:auto;z-index:2;filter:drop-shadow(0 26px 26px #060006a0);pointer-events:none}
+#main.winter-main #gifts .gg-ribbons{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4;max-width:none;margin:0}
+#main.winter-main #gifts .gg-ribbons i{position:absolute;display:block;left:var(--x);top:-50px;width:var(--w);height:27px;border-radius:44% 35% 52% 18%;background:linear-gradient(100deg,hsl(var(--hue) 82% 48%),hsl(var(--hue) 88% 73%),hsl(var(--hue) 77% 34%));animation:gg-ribbon var(--speed) var(--delay) cubic-bezier(.17,.36,.69,.92) both}
+@keyframes gg-ribbon{
+ 0%{transform:translate3d(0,-12px,0) rotate(-42deg) rotateY(8deg);opacity:0}
+ 12%{opacity:.98}
+ 45%{transform:translate3d(var(--drift),43dvh,0) rotate(78deg) rotateY(200deg)}
+ 100%{transform:translate3d(calc(var(--drift)*-.65),111dvh,0) rotate(305deg) rotateY(775deg);opacity:.36}
+}
+#main.winter-main #gifts .gg-winner{position:relative;z-index:3;width:min(100%,390px);margin:auto;animation:gg-wheel-matte .28s ease both}
+#main.winter-main #gifts .gg-congrats{display:flex;align-items:center;flex-direction:row-reverse;gap:8px;justify-content:center;min-height:clamp(95px,23dvh,197px)}
+#main.winter-main #gifts .gg-winner-character{height:clamp(95px,23dvh,197px);width:48%;object-fit:contain;object-position:bottom;animation:gg-guide-rise .59s cubic-bezier(.2,.66,.35,1) both;filter:drop-shadow(0 8px 12px #0e040c6b)}
+#main.winter-main #gifts #gg-congrats-copy{font:900 clamp(.95rem,4.9vw,1.36rem)/1.45 Cairo,Arial,sans-serif;color:#ffe5ac;max-width:53%;margin:0;text-wrap:balance}
+#main.winter-main #gifts .gg-celebrate .gg-card{background:transparent;border:0;padding:0;margin:.24rem auto 0;overflow:visible}
+#main.winter-main #gifts .gg-celebrate .gg-card-art{animation:gg-wheel-matte .32s ease both;max-height:34dvh;object-fit:contain}
+#main.winter-main #gifts .gg-another{font-size:.82rem;min-height:42px;margin-top:.42rem;background:transparent;color:#ffe4ac;border-color:#c09252}
+@media(prefers-reduced-motion:reduce){#main.winter-main #gifts :is(.gg-stage,.gg-winner-character,.gg-entry-play,.gg-celebrate,.gg-card-art,.gg-interstitial,.gg-entry-shade){animation:none;transition:none}}
+@media(min-width:431px){
+ #main.winter-main #gifts :is(.gg-entry-shade,.gg-interstitial){width:min(100%,var(--esqat-phone-width));margin-inline:auto}
+}
+
+/* Show the actual PSD lettering for the first-time cue, not a font recreation. */
+#main.winter-main #gifts .gg-interstitial{
+ background:radial-gradient(ellipse at 50% 50%,#130810b8 0%,#060307ea 85%);
+ animation:gg-guide-first 6.4s linear both;
+}
+#main.winter-main #gifts .gg-interstitial.gg-after-prize{
+ background:radial-gradient(ellipse at 50% 50%,#130810b8 0%,#060307ea 85%);
+ pointer-events:auto;animation:gg-guide-next 5.8s linear both;
+}
+@keyframes gg-guide-first{0%{opacity:0}10%,88%{opacity:1}100%{opacity:0}}
+@keyframes gg-guide-next{0%{opacity:0}11%,87%{opacity:1}100%{opacity:0}}
+#main.winter-main #gifts .gg-guide-character{filter:none;animation:gg-reaction-in 1.03s cubic-bezier(.19,.61,.34,1) both}
+#main.winter-main #gifts .gg-guide-bubble-art{animation:gg-bubble-in .98s .12s cubic-bezier(.2,.64,.34,1) both}
+@keyframes gg-reaction-in{
+ from{transform:translateY(22%);opacity:0}25%{opacity:.32}to{transform:translateY(0);opacity:1}
+}
+@keyframes gg-bubble-in{
+ from{transform:translateY(-27%);opacity:0}23%{opacity:.27}to{transform:translateY(0);opacity:1}
+}
+#main.winter-main #gifts .gg-psd-lettering{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:3;max-width:none}
+#main.winter-main #gifts .gg-exact-psd .gg-psd-lettering{display:block}
+#main.winter-main #gifts .gg-exact-psd .gg-guide-speech{display:none}
+.gg-psd-line{transform-box:fill-box;transform-origin:right center;animation:gg-type-original .235s steps(11,end) calc(.94s + var(--line)*.25s) both}
+@keyframes gg-type-original{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* One registration sheet, no outer ornament; let the result card have its own beat. */
+#main.winter-main #gifts .gg-register{animation:gg-register-in .6s cubic-bezier(.23,.66,.32,1) both}
+#main.winter-main #gifts .gg-register .gg-form:has(.gg-marketing-choice){
+ width:min(100%,342px);color:#fff4de;
+ background:linear-gradient(150deg,#35222d,#1b101a 76%);
+ border:0;border-top:1px solid #bc965d9c;border-radius:8px;
+ padding:clamp(19px,5.2vw,25px);box-shadow:0 20px 55px #08030880;
+}
+#main.winter-main #gifts .gg-register h3{text-align:start;font-size:1.3rem;margin:.18rem 0 1rem}
+#main.winter-main #gifts .gg-register .gg-form-kicker{text-align:start;letter-spacing:.14em;font-size:.62rem}
+#main.winter-main #gifts .gg-register .gg-fields{gap:.76rem}
+#main.winter-main #gifts .gg-register .gg-fields label{font-size:.79rem;gap:.12rem;color:#f0dbbc}
+#main.winter-main #gifts .gg-register .gg-fields input{border:0;border-bottom:1px solid #d1ab6b62;border-radius:4px 4px 0 0;background:#07030733;padding:.32rem .55rem;min-height:38px;font-size:.91rem}
+#main.winter-main #gifts .gg-register .gg-ready{margin:1rem 0 0;width:100%;border-radius:5px}
+@keyframes gg-register-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#main.winter-main #gifts .gg-celebrate{animation:gg-wheel-matte .64s ease both;background:radial-gradient(ellipse at 50% 44%,#503342 0%,#251422f4 47%,#110911fb 84%)}
+#main.winter-main #gifts .gg-winner{animation:gg-wheel-matte .62s ease both}
+#main.winter-main #gifts .gg-winner .gg-congrats{flex-direction:column;gap:5px;min-height:0;margin-bottom:.8rem}
+#main.winter-main #gifts .gg-winner #gg-congrats-copy{max-width:100%;margin-inline:auto}
+#main.winter-main #gifts .gg-winner-character{width:min(60%,210px);height:clamp(140px,34dvh,270px);animation:gg-reaction-in .92s cubic-bezier(.19,.61,.34,1) both;transition:height .48s ease,opacity .28s ease}
+#main.winter-main #gifts .gg-winner.gg-card-beat .gg-winner-character{height:0;opacity:0}
+#main.winter-main #gifts .gg-another{opacity:0;pointer-events:none}
+#main.winter-main #gifts .gg-card-beat .gg-another{opacity:1;pointer-events:auto;transition:opacity .5s .22s}
+#main.winter-main #gifts .gg-celebrate .gg-card-art{animation:gg-register-in .7s .08s ease both;max-height:43dvh}
+@media(prefers-reduced-motion:reduce){
+ .gg-psd-line{animation:none}
+ #main.winter-main #gifts :is(.gg-register,.gg-guide-character,.gg-guide-bubble-art,.gg-interstitial,.gg-interstitial.gg-after-prize,.gg-celebrate,.gg-winner,.gg-winner-character,.gg-card-art){animation:none;transition:none}
+}
+
+#main.winter-main #gifts .gg-cta{gap:.5rem}
+#main.winter-main #gifts .gg-cta[data-locked="yes"]{background:#2a1923;border-color:#a77e54;color:#f2d3a1;opacity:1;cursor:not-allowed}
+#main.winter-main #gifts .gg-spin-lock{flex:none}
+
+/* Use the original 692 × 1080 Photoshop artboard and independent, unflattened layers. */
+#main.winter-main #gifts .gg-guide-scene .gg-guide-character,
+#main.winter-main #gifts .gg-guide-scene .gg-guide-bubble-art{
+ position:absolute;inset:auto;left:var(--psd-x);top:var(--psd-y);width:var(--psd-w);height:var(--psd-h);
+ max-width:none;max-inline-size:none;margin:0;padding:0;object-fit:fill;display:block;background:none;
+}
+#main.winter-main #gifts .gg-guide-scene .gg-psd-lettering{display:block}
+#main.winter-main #gifts .gg-interstitial,
+#main.winter-main #gifts .gg-interstitial.gg-after-prize{animation-duration:var(--message-duration,6.4s)}
+#main.winter-main #gifts .gg-guide-scene[data-guide="last"] .gg-guide-character{animation:gg-sleigh-dialogue var(--message-duration,5.8s) both}
+@keyframes gg-sleigh-dialogue{
+ 0%{transform:translateX(-105%);animation-timing-function:cubic-bezier(.16,.69,.35,1)}
+ 25%,73%{transform:translateX(0)}
+ 73%{animation-timing-function:cubic-bezier(.55,.04,.66,.62)}
+ 99%,100%{transform:translateX(85%)}
+}
+.gg-psd-line{animation-delay:calc(var(--ink-start,.94s) + var(--line)*.25s)}
+#main.winter-main #gifts .gg-guide-exit{
+ position:absolute;left:var(--psd-x);top:var(--psd-y);width:var(--psd-w);height:var(--psd-h);z-index:5;
+ pointer-events:auto;border:0;background:none;padding:0;display:block;cursor:pointer;animation:gg-wheel-matte .55s 1.12s both;
+}
+#main.winter-main #gifts .gg-guide-exit img{width:100%;height:100%;max-width:none;display:block}
+#main.winter-main #gifts .gg-guide-exit::before{content:'';position:absolute;inset:-10px -6px}
+@media(prefers-reduced-motion:reduce){
+ #main.winter-main #gifts .gg-guide-scene[data-guide="last"] .gg-guide-character,
+ #main.winter-main #gifts .gg-guide-exit{animation:none}
+}
+
+/* Artboard coordinates are the PSD offsets, scaled by one factor for both axes. */
+#main.winter-main #gifts .gg-guide-scene[data-guide="last"] .gg-guide-character{
+ left:var(--psd-x);top:var(--psd-y);width:var(--psd-w);height:auto;aspect-ratio:1162/581;object-fit:contain;object-position:left top;
+}
+
+/* The control and its copy move together when the camera pushes into the wheel. */
+#main.winter-main #gifts .gg-wheel-feedback{
+ display:grid;justify-items:center;gap:.36rem; width:min(100%,300px);
+ margin:.72rem auto .2rem;padding-inline:12px;isolation:isolate;
+}
+#main.winter-main #gifts .gg-next-hint,
+#main.winter-main #gifts .gg-wheel-feedback .gg-status{
+ position:static;max-inline-size:100%;margin:0;min-height:0;
+ font:600 .85rem/1.65 Cairo,Arial,sans-serif;letter-spacing:normal;text-align:center;text-wrap:balance;
+}
+#main.winter-main #gifts .gg-wheel-feedback .gg-status{color:#fff3df;font-size:.76rem}
+#main.winter-main #gifts .gg-wheel-feedback:has(.gg-next-hint:empty):has(.gg-status:empty),
+#main.winter-main #gifts .gg-wheel-feedback .gg-status:empty{display:none}
+#main.winter-main #gifts .gg-stage.gg-approach{transform-origin:50% 23%}
+
+/* The uploaded painting is the sky itself: keep its moon and brushwork. */
+#main.winter-main #gifts .gg-flight{
+ isolation:isolate;background:#090d1d;animation:gg-night-cut var(--gg-shot,5100ms) linear both;
+}
+#main.winter-main #gifts .gg-flight-art{
+ position:absolute;inset:0;width:100%;height:100%;display:block;margin:0;max-inline-size:none;
+ object-fit:cover;object-position:50% 48%;
+ filter:brightness(.76) saturate(.88) contrast(1.05);animation:gg-night-camera var(--gg-shot,5100ms) cubic-bezier(.18,.59,.33,1) both;
+}
+#main.winter-main #gifts .gg-flight::before{
+ inset:0;z-index:1;opacity:1;pointer-events:none;
+ background:radial-gradient(ellipse at 49% 43%,#ffe7ba16 0%,transparent 47%,#06091a65 86%),linear-gradient(0deg,#0d122e75,transparent 29%);
+}
+#main.winter-main #gifts .gg-flight .gg-santa{
+ z-index:2;top:46%;width:min(116vw,500px);
+ filter:drop-shadow(0 -1px 1px #e7f1ffc2) drop-shadow(-3px 0 7px #b5d5fb64) drop-shadow(0 8px 11px #060a1d81);
+}
+#main.winter-main #gifts .gg-santa-near{animation:gg-lit-pass 2.36s .12s cubic-bezier(.29,.27,.57,.79) both}
+#main.winter-main #gifts .gg-santa-far{animation:gg-lit-depart 2.16s 2.22s cubic-bezier(.22,.48,.54,.93) both}
+@keyframes gg-night-cut{0%{opacity:0}10%,87%{opacity:1}100%{opacity:0}}
+@keyframes gg-night-camera{from{transform:scale(1.015)}to{transform:scale(1.087)}}
+@keyframes gg-lit-pass{
+ 0%{opacity:0;transform:translate(-154%,-40%) scale(.65) rotate(-6deg)}
+ 13%{opacity:1}
+ 49%{transform:translate(-48%,-53%) scale(1.12) rotate(-5deg)}
+ 100%{opacity:1;transform:translate(104%,-74%) scale(1.3) rotate(-9deg)}
+}
+@keyframes gg-lit-depart{
+ 0%{opacity:0;transform:translate(43%,-72%) scale(-.63,.63) rotate(3deg)}
+ 19%{opacity:1}
+ 56%{opacity:.95;transform:translate(-26%,-123%) scale(-.33,.33) rotate(12deg)}
+ 100%{opacity:0;transform:translate(-75%,-241%) scale(-.04,.04) rotate(20deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ #main.winter-main #gifts :is(.gg-flight,.gg-flight-art,.gg-santa-near,.gg-santa-far){animation:none}
+ #main.winter-main #gifts .gg-santa-far{opacity:1;transform:translate(-50%,-48%) scale(.62)}
+}
+
+/* Original uploaded artwork; use real text so the labels and lock can change. */
+#main.winter-main #gifts :is(#gg-entry-play,#gg-spin){
+ isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;
+ width:min(100%,18.2rem);min-width:0;min-height:0;aspect-ratio:3.04;
+ border:0;border-radius:0;padding:0 18% .29rem;overflow:visible;
+ background:transparent;color:#fff7e2;box-shadow:none;
+ text-shadow:0 2px 3px #430609,0 0 9px #4f080a;letter-spacing:0;
+ font:900 clamp(.9rem,4.2vw,1.25rem)/1.35 Cairo,Arial,sans-serif;
+}
+#main.winter-main #gifts #gg-entry-play{width:min(83%,18.2rem);padding-inline:2.6rem}
+#main.winter-main #gifts #gg-spin{padding-inline:.7rem}
+#main.winter-main #gifts :is(#gg-entry-play,#gg-spin)::before{
+ content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:url('./christmas-button.webp') center/contain no-repeat;
+ transition:filter .22s ease,transform .22s ease;filter:drop-shadow(0 6px 9px #09030b85);
+}
+#main.winter-main #gifts #gg-spin{position:relative}
+#main.winter-main #gifts :is(#gg-entry-play,#gg-spin):not(:disabled):hover::before{filter:brightness(1.1) drop-shadow(0 6px 13px #140506a5)}
+#main.winter-main #gifts :is(#gg-entry-play,#gg-spin):not(:disabled):active::before{transform:scale(.973)}
+#main.winter-main #gifts #gg-spin[data-locked=yes]::before{filter:saturate(.65) brightness(.74)}
+#main.winter-main #gifts #gg-spin[data-locked=yes]{color:#fff2cf}
+#main.winter-main #gifts #gg-spin[data-locked=yes] #gg-spin-label{font-size:clamp(.78rem,3.2vw,1.04rem)}
+#main.winter-main #gifts :is(#gg-entry-play,#gg-spin):focus-visible{outline:2px solid #fff2cf;outline-offset:2px;border-radius:1.5rem}
+@media(prefers-reduced-motion:reduce){#main.winter-main #gifts :is(#gg-entry-play,#gg-spin)::before{transition:none}}
+
+/* Christmas greeting follows the two spoken words in Santa's sound. */
+#main.winter-main #gifts .gg-scene-greeting{
+ position:absolute;top:clamp(26px,13.5%,130px);inset-inline:0;margin-inline:auto;z-index:3;
+ display:block;width:min(64vw,256px,34vh);height:auto;max-inline-size:calc(100% - 36px);
+ filter:drop-shadow(0 2px 3px #060a21c7) drop-shadow(0 0 10px #0a142f);
+ pointer-events:none;overflow:visible;
+}
+#main.winter-main #gifts .gg-scene-greeting path{opacity:0;transform:translateY(3px)}
+#main.winter-main #gifts .gg-flight:is([data-greeting=merry],[data-greeting=both]) #gg-merry,
+#main.winter-main #gifts .gg-flight[data-greeting=both] #gg-christmas{
+ animation:gg-holiday-word .54s cubic-bezier(.22,.56,.32,1) both;
+}
+@keyframes gg-holiday-word{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+#main.winter-main #gifts .gg-flight .gg-santa{
+ filter:drop-shadow(-1px -1px 1px #e6edffa6) drop-shadow(-3px -1px 7px #a9d1f052) drop-shadow(0 7px 11px #070b1c80);
+}
+@media(prefers-reduced-motion:reduce){
+ #main.winter-main #gifts .gg-flight:is([data-greeting=merry],[data-greeting=both]) #gg-merry,
+ #main.winter-main #gifts .gg-flight[data-greeting=both] #gg-christmas{animation:none;opacity:1;transform:none}
+}
+
+#main.winter-main #gifts .gg-santa{display:block;aspect-ratio:3;pointer-events:none}
+#main.winter-main #gifts :is(.gg-santa-still,.gg-santa-puppet){
+ position:absolute;inset:0;margin:0;display:block;width:100%;height:100%;max-width:none;max-inline-size:none;
+}
+#main.winter-main #gifts .gg-santa-puppet{opacity:0}
+#main.winter-main #gifts .gg-flight[data-santa-rig=animated] .gg-santa-puppet{opacity:1}
+#main.winter-main #gifts .gg-flight[data-santa-rig=animated] .gg-santa-still{opacity:0}
+
+/* Fit the actual red printable area, rather than scaling the artwork with the label. */
+#main.winter-main #gifts :is(#gg-entry-play,#gg-spin):not([data-locked=yes]){
+ padding-bottom:0;
+ font-size:clamp(1.42rem,7.1vw,1.9rem);
+ line-height:1.25;
+}
+#main.winter-main #gifts :is(#gg-entry-play,#gg-spin):not([data-locked=yes]) span{
+ white-space:nowrap;
+}

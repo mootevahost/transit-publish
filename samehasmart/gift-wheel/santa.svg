@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -13 930 282">
+ <style>
+ .team{transform-box:view-box;transform-origin:435px 145px;animation:bob 1.65s ease-in-out infinite}
+ .stride{animation:stride .56s cubic-bezier(.45,0,.42,1) infinite alternate;transform-box:view-box}
+ .nearFore{transform-origin:105px 69px}.nearHind{transform-origin:41px 71px;animation-delay:-.29s}
+ .farFore{transform-origin:108px 67px;animation-delay:-.34s}.farHind{transform-origin:39px 66px;animation-delay:-.10s}
+ .head{transform-origin:117px 42px;animation:head .56s ease-in-out infinite alternate}
+ .tail{transform-origin:18px 69px;animation:tail .45s ease-in-out infinite alternate}
+ .wave{transform-origin:160px 123px;animation:wave .48s ease-in-out infinite alternate}
+ .hat{transform-origin:159px 63px;animation:wave 1s .15s ease-in-out infinite alternate}
+ .bag{transform-origin:86px 158px;animation:bag 1.39s ease-in-out infinite alternate}
+ .laugh{transform-origin:165px 104px;animation:head .6s ease-in-out infinite alternate}
+ .lead{filter:drop-shadow(0 0 4px #f9a562)}
+ @keyframes stride{from{transform:rotate(-27deg)}to{transform:rotate(36deg)}}
+ @keyframes bob{0%,100%{transform:translateY(2px) rotate(1deg)}50%{transform:translateY(-7px) rotate(-1.4deg)}}
+ @keyframes head{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
+ @keyframes tail{from{transform:rotate(-17deg)}to{transform:rotate(21deg)}}
+ @keyframes wave{from{transform:rotate(-12deg)}to{transform:rotate(21deg)}}
+ @keyframes bag{from{transform:rotate(-8deg)}to{transform:rotate(4deg)}}
+ @media(prefers-reduced-motion:reduce){g,path{animation:none!important}}
+ </style>
+ <defs>
+ <linearGradient id="moon-rim" x1=".1" y1="0" x2=".65" y2="1">
+  <stop stop-color="#ffe5b6" stop-opacity=".92"/><stop offset=".53" stop-color="#d9b58c" stop-opacity=".51"/><stop offset="1" stop-color="#a97686" stop-opacity=".06"/>
+ </linearGradient>
+ <linearGradient id="silhouette" x2=".45" y2="1"><stop stop-color="#261a29"/><stop offset=".46" stop-color="#160f1d"/><stop offset="1" stop-color="#09070e"/></linearGradient>
+ 
+ <g id="deer">
+  <path class="stride farHind" d="M45 67 38 88 18 106 10 108 15 116 26 114 51 95 64 74Z" fill="#39263b"/>
+  <path class="stride farFore" d="M104 66 110 87 134 108 144 106 146 99 140 98 123 79 122 66Z" fill="#39263b"/>
+  <path class="tail" d="M21 63Q8 64 5 53Q2 69 14 76L28 75Z" fill="#160e19"/>
+  <path d="M14 65Q34 50 57 56L83 58Q100 56 110 44L124 57Q114 77 100 83L79 87 57 88Q31 95 20 85Z" fill="url(#silhouette)" stroke="url(#moon-rim)" stroke-width="2.05" paint-order="stroke fill"/>
+  <g class="head" fill="#160e19" stroke="none">
+   <path d="M105 56 112 31Q115 21 127 15L133 4 137 17 150 13 168 21 164 29 142 33Q136 37 131 60Z"/>
+   <path d="M126 19Q113 7 111-6M112 2 103-5 99-13M114-1 118-10 117-16M132 20Q129 5 138-9M133 5 143-1 146-8" fill="none" stroke="url(#moon-rim)" stroke-opacity=".75" stroke-width="3.6" stroke-linecap="round"/>
+   <circle cx="150" cy="22" r="1.7" fill="#bd754d"/>
+  </g>
+  <path class="stride nearHind" d="M36 72 53 87 36 102 38 111 45 109 66 90Q68 82 55 73Z" fill="#140c18"/>
+  <path class="stride nearFore" d="M100 68 96 91 114 107 126 108 129 101 120 100 108 87 117 70Z" fill="#140c18"/>
+  <path d="M110 47 121 63 125 60 113 43Z" fill="#603d45"/>
+ </g>
+ </defs>
+ <g class="team">
+  <use href="#deer" transform="translate(288 109) rotate(-5) scale(.88)"/>
+  <use href="#deer" transform="translate(430 89) rotate(1) scale(.86)"/>
+  <use href="#deer" transform="translate(571 70) rotate(-3) scale(.83)"/>
+  <use href="#deer" transform="translate(718 45) rotate(0) scale(.79)"/>
+  <circle class="lead" cx="849" cy="64" r="2.9" fill="#8f443b"/>
+  <path d="M211 149C320 187 440 141 523 130S744 111 836 69M210 154C321 194 437 151 523 138S747 117 837 73" fill="none" stroke="#3b2836" stroke-width="2.6"/>
+  <path class="bag" d="M63 160Q46 133 53 116Q59 92 83 92Q101 92 110 108L124 137 123 163Z" fill="#251522" stroke="url(#moon-rim)" stroke-width="2"/>
+  <path d="M100 173Q97 148 118 122 124 114 137 109L141 104 171 105 186 128 169 148 168 171Z" fill="#170e19"/>
+  <g class="laugh" fill="#170e19">
+    <path d="M140 106Q126 95 136 73L150 64 171 65 184 79 184 89 193 93 190 100 181 102Q176 119 153 120L140 112Z" stroke="url(#moon-rim)" stroke-width="1.5" paint-order="stroke fill"/>
+    <path d="M172 101Q184 102 184 111Q171 122 157 114" fill="#503047"/>
+    <g class="hat">
+     <path d="M133 78Q122 61 139 47Q161 31 182 48L198 57 211 51 209 62Q194 73 180 70Q156 61 133 78Z"/>
+     <circle cx="213" cy="54" r="6"/>
+     <path d="M136 75Q159 60 181 69L181 76Q157 68 136 81Z" fill="#503347"/>
+    </g>
+  </g>
+  <path class="wave" d="M157 120Q176 108 187 95L186 81 191 77 196 82 196 91 201 85 204 89 201 100 180 128 166 137Z" fill="#190f1d" stroke="#553747" stroke-width="1.4"/>
+  <path d="M19 155Q49 199 105 197L197 187Q229 183 249 152L221 139Q208 168 175 172L109 176Q75 175 71 149L64 122 51 119 43 155Z" fill="url(#silhouette)" stroke="url(#moon-rim)" stroke-width="2.4"/>
+  <path d="M36 175Q84 190 163 181Q216 176 233 152" fill="none" stroke="url(#moon-rim)" stroke-opacity=".73" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M40 223Q115 226 190 213Q247 205 270 182Q274 177 269 176L250 182Q251 190 229 201Q214 207 169 211L41 216ZM78 192 89 221 102 219 96 192M164 185 168 215 184 213 188 183" fill="#1d111e" stroke="#523d46" stroke-width="1.4"/>
+ </g>
+</svg>

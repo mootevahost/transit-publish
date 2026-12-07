@@ -1,0 +1,58 @@
+#main.winter-main .main-wrap{width:min(100%,920px);padding-inline:clamp(15px,4vw,60px)}
+#main.winter-main .es-cover{display:grid;position:relative;overflow:hidden;place-items:center;margin:clamp(1.2rem,5vw,3.5rem) 0 1.65rem;min-height:0;aspect-ratio:16/8.4;padding:1.7rem 1rem;border-radius:14px;isolation:isolate;border:1px solid #f3cc8a37;background:radial-gradient(ellipse at 49% -6%,#8e4648 0,transparent 63%),linear-gradient(140deg,#2d1319,#4e1b2c 44%,#212b28);box-shadow:0 17px 60px #20050e43}
+#main.winter-main .es-cover::before{content:'';position:absolute;inset:9px;z-index:-1;border:1px solid #ffd69232;border-radius:9px;background:radial-gradient(circle at 13% 16%,#ffeac3c4 0 1px,transparent 2px),radial-gradient(circle at 84% 75%,#ffeac39a 0 1px,transparent 2px),radial-gradient(circle at 74% 17%,#ffeac36a 0 1px,transparent 2px);background-size:127px 118px,221px 171px,179px 281px;pointer-events:none}
+#main.winter-main .es-cover h1{margin:0;font-size:clamp(2.2rem,8vw,4.8rem);text-wrap:balance}
+#main.winter-main .es-cover .edition{font-size:clamp(.57rem,2.2vw,.8rem);letter-spacing:.12em;margin:.2rem auto .75rem;color:#ffde9e}
+#main.winter-main .es-cover .es-cover-info{margin:.65rem 0;color:#fff1d8;font-size:clamp(.85rem,2.5vw,1.08rem)}
+#main.winter-main .es-cover-pending{display:inline-block;margin-top:.5rem;font-size:.75rem;color:#f3d4bf}
+#main.winter-main .es-stack,#main.winter-main .es-social{width:min(100%,520px);margin-inline:auto}
+#main.winter-main .es-stack{display:grid;gap:.72rem;direction:rtl}
+#main.winter-main .es-stack .es-row{width:100%;height:64px;padding:0 .75rem;display:grid;grid-template-columns:42px minmax(0,1fr) 70px;gap:.35rem;align-items:center;border:1px solid #d8a36357;border-radius:9px;background:linear-gradient(100deg,#3b161d,#38151e 60%,#4b202a);box-shadow:0 6px 17px #1c06102e;color:#ffeccf;text-decoration:none;text-align:center;cursor:pointer;font:650 clamp(.86rem,2.8vw,1.05rem) Cairo,Arial,sans-serif}
+#main.winter-main .es-stack .es-row:hover{border-color:#eeb246;background-color:#532431;filter:brightness(1.13)}
+#main.winter-main .es-stack .es-row:focus-visible,#main.winter-main .es-social :focus-visible,#main.winter-main button:focus-visible{outline:2px solid #ffe5ae;outline-offset:3px}
+#main.winter-main .es-stack .gg-portal{background:linear-gradient(100deg,#1f3a31,#214036 50%,#203831);border-color:#eeb24692}
+#main.winter-main .es-stack .gg-portal-medallion{width:40px;height:40px}
+#main.winter-main .es-row-label{line-height:1.35}
+#main.winter-main .es-row-icon{display:grid;place-items:center;border-radius:50%;width:33px;height:33px;background:#f4be5b16;color:#f0ce8c;font-family:Arial,sans-serif;font-size:1.05rem}
+#main.winter-main .es-row-meta{font-size:.67rem;color:#ecc890;white-space:nowrap;line-height:1.2}
+#main.winter-main .es-vendors{background:#23091579;border:1px solid #eeb24640;border-radius:10px;min-width:0;padding:.7rem .65rem .42rem}
+#main.winter-main .es-vendors-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.4rem}
+#main.winter-main .es-vendors h2,#main.winter-main .es-social h2{font-size:1rem;margin:0;color:#fee9c0}
+#main.winter-main #es-vendor-toggle{color:#ffe1ad;background:#eeb2460d;border:1px solid #eeb2466a;min-height:34px;min-width:40px;border-radius:7px;cursor:pointer}
+#main.winter-main .es-vendor-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#d9a36183 transparent;overscroll-behavior-inline:contain}
+#main.winter-main .es-vendor-strip{display:flex;gap:8px;min-width:max-content;list-style:none;padding:0 0 6px;margin:0}
+#main.winter-main .es-vendor-strip li{display:grid;place-items:center;flex:0 0 96px;width:96px;height:65px;padding:6px;border-radius:7px;border:1px dashed #eeb24669;background:#f3d8ab0b;color:#eed0a9;font:600 .77rem Cairo,Arial,sans-serif}
+#main.winter-main .es-vendor-strip img{width:100%;height:100%;object-fit:contain}
+#main.winter-main .es-vendors p{font-size:.73rem;color:#f3d2b6;margin:.25rem 0}
+#main.winter-main .es-social{display:grid;gap:.6rem;padding:1.7rem 0 .8rem;margin-top:0;background:none;border:0}
+#main.winter-main .es-social-links{display:flex;justify-content:center;flex-wrap:wrap;gap:.65rem;position:relative}
+#main.winter-main .es-social-badge{display:grid;place-items:center;cursor:pointer;width:44px;height:44px;background:#f1c16e18;color:#ffe3a2;border:1px solid #eeb2465e;border-radius:50%;padding:10px;text-decoration:none;list-style:none}
+#main.winter-main .es-social-badge svg{width:20px;height:20px}
+#main.winter-main .es-social-group[open] ul{display:grid;gap:3px;list-style:none;margin:7px 0 0;padding:5px;border:1px solid #e9ae66;border-radius:7px;background:#2c101f;position:absolute;inset-inline-start:50%;transform:translateX(50%);z-index:3}
+#main.winter-main .es-social-group ul a{display:flex;align-items:center;gap:.45rem;padding:.45rem .7rem;white-space:nowrap;color:#ffdfa5;text-decoration:none}
+#main.winter-main .es-social-group ul svg{width:15px;height:15px}
+#main.winter-main .es-utilities{display:flex;justify-content:center;gap:.6rem;padding:.55rem 0 .9rem}
+#main.winter-main .es-utilities button{font:.75rem Cairo,Arial,sans-serif;color:#ffedda;background:none;border:1px solid #f5c3b877;border-radius:2em;padding:5px 11px;cursor:pointer}
+#main.winter-main .es-footer-surface{background:#f9efe4;border-radius:8px 8px 0 0;margin-block-start:1.2rem}
+#main.winter-main .es-footer-surface .site-footer{margin-top:0;min-width:0}
+#main.winter-main .es-info{color:#ffeed3;background:#351523;border:1px solid #dca863;border-radius:12px;padding:1.2rem;max-width:min(92vw,440px);text-align:center;font-family:Cairo,Arial,sans-serif}
+.es-info::backdrop{background:#180914a9}
+#main.winter-main .es-info h2{margin:.2rem 0;font-size:1.3rem}
+#main.winter-main .es-info button{font:650 1rem Cairo,Arial,sans-serif;background:#eeb246;color:#251122;border:0;border-radius:8px;padding:.35rem 1.2rem;min-height:44px;cursor:pointer}
+#main.winter-main #gifts .gg-fields{grid-template-columns:1fr;gap:.65rem;text-align:start}
+#main.winter-main #gifts .gg-fields input{height:46px}
+@media(max-width:430px){#main.winter-main .es-cover{aspect-ratio:4/3}#main.winter-main .es-stack .es-row{padding-inline:.55rem;grid-template-columns:40px minmax(0,1fr) 65px}}
+
+/* The fixed intro owns the screen until the main page has actually been revealed.
+   Then make the viewport (not a nested pane) the vertical scrolling surface. */
+html:has(#main.winter-main[data-revealed="yes"]) {
+  height:auto;
+  min-height:100%;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+html:has(#main.winter-main[data-revealed="yes"]) body {
+  height:auto;
+  min-height:100%;
+  overflow:visible;
+}
