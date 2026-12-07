@@ -9,6 +9,7 @@
     const startButton = document.getElementById("start-button");
     const mainScreen = document.getElementById("main-screen");
     const audio = document.getElementById("intro-audio");
+    const musicToggle = document.getElementById("seman-music-toggle");
     const shareButton = document.getElementById("share-page-button");
     const workingHoursToggle = document.getElementById("working-hours-toggle");
     const workingHoursPanel = document.getElementById("working-hours");
@@ -74,6 +75,15 @@
         });
     }
 
+    function updateMusicToggle() {
+        if (!experienceFinished || !musicToggle || !audio) return;
+        musicToggle.textContent = audio.paused ? "تشغيل الموسيقى" : "إيقاف الموسيقى";
+    }
+
+    function playBackgroundMusic() {
+        audio.play().catch(updateMusicToggle);
+    }
+
     /* =====================================================
        04. INTRO SEQUENCE
     ===================================================== */
@@ -126,7 +136,15 @@
         mainScreen.setAttribute("aria-hidden", "false");
 
         // Keep #experience in the DOM for the CSS adjacent-sibling selector.
-        if (audio) audio.pause();
+        if (audio) {
+            audio.pause();
+            // Keep the same player used by PRESS and change tracks only
+            // when the intro is over so the two tracks never overlap.
+            audio.src = "./seman-background.mp3";
+            audio.loop = true;
+            if (musicToggle) musicToggle.hidden = false;
+            playBackgroundMusic();
+        }
     }
 
     /* =====================================================
@@ -181,6 +199,16 @@
     });
 
     startButton.addEventListener("click", startExperience);
+
+    if (musicToggle && audio) {
+        audio.addEventListener("playing", updateMusicToggle);
+        audio.addEventListener("pause", updateMusicToggle);
+        audio.addEventListener("error", updateMusicToggle);
+        musicToggle.addEventListener("click", () => {
+            if (audio.paused) playBackgroundMusic();
+            else audio.pause();
+        });
+    }
 
     if (workingHoursToggle && workingHoursPanel) {
         workingHoursToggle.addEventListener("click", () => {

@@ -22,6 +22,18 @@
             pointer-events: none;
             white-space: nowrap;
         }
+
+        #seman-music-toggle:not([hidden]) {
+            display: block;
+            margin: 0.25rem auto;
+            padding: 0.4rem 0.8rem;
+            border-radius: 999px;
+            border: 1px solid currentColor;
+            background: #fff;
+            color: #075638;
+            font: inherit;
+            cursor: pointer;
+        }
     </style>
 </head>
 
@@ -502,6 +514,8 @@
 
             <!-- FOOTER -->
 
+            <button id="seman-music-toggle" type="button" hidden>تشغيل الموسيقى</button>
+
             <footer class="site-footer">
 
                 <span class="footer-powered">
@@ -541,7 +555,7 @@
 
     <!-- JAVASCRIPT -->
 
-    <script src="script.js" defer></script>
+    <script src="script.js?v=seman-background-1" defer></script>
 
 </body>
 </html>
