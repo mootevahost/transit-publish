@@ -20,6 +20,7 @@ const cardPortrait=new Image();cardPortrait.src=new URL('./sameha-card.webp',imp
 const prizeArt=element=>element.getAttribute('href');
 const pocketBoxes=Array.from(disc.querySelectorAll('[data-slot]'),element=>{const img=new Image();img.src=prizeArt(element);return img;});
 let sceneKey=0, silent=false, ctx, musicGain, tickGain, tickNoise, audioRouted=false, swipeStart=null, opening=false, bedReady=false, cardURL=null;
+let fadeFrame=0;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function prepareSceneSound(){
  try{
@@ -28,25 +29,30 @@ function prepareSceneSound(){
   ctx.resume().catch(()=>{});
  }catch{}
 }
-function sceneVolume(value){
- if(!audioRouted){music.volume=value;return}
- const g=musicGain.gain,t=ctx.currentTime; if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(t);else{g.cancelScheduledValues(t);g.setValueAtTime(g.value,t)}
- g.linearRampToValueAtTime(value,t+.40);
+function sceneVolume(value,ms=440){
+ cancelAnimationFrame(fadeFrame);
+ if(!audioRouted){
+  const from=music.volume,start=performance.now();
+  const step=now=>{const mix=Math.max(0,Math.min(1,(now-start)/ms));music.volume=from+(value-from)*mix;if(mix<1)fadeFrame=requestAnimationFrame(step);};
+  if(ms===0)music.volume=value;else fadeFrame=requestAnimationFrame(step);
+  return;
+ }
+ const g=musicGain.gain,t=ctx.currentTime;
+ if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(t);else{const from=g.value;g.cancelScheduledValues(t);g.setValueAtTime(from,t);}
+ if(ms===0)g.setValueAtTime(value,t);else g.linearRampToValueAtTime(value,t+ms/1000);
 }
 function primeBed(){
- if(audioRouted){const t=ctx.currentTime;musicGain.gain.cancelScheduledValues(t);musicGain.gain.setValueAtTime(0,t);}else sceneVolume(0);
- if(!audioRouted)music.muted=true;
- music.currentTime=0;
- return music.play().then(()=>true,()=>false);
+ sceneVolume(0,0);
+ music.muted=!audioRouted&&silent;
+ if(!silent)music.play().catch(()=>{});
 }
 function startBed(id){
  if(id!==sceneKey||!dialog.open||bedReady)return;
  bedReady=true;
  music.dataset.scene='playing';
- music.currentTime=0;
  music.muted=!audioRouted&&silent;
- sceneVolume(silent?0:.68);
- if(!silent)music.play().catch(()=>{status.textContent='دوس علامة النغمة عشان تشغّل المزيكا.'});
+ sceneVolume(silent?0:.68,650);
+ if(!silent&&music.paused)music.play().catch(()=>{status.textContent='دوس علامة النغمة عشان تشغّل المزيكا.';});
 }
 // Cue each word to the recording, not the render frame of the incoming sleigh.
 const SANTA_PREROLL=.23, MERRY_CUE=2.035, CHRISTMAS_CUE=2.80;
@@ -57,12 +63,9 @@ function resetGreeting(){
 function laugh(id){
  const started=performance.now();
  let fallback=silent, mediaStarted=false;
- if(fallback)startBed(id);
- else {
+ if(!fallback){
   laughTrack.currentTime=SANTA_PREROLL;
-  const end=()=>startBed(id);
-  laughTrack.addEventListener('ended',end,{once:true});
-  laughTrack.play().then(()=>{mediaStarted=true},()=>{fallback=true;laughTrack.removeEventListener('ended',end);startBed(id);});
+  laughTrack.play().then(()=>{mediaStarted=true},()=>{fallback=true;});
  }
  const cue=now=>{
   if(id!==sceneKey||!dialog.open||flight.hidden)return;
@@ -110,7 +113,7 @@ async function openPortal(evt){
   }
   if(id!==sceneKey)return;
   resetGreeting();flight.hidden=false;
-  dialog.showModal();dialog.scrollTop=0;santaMotion.start();
+  dialog.showModal();dialog.scrollTop=0;startBed(id);santaMotion.start();
  }finally{piece?.remove();black?.remove();opening=false;}
  if(id!==sceneKey||!dialog.open)return;
  const laughDelay=60,shotMs=calm?4150:4750;
@@ -118,7 +121,6 @@ async function openPortal(evt){
  flight.style.setProperty('--gg-shot',shotMs+'ms');
  await wait(shotMs);
  if(id!==sceneKey||!dialog.open)return;
- if(laughTrack.paused&&!bedReady)startBed(id);
  santaMotion.stop();flight.hidden=true;resetGreeting();
  dialog.classList.remove('gg-cinematic');stage.removeAttribute('aria-busy');
  await presentLocked(id,calm);
@@ -160,14 +162,17 @@ function closePortal(){
  hideGuide();interstitial.hidden=true;interstitial.classList.remove('gg-after-prize');closeCelebration();shade.hidden=true;entry.hidden=true;registering=false;stage.classList.remove('gg-approach');playMotion.forEach(a=>a.cancel());playMotion=[];
  sceneKey++;opening=false;dialog.close();dialog.classList.remove('gg-cinematic','gg-frozen','gg-locked');stage.removeAttribute('aria-busy');stage.inert=false;flight.hidden=true;board.hidden=true;register.hidden=true;freeze.hidden=true;padlock.hidden=true;padlock.disabled=false;padlock.classList.remove('gg-key-turn','gg-unlatch');startTag.setAttribute('hidden','');laughTrack.pause();formStatus.textContent='';
  form.reset();$('play').hidden=true;card.hidden=true;status.textContent='';readyDate=null;
- music.pause();bedReady=false;music.dataset.scene='waiting';sceneVolume(0);if(tickGain)tickGain.gain.value=0;window.setGiftAudioFocus?.(false);
+ bedReady=false;music.dataset.scene='fading';if(tickGain)tickGain.gain.value=0;sceneVolume(0,550);
+ const closed=sceneKey;
+ setTimeout(()=>{if(closed!==sceneKey||opening||dialog.open)return;music.pause();music.dataset.scene='waiting';},580);
+ window.setGiftAudioFocus?.(false);
  portal.focus({preventScroll:true});
 }
 portal.addEventListener('click',openPortal);
 $('close').addEventListener('click',closePortal);
 dialog.addEventListener('cancel',e=>{e.preventDefault();closePortal()});
 function setSoundLabel(){$('sound').setAttribute('aria-pressed',String(silent));$('sound').setAttribute('aria-label',silent?'شغّل صوت اللعبة':'اكتم صوت اللعبة');$('sound').textContent=silent?'♩':'♪';}
-$('sound').onclick=()=>{silent=!silent;setSoundLabel();prepareSceneSound();if(tickGain)tickGain.gain.value=silent?0:1;if(bedReady){music.muted=!audioRouted&&silent;sceneVolume(silent?0:.68);if(!silent)music.play().catch(()=>{})}};
+$('sound').onclick=()=>{silent=!silent;setSoundLabel();prepareSceneSound();if(tickGain)tickGain.gain.value=silent?0:1;if(bedReady){music.muted=!audioRouted&&silent;sceneVolume(silent?0:.68);if(!silent&&music.paused)music.play().catch(()=>{})}};
 async function revealGame(){
  const id=sceneKey;
  register.hidden=true;freeze.hidden=true;shade.hidden=true;stage.inert=false;
