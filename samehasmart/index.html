@@ -43,8 +43,8 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
 #main.winter-main:not([data-uncovering]):not([data-revealed]){visibility:hidden}
 @font-face{font-family:CoverPlayball;src:url("./cover-playball-2.woff") format("woff");font-display:swap}
 .sameha-cover-wrap{container-type:inline-size;display:flow-root;direction:ltr;width:100%}
-.sameha-cover-anchor{position:relative;aspect-ratio:851/376;margin-block-end:max(32cqw,110px);isolation:isolate}
-.sameha-cover-panel{position:absolute;inset:0;overflow:hidden;background:#4e0e16}
+.sameha-cover-anchor{position:relative;min-block-size:77cqw;padding-block-end:2.5cqw;isolation:isolate}
+.sameha-cover-panel{position:relative;aspect-ratio:851/376;overflow:hidden;background:#4e0e16}
 .sameha-cover-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .sameha-cover-panel::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 58% 43%,transparent 20%,#39070a36 88%);pointer-events:none}
 .sameha-cover-copy{position:absolute;z-index:1;left:38%;right:3%;top:8%;bottom:8%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.1cqw;color:#fff0cf;text-align:center;white-space:nowrap;line-height:1.1;text-shadow:0 1px 3px #310406}
@@ -54,13 +54,13 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
 .sameha-cover-tag{margin:0;font-size:2.48cqw;font-weight:700}
 .sameha-cover-details{display:flex;align-items:center;gap:1.05cqw;border:1px solid #b98448a8;border-radius:1cqw;padding:1.45cqw 1.75cqw;background:#2c080bcc;font-size:2.4cqw;font-weight:700;color:#ffe1a5}
 .sameha-cover-details span+span{border-inline-start:1px solid #dbac7791;padding-inline-start:1.05cqw}
-#main.winter-main .sameha-cover-sellers{position:absolute;left:38.5%;right:3%;top:calc(100% + 2.6cqw);padding:1.7cqw 1.55cqw 1.1cqw}
+#main.winter-main .sameha-cover-sellers{position:relative;margin:2.6cqw 3% 0 38.5%;padding:1.7cqw 1.55cqw 1.1cqw}
 #main.winter-main .sameha-cover-sellers .es-vendors-head{margin-bottom:1.05cqw}
 #main.winter-main .sameha-cover-sellers #es-vendors-title{font:400 clamp(21px,6.5cqw,32px)/.96 CoverPlayball,Georgia,serif;color:#ffdf9b}
 #main.winter-main .sameha-cover-sellers #es-vendor-toggle{min-width:30px;min-height:27px}
 #main.winter-main .sameha-cover-sellers .es-vendor-strip li{flex-basis:21cqw;width:21cqw;height:clamp(38px,12.7cqw,58px)}
 #main.winter-main .sameha-cover-sellers p{font-size:clamp(9px,2.6cqw,11px);line-height:1.25}
-.sameha-cover-character{display:block;position:absolute;z-index:2;width:33%;height:auto;left:3%;top:100%;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(2px 4px 6px #17000380)}
+.sameha-cover-character{display:block;position:absolute;z-index:2;width:33%;height:auto;left:3%;top:44.183cqw;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(2px 4px 6px #17000380)}
 </style><style>
 #snow-accents{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .winter-crystal{position:absolute;display:block;width:var(--flake-size);height:var(--flake-size);color:#fff8e9;filter:drop-shadow(0 0 4px #ffffff79);opacity:0;animation:crystal-drift 3.4s ease-out both}
