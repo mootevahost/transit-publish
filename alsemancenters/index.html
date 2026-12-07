@@ -39,21 +39,14 @@
             color: #075638;
             cursor: pointer;
         }
-        #seman-music-toggle .seman-music-note {
-            font: 700 30px/1 system-ui, sans-serif;
+        #seman-music-toggle .seman-speaker-icon {
+            display: block;
+            width: 30px;
+            height: 30px;
         }
-        #seman-music-toggle[aria-pressed="false"]::after {
-            content: "";
-            position: absolute;
-            width: 28px;
-            height: 2px;
-            left: 50%;
-            top: 50%;
-            border-radius: 2px;
-            background: currentColor;
-            box-shadow: 0 -1.5px 0 #fff;
-            transform: translate(-50%, -50%) rotate(-55deg);
-            pointer-events: none;
+        #seman-music-toggle[aria-pressed="false"] .seman-speaker-waves,
+        #seman-music-toggle[aria-pressed="true"] .seman-speaker-slash {
+            display: none;
         }
         #seman-music-toggle:focus-visible {
             outline: 2px solid #075638;
@@ -204,7 +197,7 @@
 
             <div class="page-content">
 
-                <button id="seman-music-toggle" type="button" aria-label="موسيقى الخلفية" aria-pressed="false" hidden><span class="seman-music-note" aria-hidden="true">♪</span></button>
+                <button id="seman-music-toggle" type="button" aria-label="موسيقى الخلفية" aria-pressed="false" hidden><svg class="seman-speaker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path class="seman-speaker-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="seman-speaker-slash" d="M3 21 21 3"/></svg></button>
 
 
                 <!-- CONTACT SECTION -->
