@@ -175,23 +175,29 @@ entry.addEventListener('click',()=>{
 });
 async function closePortal(){
  if(!dialog.open||dialog.classList.contains('gg-exiting'))return;
- const closed=++sceneKey, duration=reduced()?150:720;
+ const closed=++sceneKey, audioFadeMs=720, duration=reduced()?150:audioFadeMs;
  dialog.style.setProperty('--gg-exit-ms',duration+'ms');
  dialog.classList.add('gg-exiting');
  dialog.inert=true;
  bedReady=false;music.dataset.scene='fading';
- if(tickGain)tickGain.gain.setTargetAtTime(0,ctx.currentTime,.07);
- sceneVolume(0,duration);sceneVoice(0,duration);
- window.setGiftAudioFocus?.(false);
+ if(tickGain){
+  const g=tickGain.gain,t=ctx.currentTime;
+  if(g.cancelAndHoldAtTime)g.cancelAndHoldAtTime(t);else{const from=g.value;g.cancelScheduledValues(t);g.setValueAtTime(from,t);}
+  g.linearRampToValueAtTime(0,t+audioFadeMs/1000);
+ }
+ sceneVolume(0,audioFadeMs);sceneVoice(0,audioFadeMs);
  // Keep the game rendered during the fade; closing a modal first cuts its top layer.
  const fade=dialog.animate([{opacity:1},{opacity:0}],{duration,easing:'ease-in-out',fill:'forwards'});
- await fade.finished.catch(()=>{});
+ await Promise.all([fade.finished.catch(()=>{}),wait(audioFadeMs)]);
  if(closed!==sceneKey){fade.cancel();dialog.classList.remove('gg-exiting');dialog.inert=false;return;}
  santaMotion.stop();resetGreeting();
  hideGuide();interstitial.hidden=true;interstitial.classList.remove('gg-after-prize');closeCelebration();shade.hidden=true;entry.hidden=true;registering=false;stage.classList.remove('gg-approach');playMotion.forEach(a=>a.cancel());playMotion=[];
  opening=false;dialog.close();fade.cancel();dialog.inert=false;dialog.classList.remove('gg-exiting','gg-cinematic','gg-frozen','gg-locked');stage.removeAttribute('aria-busy');stage.inert=false;flight.hidden=true;board.hidden=true;register.hidden=true;freeze.hidden=true;padlock.hidden=true;padlock.disabled=false;padlock.classList.remove('gg-key-turn','gg-unlatch');startTag.setAttribute('hidden','');formStatus.textContent='';
  form.reset();$('play').hidden=true;card.hidden=true;status.textContent='';readyDate=null;
+ sceneVolume(0,0);sceneVoice(0,0);
  music.pause();laughTrack.pause();music.dataset.scene='waiting';
+ // Only return to the page soundtrack once every wheel track has stopped.
+ window.setGiftAudioFocus?.(false);
  portal.focus({preventScroll:true});
 }
 portal.addEventListener('pointerenter',warmFlight,{once:true,passive:true});
