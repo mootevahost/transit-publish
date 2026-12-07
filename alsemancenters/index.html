@@ -25,14 +25,23 @@
 
         #seman-music-toggle:not([hidden]) {
             display: block;
-            margin: 0.25rem auto;
-            padding: 0.4rem 0.8rem;
+            width: fit-content;
+            margin: 0 auto 0.55rem 0;
+            padding: 0.35rem 0.75rem;
             border-radius: 999px;
-            border: 1px solid currentColor;
+            border: 1px solid #087a49;
             background: #fff;
             color: #075638;
             font: inherit;
             cursor: pointer;
+        }
+        #seman-music-toggle[aria-pressed="true"] {
+            background: #087a49;
+            color: #fff;
+        }
+        #seman-music-toggle:focus-visible {
+            outline: 2px solid #075638;
+            outline-offset: 2px;
         }
     </style>
 </head>
@@ -178,6 +187,8 @@
             <!-- MAIN CONTENT -->
 
             <div class="page-content">
+
+                <button id="seman-music-toggle" type="button" aria-pressed="false" hidden>ميلودى</button>
 
 
                 <!-- CONTACT SECTION -->
@@ -514,8 +525,6 @@
 
             <!-- FOOTER -->
 
-            <button id="seman-music-toggle" type="button" hidden>تشغيل الموسيقى</button>
-
             <footer class="site-footer">
 
                 <span class="footer-powered">
@@ -555,7 +564,7 @@
 
     <!-- JAVASCRIPT -->
 
-    <script src="script.js?v=seman-background-1" defer></script>
+    <script src="script.js?v=seman-melody-2" defer></script>
 
 </body>
 </html>

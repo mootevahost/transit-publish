@@ -75,13 +75,65 @@
         });
     }
 
+    const MELODY_LEVEL = 0.5;
+    const MELODY_FADE_MS = 1100;
+    let melodyContext, melodyGain, melodyFrame = 0;
+    let melodyShouldFade = false;
+
+    function unlockMelodyContext() {
+        try {
+            const Context = window.AudioContext || window.webkitAudioContext;
+            if (Context && !melodyContext) melodyContext = new Context();
+            if (melodyContext?.state === "suspended") melodyContext.resume().catch(() => {});
+        } catch {}
+    }
+
+    function configureMelodyVolume() {
+        try {
+            if (melodyContext?.state === "running") {
+                const gain = melodyContext.createGain();
+                gain.gain.value = 0;
+                gain.connect(melodyContext.destination);
+                melodyContext.createMediaElementSource(audio).connect(gain);
+                melodyGain = gain;
+            }
+        } catch {}
+    }
+
+    function setMelodyLevel(value, milliseconds = 0) {
+        cancelAnimationFrame(melodyFrame);
+        if (melodyGain) {
+            const now = melodyContext.currentTime;
+            const gain = melodyGain.gain;
+            const current = gain.value;
+            gain.cancelScheduledValues(now);
+            gain.setValueAtTime(milliseconds ? current : value, now);
+            if (milliseconds) gain.linearRampToValueAtTime(value, now + milliseconds / 1000);
+        } else if (milliseconds) {
+            const from = audio.volume, start = performance.now();
+            const frame = now => {
+                const mix = Math.max(0, Math.min(1, (now - start) / milliseconds));
+                audio.volume = from + (value - from) * mix;
+                if (mix < 1) melodyFrame = requestAnimationFrame(frame);
+            };
+            melodyFrame = requestAnimationFrame(frame);
+        } else {
+            audio.volume = value;
+        }
+    }
+
     function updateMusicToggle() {
         if (!experienceFinished || !musicToggle || !audio) return;
-        musicToggle.textContent = audio.paused ? "تشغيل الموسيقى" : "إيقاف الموسيقى";
+        musicToggle.setAttribute("aria-pressed", String(!audio.paused));
     }
 
     function playBackgroundMusic() {
-        audio.play().catch(updateMusicToggle);
+        melodyShouldFade = true;
+        setMelodyLevel(0);
+        audio.play().catch(() => {
+            melodyShouldFade = false;
+            updateMusicToggle();
+        });
     }
 
     /* =====================================================
@@ -92,6 +144,7 @@
         if (experienceStarted || experienceFinished) return;
 
         experienceStarted = true;
+        unlockMelodyContext();
         startButton.disabled = true;
         startButton.setAttribute("aria-pressed", "true");
 
@@ -142,6 +195,7 @@
             // when the intro is over so the two tracks never overlap.
             audio.src = "./seman-background.mp3";
             audio.loop = true;
+            configureMelodyVolume();
             if (musicToggle) musicToggle.hidden = false;
             playBackgroundMusic();
         }
@@ -201,12 +255,25 @@
     startButton.addEventListener("click", startExperience);
 
     if (musicToggle && audio) {
-        audio.addEventListener("playing", updateMusicToggle);
+        audio.addEventListener("playing", () => {
+            if (!experienceFinished) return;
+            if (melodyShouldFade) {
+                melodyShouldFade = false;
+                setMelodyLevel(MELODY_LEVEL, MELODY_FADE_MS);
+            }
+            updateMusicToggle();
+        });
         audio.addEventListener("pause", updateMusicToggle);
         audio.addEventListener("error", updateMusicToggle);
         musicToggle.addEventListener("click", () => {
-            if (audio.paused) playBackgroundMusic();
-            else audio.pause();
+            if (audio.paused) {
+                unlockMelodyContext();
+                playBackgroundMusic();
+            } else {
+                melodyShouldFade = false;
+                setMelodyLevel(0);
+                audio.pause();
+            }
         });
     }
 
