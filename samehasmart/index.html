@@ -141,15 +141,9 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
    <span class="gg-portal-medallion"><img src="./gift-wheel/psd/medallion.webp" width="48" height="48" alt="" /></span>
    <span class="es-row-label">عجلة الهدايا</span><span class="es-row-meta" dir="ltr">Gift Wheel</span>
  </a>
- <button type="button" class="es-row" data-es-info="es-game-plan"><span class="es-row-icon" aria-hidden="true">▦</span><span class="es-row-label">لعبة <bdi dir="ltr">16-bit</bdi></span><span class="es-row-meta">قريبًا</span></button>
- <button type="button" class="es-row" data-es-info="es-book-plan"><span class="es-row-icon" aria-hidden="true">▣</span><span class="es-row-label">احجز مكانك في بازار رمضان</span><span class="es-row-meta">قريبًا</span></button>
- <button type="button" class="es-row" data-es-info="es-contact-plan" data-es-channel="واتساب"><span class="es-row-icon" aria-hidden="true">◌</span><span class="es-row-label">واتساب</span><span class="es-row-meta">قيد التجهيز</span></button>
- <button type="button" class="es-row" data-es-info="es-contact-plan" data-es-channel="ماسنجر"><span class="es-row-icon" aria-hidden="true">⌁</span><span class="es-row-label">ماسنجر</span><span class="es-row-meta">قيد التجهيز</span></button>
- <button type="button" class="es-row" data-es-info="es-contact-plan" data-es-channel="شكاوى واقتراحات"><span class="es-row-icon" aria-hidden="true">＋</span><span class="es-row-label">شكاوى واقتراحات</span><span class="es-row-meta">قيد التجهيز</span></button>
- <button type="button" class="es-row" data-es-info="es-contact-plan" data-es-channel="صفحة الآراء"><span class="es-row-icon" aria-hidden="true">☆</span><span class="es-row-label">صفحة الآراء</span><span class="es-row-meta">قيد التجهيز</span></button>
 </section>
 <nav class="es-social" aria-label="روابط سميحة"><h2>تابع سميحة مارت</h2><div id="es-social-links" class="es-social-links"></div></nav>
-<div class="es-utilities" aria-label="التحكم في المعاينة"><button type="button" id="winter-audio-toggle" aria-pressed="false">اكتم المزيكا</button><button type="button" id="restart-main">أعد الانترو</button></div>
+<div class="es-utilities" aria-label="التحكم في المعاينة"><button type="button" id="winter-audio-toggle" aria-pressed="false">اكتم المزيكا</button></div>
 <div class="gg-source-note"><a href="./esqat/credits.html" aria-label="VoiceBosch، صاحب تسجيل صوت سانتا">VoiceBosch</a></div>
 <div class="es-footer-surface">
 <footer class="site-footer">
@@ -169,9 +163,6 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
 
             </footer>
 </div>
-<dialog class="es-info" id="es-game-plan" aria-labelledby="es-game-title" dir="rtl"><h2 id="es-game-title">لعبة <bdi dir="ltr">16-bit</bdi></h2><p>تحدّي أعلى سكور على مدار يومين، يقفل في آخر ساعة من البازار. جايزة كبيرة للأول وهديتين للتاني والتالت.</p><p>اللعبة والشخصيات والتراك المستقل لسه قيد التصميم.</p><form method="dialog"><button type="submit">رجوع</button></form></dialog>
-<dialog class="es-info" id="es-book-plan" aria-labelledby="es-book-title" dir="rtl"><h2 id="es-book-title">احجز مكانك في بازار رمضان</h2><p>ده مكان زر الحجز. هنفعّله بعد اعتماد طريقة الحجز.</p><form method="dialog"><button type="submit">رجوع</button></form></dialog>
-<dialog class="es-info" id="es-contact-plan" aria-labelledby="es-contact-title" dir="rtl"><h2 id="es-contact-title">قيد التجهيز</h2><p>مكان الرابط في التقسيمة. هنفعّله بعد تأكيد وجهته.</p><form method="dialog"><button type="submit">رجوع</button></form></dialog>
  <dialog class="gifts gift-game" id="gifts" aria-labelledby="gg-title" dir="rtl">
   <button type="button" class="gg-close" id="gg-close" aria-label="ارجع لصفحة سميحة مارت">×</button>
   <button type="button" class="gg-sound" id="gg-sound" aria-label="اكتم صوت اللعبة" aria-pressed="false">♪</button>
@@ -333,7 +324,7 @@ async function start(){
 }
 function failed(){pause();press.hidden=false;loading.hidden=false;loading.textContent='الانترو ما تحمّلش. دوس PRESS تاني.';stage.dataset.stage='gate'}
 function previewMain(){run++;pause();stage.hidden=true;page.hidden=false;window.scrollTo(0,0);page.focus({preventScroll:true})}
-press.addEventListener('click',()=>{start();window.prepareRoll();},false);$('open-main').addEventListener('click',previewMain);$('replay').addEventListener('click',reset);$('restart-main').addEventListener('click',()=>location.reload());
+press.addEventListener('click',()=>{start();window.prepareRoll();},false);$('open-main').addEventListener('click',previewMain);$('replay').addEventListener('click',reset);
 sheet(0);sheet(1);
 const cover=document.querySelector('.es-cover img');if(cover)requestAnimationFrame(()=>cover.decode?.().catch(()=>{}));
 })();
