@@ -23,6 +23,22 @@ body>#world:has(+ #main.winter-main){background:linear-gradient(#400404 0%,#4004
 
 /* Display the supplied logo as vector art and leave only the vertical date separator. */
 #logo[data-shine="1"]::after{mask-image:url("sameha-logo-gold.svg");-webkit-mask-image:url("sameha-logo-gold.svg")}
-:is(#stage.stage,#sellers-stage) #details{width:max-content!important;max-width:58%;padding:0;border:0;border-radius:0;background:none;gap:.46em;text-shadow:0 1px 3px #330000;font-size:clamp(7.5px,var(--details-font,2.18cqw),18px)!important}
+:is(#stage.stage,#sellers-stage) #details{width:max-content!important;max-width:58%;padding:0;border:0;border-radius:0;background:none;gap:.46em;text-shadow:0 1px 3px #330000;font-size:var(--details-font,2.18cqw)!important}
 :is(#stage.stage,#sellers-stage) #details span+span{padding:0;border:0}
 #details .date-divider{color:#e8b970;font-weight:550}
+
+/* The tap target stays accessible, while the pin itself follows the slider directly. */
+#map-launch.cover-map-button,
+#map-launch.cover-map-button:hover,
+#map-launch.cover-map-button:focus-visible{border:0;border-radius:0;background:none;box-shadow:none;padding:0;color:#ffe2a6}
+#map-launch.cover-map-button{width:max(44px,var(--pin-size,9.5cqw));height:max(44px,var(--pin-size,9.5cqw));outline:none}
+#map-launch.cover-map-button:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:6px}
+#map-launch.cover-map-button svg{width:var(--pin-size,9.5cqw);height:var(--pin-size,9.5cqw);padding:0;display:block;filter:drop-shadow(0 1px 2px #280505b0)}
+#map-launch.cover-map-button[data-caption="on"]{width:max-content;max-width:62%;display:inline-flex;align-items:center;gap:.35em;font:750 clamp(10px,3cqw,15px)/1.12 SamehaCairo,Cairo,sans-serif}
+#map-launch.cover-map-button[data-caption="on"] svg{flex:0 0 auto}
+#map-launch-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+#map-launch-panel input[type="text"]{display:block;width:100%;border:1px solid #946775;border-radius:8px;background:#24151e;color:#fff1de;min-height:40px;padding:8px;font:inherit}
+
+#map-launch.cover-map-button svg{transform:rotate(var(--pin-angle,0deg));transform-origin:center}
+#map-launch.cover-map-button[data-caption="on"]{direction:ltr}
+#map-launch.cover-map-button[data-caption="on"][data-pin-side="right"]{flex-direction:row-reverse}

@@ -7,12 +7,13 @@ const specs={
  greeting:["Merry Christmas",518/10.24,235/15.36,452/10.24,1],
  halo:["وميض Merry Christmas",50,42,46,1],
  hashtag:["الهاشتاج",50,313/15.36,456/10.24,1],
+ "map-launch":["زر البحث عن بائع",50,71.77,9.5,4],
  details:["التاريخ والمكان",538/10.24,350/15.36,404/10.24,1],
  character:["شخصية سميحة",5.7,70-41*650/351*2/3,41,3],
  heading:["عنوان Sellers",29,53.8,70,2],
  rail:["بكرة اللوجوهات",29,59.9,70,2],
 };
-const order=["logo","event","greeting","halo","hashtag","character","heading","rail","details","floor"];
+const order=["logo","event","greeting","halo","hashtag","character","heading","rail","map-launch","details","floor"];
 const limits={x:[-45,100,.1,"يمين وشمال"],y:[-45,100,.1,"فوق وتحت"],w:[4,180,.1,"الحجم"],o:[0,100,1,"الشفافية"],tileSize:[8,28,.1,"مقاس كروت اللوجوهات"],tileGap:[0,9,.1,"المسافة بينهم"],haloSoft:[1,10,.1,"نعومة الوميض"],haloTime:[2,12,.1,"مدة النبضة"]};
 const visitorConfig=$("sameha-preview-config");
 const params=new URLSearchParams(visitorConfig?.content??(location.hash.length>1?location.hash.slice(1):$("editor-layout-default")?.content??""));
@@ -28,10 +29,16 @@ for(const id of order){
  if(raw){
   const [x,y,w,o,v]=raw.split(",").map(Number);
   const values={x,y,w,o};
-  for(const k of controls)if(Number.isFinite(values[k]))layers[id][k]=clampField(k,values[k]);
+  for(const k of controls)if(Number.isFinite(values[k]))layers[id][k]=id==="map-launch"&&k==="w"?bound(values[k],6,18):clampField(k,values[k]);
   layers[id].v=v!==0;
  }
 }
+if(!params.has("map-launch"))layers["map-launch"].y=round(layers.heading.y-.03);
+let pinRotation=bound(Number(params.get("pinRotation"))||0,-180,180);
+let pinSide=params.get("pinSide")==="right"?"right":"left";
+let searchText=(params.get("searchText")??"").slice(0,40);
+let searchHint=(params.get("searchHint")??"").slice(0,60);
+const defaultSearchHint="مثلاً: MOOteva أو B07";
 if(!params.has("halo"))layers.halo={...layers.greeting,v:currentArt==="gold"&&layers.greeting.v};
 if(params.has("haloSoft")&&Number.isFinite(+params.get("haloSoft")))soft=clampField("haloSoft",+params.get("haloSoft"));
 if(params.has("haloTime")&&Number.isFinite(+params.get("haloTime")))time=clampField("haloTime",+params.get("haloTime"));
@@ -151,8 +158,22 @@ function draw(id){
  el.hidden=!s.v;
  if(id==="logo")el.dataset.shine=shine?"1":"0";
  if(id==="halo"){$("halo-blur").setAttribute("stdDeviation",String(soft));document.documentElement.style.setProperty("--halo-duration",time+"s");}
- if(id==="heading"){el.style.fontSize="clamp(12px,"+(s.w*8.25/70)+"cqw,68px)";$("map-launch").style.top=(s.y-.03)+"%";}
- if(id==="details")el.style.setProperty("--details-font",(s.w*.0717)+"cqw");
+ if(id==="heading"){el.style.fontSize="clamp(12px,"+(s.w*8.25/70)+"cqw,68px)";}
+ if(id==="map-launch"){
+  const label=$("map-launch-label"),cleanLabel=searchText.trim();
+  label.dir="auto";label.textContent=cleanLabel;label.hidden=!cleanLabel;el.dataset.caption=cleanLabel?"on":"off";
+  el.style.setProperty("--pin-size",s.w+"cqw");
+  el.style.setProperty("--pin-angle",pinRotation+"deg");el.dataset.pinSide=pinSide;
+  el.style.width="";el.title=cleanLabel||"دوّر على بائع";
+  el.setAttribute("aria-label",cleanLabel||"دوّر على بائع في خريطة البازار");
+  sellerSearch.placeholder=searchHint.trim()||defaultSearchHint;
+ }
+ if(id==="details"){
+  // Preserve the current visual size near 13.7%, but map the lower range to genuinely smaller type.
+  const w=s.w;
+  const size=w<13.7?.73+(w-4)*(1.74-.73)/9.7:w<30.4?1.74+(w-13.7)*(2.18-1.74)/16.7:w*.0717;
+  el.style.setProperty("--details-font",size+"cqw");
+ }
  if(id==="rail"){el.style.setProperty("--tile",tile+"cqw");el.style.setProperty("--gap",gap+"cqw");el.dataset.gifts=gifts?"1":"0";loopMeasureDirty=true;}
 }
 const reduceRollMotion=matchMedia("(prefers-reduced-motion: reduce)");
