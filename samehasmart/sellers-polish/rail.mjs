@@ -34,6 +34,7 @@ for(const id of order){
  }
 }
 if(!params.has("map-launch"))layers["map-launch"].y=round(layers.heading.y-.03);
+let searchFont=params.has("searchFont")&&Number.isFinite(+params.get("searchFont"))?bound(+params.get("searchFont"),1.5,7):3;
 let pinRotation=bound(Number(params.get("pinRotation"))||0,-180,180);
 let pinSide=params.get("pinSide")==="right"?"right":"left";
 let searchText=(params.get("searchText")??"").slice(0,40);
@@ -65,8 +66,12 @@ const sellers=Array.from({length:120},(_,i)=>{
  const zone=Math.floor(i/20),slot=i%20;
  return {id:i+1,zone,slot,code:boothNumber(zone,slot),name:i===26?"MOOteva Studio":"بائع "+(i+1)};
 });
+const sampleBrandLogos=Object.freeze({1:'8 Street',2:'Black Fox Coffee',3:'Al Shaheen Electric',4:'Hamzawy Holding',5:'Avena Group',6:'Grand Shawerma',7:'UNO',9:'Torinno',10:'Lotfy',11:'Portobello Lounge',12:'Wonka'});
+const logoSampleFit=Object.freeze({"3":[3.077,"dark"],"1":[1.197,"light"],"9":[1.0,"dark"],"6":[0.59,"dark"],"7":[1.905,"light"],"12":[1.538,"light"],"4":[1.614,"dark"],"5":[1.147,"dark"],"11":[1.123,"dark"],"2":[3.158,"dark"],"10":[1.782,"dark"]});
 const sampleLogos={1:"slot-01-square.svg",2:"slot-02-tall.svg",27:"mooteva-wide.svg"};
 const demoSeller=sellers[26];let currentSeller=demoSeller;
+const sampleStands=Object.entries(sampleBrandLogos).map(([id,name],i)=>({...sellers[i*9],name:name+" (عيّنة)",sampleId:Number(id),logoSrc:"logo-samples/"+id+".webp"}));
+const sampleStandById=new Map(sampleStands.map(s=>[s.id,s]));
 function mapEl(tag,attrs,label){
  const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
  for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
@@ -122,7 +127,7 @@ $("map-outline").addEventListener("change",()=>paintSeller(currentSeller));
 function normalizeName(value){return value.toLowerCase().trim().replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[أإآ]/g,"ا");}
 sellerSearch.addEventListener("input",()=>{
  const q=normalizeName(sellerSearch.value);results.replaceChildren();results.hidden=!q;if(!q)return;
- const matches=sellers.filter(s=>normalizeName(s.name).includes(q)||s.code.toLowerCase().includes(q)||String(s.id)===q||(s===demoSeller&&"موتيفا".includes(q)));
+ const matches=sellers.map(s=>sampleStandById.get(s.id)??s).filter(s=>normalizeName(s.name).includes(q)||s.code.toLowerCase().includes(q)||String(s.id)===q||(s===demoSeller&&"موتيفا".includes(q)));
  for(const s of matches.slice(0,8)){
   const button=document.createElement("button");button.type="button";button.textContent=s.name+" · "+s.code;
   button.onclick=()=>{openSellerMap(s);$("map-location").setAttribute("tabindex","-1");$("map-location").focus();};results.append(button);
@@ -130,10 +135,10 @@ sellerSearch.addEventListener("input",()=>{
  if(!matches.length){const p=document.createElement("p");p.textContent="مفيش نتيجة. جرّب الاسم أو رقم زي B07.";results.append(p);}
 });
 sellerSearch.addEventListener("keydown",e=>{if(e.key==="Enter"&&!results.hidden){e.preventDefault();results.querySelector("button")?.click();}});
-const orderInRail=[sellers[0],demoSeller,...sellers.filter(s=>s!==sellers[0]&&s!==demoSeller)];
+const orderInRail=sampleStands;
 function addTile(s,copy){
  const el=document.createElement("button");el.type="button";el.className=s===demoSeller?"tile mooteva":"tile";
- const label=s===demoSeller?"MOOteva":"لوجو "+s.id, content=document.createElement("span");
+ const label=s.name, content=document.createElement("span");
  content.className="tile-content";
  function showLabel(){const fallback=document.createElement("span");fallback.className="tile-label";fallback.textContent=label;content.replaceChildren(fallback);}
  const source=s.logoSrc??(sampleLogos[s.id]&&"seller-demo/"+sampleLogos[s.id]);
@@ -142,7 +147,11 @@ function addTile(s,copy){
   img.decoding="async";img.addEventListener("error",showLabel,{once:true});img.src=new URL(source, import.meta.url).href;content.append(img);
  }else showLabel();
  el.dir=s===demoSeller?"ltr":"rtl";el.append(content);
- el.setAttribute("aria-label",`افتح مكان ${s.name} على خريطة البازار`);
+ const [ratio]=logoSampleFit[s.sampleId]??[1,"dark"];
+ const shape=bound(Math.log2(ratio),-1,1);
+ el.style.setProperty("--gift-width",(shape<0?.9+shape*.16:.9+shape*.1).toFixed(3));
+ el.style.setProperty("--gift-height",(shape<0?.91-shape*.07:.91-shape*.155).toFixed(3));
+ el.setAttribute("aria-label",`افتح مكان ${s.name} التجريبي على خريطة البازار`);
  el.setAttribute("aria-haspopup","dialog");el.dataset.seller=String(s.id);el.dataset.copy=copy;
  if(copy!=="main"){el.tabIndex=-1;el.setAttribute("aria-hidden","true");}
  el.addEventListener("click",()=>openSellerMap(s));$("tiles").append(el);
@@ -163,6 +172,7 @@ function draw(id){
   const label=$("map-launch-label"),cleanLabel=searchText.trim();
   label.dir="auto";label.textContent=cleanLabel;label.hidden=!cleanLabel;el.dataset.caption=cleanLabel?"on":"off";
   el.style.setProperty("--pin-size",s.w+"cqw");
+  el.style.setProperty("--search-font",searchFont+"cqw");
   el.style.setProperty("--pin-angle",pinRotation+"deg");el.dataset.pinSide=pinSide;
   el.style.width="";el.title=cleanLabel||"دوّر على بائع";
   el.setAttribute("aria-label",cleanLabel||"دوّر على بائع في خريطة البازار");

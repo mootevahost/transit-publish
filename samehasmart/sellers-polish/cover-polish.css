@@ -42,3 +42,17 @@ body>#world:has(+ #main.winter-main){background:linear-gradient(#400404 0%,#4004
 #map-launch.cover-map-button svg{transform:rotate(var(--pin-angle,0deg));transform-origin:center}
 #map-launch.cover-map-button[data-caption="on"]{direction:ltr}
 #map-launch.cover-map-button[data-caption="on"][data-pin-side="right"]{flex-direction:row-reverse}
+
+#sellers-stage #rail[data-gifts="1"] .tiles{align-items:flex-end;gap:4cqw}
+#sellers-stage #rail[data-gifts="1"] .tile{
+ --box-width:calc(24.5cqw * var(--gift-width,1));--box-height:calc(28cqw * var(--gift-height,.98) / .98);
+ flex:0 0 var(--box-width);width:var(--box-width);min-width:var(--box-width);max-width:var(--box-width);height:var(--box-height);
+ background:transparent url("./seller-gift-frame-tall.svg") center/100% 100% no-repeat;border:0;border-radius:0;cursor:pointer
+}
+#sellers-stage #rail[data-gifts="1"] .tile::before{content:"";position:absolute;inset:0;pointer-events:none;mask:url("./seller-gift-fill.svg") center/100% 100% no-repeat;background:linear-gradient(160deg,#492027,#250b13);opacity:.19}
+#sellers-stage #rail[data-gifts="1"] .tile-content{inset:45.05% 22% 17.35%;z-index:1}
+#sellers-stage .tile-logo{object-fit:contain}
+
+.box-sample-note{max-width:35em;margin:.25rem auto .6rem;padding:0 .75rem;color:#f5dcae;text-align:center;font-size:.82rem}
+
+#map-launch-label{font-size:clamp(7px,var(--search-font,3cqw),34px)}
