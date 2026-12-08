@@ -20,3 +20,9 @@
 #main.winter-main .visitor-cover{padding-bottom:0}
 #stage:is([data-state="cloth-down"], [data-state="winter"],.behind) #world{background:linear-gradient(#400404 0%,#400404 40%,#3a0509 100%)}
 body>#world:has(+ #main.winter-main){background:linear-gradient(#400404 0%,#400404 40%,#3a0509 100%)}
+
+/* Display the supplied logo as vector art and leave only the vertical date separator. */
+#logo[data-shine="1"]::after{mask-image:url("sameha-logo-gold.svg");-webkit-mask-image:url("sameha-logo-gold.svg")}
+:is(#stage.stage,#sellers-stage) #details{width:max-content!important;max-width:58%;padding:0;border:0;border-radius:0;background:none;gap:.46em;text-shadow:0 1px 3px #330000;font-size:clamp(7.5px,var(--details-font,2.18cqw),18px)!important}
+:is(#stage.stage,#sellers-stage) #details span+span{padding:0;border:0}
+#details .date-divider{color:#e8b970;font-weight:550}

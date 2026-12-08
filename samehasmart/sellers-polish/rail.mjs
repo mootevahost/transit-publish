@@ -152,7 +152,7 @@ function draw(id){
  if(id==="logo")el.dataset.shine=shine?"1":"0";
  if(id==="halo"){$("halo-blur").setAttribute("stdDeviation",String(soft));document.documentElement.style.setProperty("--halo-duration",time+"s");}
  if(id==="heading"){el.style.fontSize="clamp(12px,"+(s.w*8.25/70)+"cqw,68px)";$("map-launch").style.top=(s.y-.03)+"%";}
- if(id==="details")el.style.fontSize="clamp(8px,"+(s.w*.051)+"cqw,20px)";
+ if(id==="details")el.style.setProperty("--details-font",(s.w*.0717)+"cqw");
  if(id==="rail"){el.style.setProperty("--tile",tile+"cqw");el.style.setProperty("--gap",gap+"cqw");el.dataset.gifts=gifts?"1":"0";loopMeasureDirty=true;}
 }
 const reduceRollMotion=matchMedia("(prefers-reduced-motion: reduce)");
