@@ -1,0 +1,33 @@
+const vendors=[
+ {name:'مكان لوجو ١'}, {name:'مكان لوجو ٢'}, {name:'مكان لوجو ٣'},
+ {name:'مكان لوجو ٤'}, {name:'مكان لوجو ٥'}, {name:'مكان لوجو ٦'},
+];
+const social=[
+ {name:'إنستجرام',key:'ig',pages:[{label:'إنستجرام سميحة',url:'https://www.instagram.com/sameha_khoder/'}]},
+ {name:'تيك توك',key:'tt',pages:[{label:'تيك توك سميحة',url:'https://www.tiktok.com/@sameha_khoder'}]},
+ {name:'فيسبوك',key:'fb',pages:[{label:'فيسبوك سميحة مارت',url:'https://www.facebook.com/profile.php?id=61574804576678'}]},
+];
+const icons={
+ ig:'<rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17" cy="7" r="1" fill="currentColor"/>',
+ tt:'<path fill="currentColor" d="M15 3c.5 3 2.1 4.4 5 4.7v3a8.2 8.2 0 0 1-5-1.5v6.4a5.4 5.4 0 1 1-5.4-5.4h1.1v3.1a2.4 2.4 0 1 0 1.2 2.1V3z"/>',
+ fb:'<path fill="currentColor" d="M14.4 22v-8.7h3l.5-3.4h-3.5V7.7c0-1 .3-1.7 1.8-1.7H18V3a22 22 0 0 0-2.6-.1c-2.7 0-4.6 1.6-4.6 4.5V10H8v3.4h2.8V22z"/>',
+};
+const one=id=>document.getElementById(id);
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+(icons[k]||'')+'</svg>';
+function socialLink(page,key,badge){
+ const a=document.createElement('a');a.href=page.url;a.target='_blank';a.rel='noopener noreferrer';
+ a.innerHTML=icon(key);
+ if(badge){a.className='es-social-badge';a.setAttribute('aria-label',page.label);a.title=page.label;}else a.append(document.createTextNode(page.label));
+ return a;
+}
+for(const platform of social){
+ if(platform.pages.length===1){one('es-social-links').append(socialLink(platform.pages[0],platform.key,true));continue;}
+ if(platform.pages.length<2)continue;
+ const d=document.createElement('details');d.className='es-social-group';
+ const s=document.createElement('summary');s.className='es-social-badge';s.setAttribute('aria-label',platform.name);s.innerHTML=icon(platform.key);
+ const ul=document.createElement('ul');for(const page of platform.pages){const li=document.createElement('li');li.append(socialLink(page,platform.key,false));ul.append(li)}
+ d.append(s,ul);one('es-social-links').append(d);
+}
+for(const b of document.querySelectorAll('[data-es-info]'))b.addEventListener('click',()=>{
+ const modal=one(b.dataset.esInfo);if(b.dataset.esChannel)one('es-contact-title').textContent=b.dataset.esChannel;modal.showModal();
+});
