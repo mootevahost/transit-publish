@@ -155,7 +155,7 @@ function addTile(s,copy){
  el.setAttribute("aria-label",`افتح مكان ${s.name} التجريبي على خريطة البازار`);
  el.setAttribute("aria-haspopup","dialog");el.dataset.seller=String(s.id);el.dataset.copy=copy;
  if(copy!=="main"){el.tabIndex=-1;el.setAttribute("aria-hidden","true");}
- el.addEventListener("click",()=>openSellerMap(s));$("tiles").append(el);
+ el.addEventListener("click",()=>openCinematicSellerMap(s));$("tiles").append(el);
 }
 const reserve=24;
 orderInRail.slice(-reserve).forEach(s=>addTile(s,"before"));
@@ -458,3 +458,33 @@ currentCinematicMap();
 cinematicMapLink.addEventListener("focus",currentCinematicMap);
 cinematicMapLink.addEventListener("pointerdown",currentCinematicMap);
 map.querySelector(".map-top").after(cinematicMapLink);
+
+/* Seller logos open the new map directly. Keep the search dialog as a separate entry point. */
+const sellerMapPreview=document.createElement("dialog");
+sellerMapPreview.setAttribute("aria-labelledby","seller-map-preview-title");
+Object.assign(sellerMapPreview.style,{width:"min(calc(100% - 24px), 830px)",maxHeight:"90dvh",padding:"0",margin:"auto",background:"#231424",color:"#fff2db",border:"1px solid #c8916b",borderRadius:"16px",overflow:"hidden"});
+const sellerMapHeading=document.createElement("h2");
+sellerMapHeading.id="seller-map-preview-title";
+sellerMapHeading.textContent="خريطة البازار";
+Object.assign(sellerMapHeading.style,{margin:"0",fontSize:"1.05rem"});
+const closeSellerMap=document.createElement("button");
+closeSellerMap.type="button";closeSellerMap.autofocus=true;
+closeSellerMap.textContent="اقفل ×";
+Object.assign(closeSellerMap.style,{minHeight:"40px",padding:"5px 12px",border:"1px solid #d5a16d",borderRadius:"10px",color:"#fff2db",background:"#442636",cursor:"pointer",font:"inherit"});
+closeSellerMap.addEventListener("click",()=>sellerMapPreview.close());
+const sellerMapBar=document.createElement("div");
+Object.assign(sellerMapBar.style,{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"12px",padding:"8px 12px"});
+sellerMapBar.append(sellerMapHeading,closeSellerMap);
+const sellerMapFrame=document.createElement("iframe");
+sellerMapFrame.title="خريطة داخل البازار";
+Object.assign(sellerMapFrame.style,{width:"100%",height:"min(76dvh, 740px)",display:"block",border:"0"});
+sellerMapPreview.append(sellerMapBar,sellerMapFrame);
+sellerMapPreview.addEventListener("close",()=>sellerMapFrame.removeAttribute("src"));
+document.body.append(sellerMapPreview);
+function openCinematicSellerMap(s){
+ const url=new URL("../bazaar-map.html",import.meta.url);
+ url.searchParams.set("stand",s.code);
+ if(s.sampleId)url.searchParams.set("sample",String(s.sampleId));
+ sellerMapFrame.src=url.href;
+ if(!sellerMapPreview.open)sellerMapPreview.showModal();
+}
