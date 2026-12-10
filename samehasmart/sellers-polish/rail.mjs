@@ -458,7 +458,7 @@ const currentCinematicMap=()=>{
  const url=new URL("../bazaar-map.html",import.meta.url);
  url.searchParams.set("stand",currentSeller.code);
  if(currentSeller.sampleId)url.searchParams.set("sample",String(currentSeller.sampleId));
- url.searchParams.set("v","radar-map-1");
+ url.searchParams.set("v","nutcracker-map-2");
  cinematicMapLink.href=url.href;
 };
 currentCinematicMap();
@@ -477,7 +477,8 @@ sellerMapPreview.setAttribute("aria-labelledby","seller-map-preview-title");
 Object.assign(sellerMapPreview.style,{width:"min(calc(100% - 24px), 830px)",maxHeight:"90dvh",padding:"0",margin:"auto",background:"rgba(20,14,23,.84)",backdropFilter:"blur(12px)",color:"#fff2db",border:"1px solid #c8916b",borderRadius:"16px",overflow:"hidden"});
 const sellerMapHeading=document.createElement("h2");
 sellerMapHeading.id="seller-map-preview-title";
-sellerMapHeading.textContent="ميني ماب بازار سميحة";
+sellerMapHeading.textContent="Mini Map Sameha’s Mart";
+sellerMapHeading.lang="en";sellerMapHeading.dir="ltr";
 Object.assign(sellerMapHeading.style,{margin:"0",fontSize:"1.05rem"});
 const closeSellerMap=document.createElement("button");
 closeSellerMap.type="button";closeSellerMap.autofocus=true;
@@ -498,7 +499,7 @@ function openCinematicSellerMap(s){
  url.searchParams.set("stand",s.code);
  if(s.sampleId)url.searchParams.set("sample",String(s.sampleId));
  url.searchParams.set("embedded","1");
- url.searchParams.set("v","radar-map-1");
+ url.searchParams.set("v","nutcracker-map-2");
  sellerMapFrame.src=url.href;
  if(!sellerMapPreview.open)sellerMapPreview.showModal();
 }
