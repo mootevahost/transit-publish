@@ -119,6 +119,7 @@ function paintSeller(s){
 }
 function openSellerMap(s){
  currentSeller=s;sellerSearch.value="";results.hidden=true;$("map-outline").checked=false;paintSeller(s);
+ currentCinematicMap();
  if(!map.open)map.showModal();
 }
 $("map-launch").addEventListener("click",()=>{openSellerMap(currentSeller);sellerSearch.focus();});
@@ -442,3 +443,18 @@ function installApprovedLayout(a){
  sellerSearch.placeholder=a.mapSearchPlaceholder;
 }
 if(visitorConfig)installApprovedLayout(approvedLayout);
+
+/* Optional cinematic view of the existing demo map; existing search stays available. */
+const cinematicMapLink=document.createElement("a");
+cinematicMapLink.textContent="جرّب خريطة ليلة كسارة البندق";
+Object.assign(cinematicMapLink.style,{display:"inline-block",marginBlock:"0 12px",padding:"10px 14px",borderRadius:"10px",background:"#ffe6b1",color:"#421a2b",fontWeight:"800",textDecoration:"underline"});
+const currentCinematicMap=()=>{
+ const url=new URL("../bazaar-map.html",import.meta.url);
+ url.searchParams.set("stand",currentSeller.code);
+ if(currentSeller.sampleId)url.searchParams.set("sample",String(currentSeller.sampleId));
+ cinematicMapLink.href=url.href;
+};
+currentCinematicMap();
+cinematicMapLink.addEventListener("focus",currentCinematicMap);
+cinematicMapLink.addEventListener("pointerdown",currentCinematicMap);
+map.querySelector(".map-top").after(cinematicMapLink);
