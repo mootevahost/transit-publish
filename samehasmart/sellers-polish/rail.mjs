@@ -119,7 +119,7 @@ function paintSeller(s){
 }
 function openSellerMap(s){
  currentSeller=s;sellerSearch.value="";results.hidden=true;$("map-outline").checked=false;paintSeller(s);
- currentCinematicMap();
+ if(visitorConfig){openCinematicSellerMap(s);return;}
  if(!map.open)map.showModal();
 }
 $("map-launch")?.addEventListener("click",()=>{openSellerMap(currentSeller);sellerSearch.focus();});
@@ -267,43 +267,43 @@ order.forEach(draw);
 const approvedLayout={
  "pressButtonScale": 162,
  "pressSize": 14.5,
- "hintFont": 13,
- "hintShiftX": 77,
- "hintShiftY": -57,
- "wheelShiftX": 1,
- "wheelShiftY": 73,
- "social-captionShiftX": 0,
- "social-captionShiftY": 0,
+ "hintFont": 14.5,
+ "hintShiftX": 88,
+ "hintShiftY": -50,
+ "wheelShiftX": 0,
+ "wheelShiftY": 58,
+ "social-captionShiftX": 3,
+ "social-captionShiftY": 9,
  "social-iconsShiftX": 1,
  "social-iconsShiftY": 25,
  "heading.x": 27.1,
  "heading.y": 64.7,
- "rail.x": 19.1,
- "rail.y": 70.3,
+ "rail.x": 17,
+ "rail.y": 70.9,
  "map-launch.x": 20.6,
  "map-launch.y": 96.9,
  "searchText": "أو  دوس هنا و إوصل للبائع أسرع",
  "searchFont": 3.7,
  "pinRotation": -42,
- "winter-audio-toggle.x": 3.7,
- "winter-audio-toggle.y": 11.8,
- "social-igShiftX": 2,
- "social-igShiftY": -25,
- "social-ttShiftX": -2,
- "social-ttShiftY": -22,
- "social-fbShiftX": -6,
- "social-fbShiftY": -21,
+ "winter-audio-toggle.x": 6.1,
+ "winter-audio-toggle.y": 12.2,
+ "social-igShiftX": -27,
+ "social-igShiftY": -28,
+ "social-ttShiftX": -3,
+ "social-ttShiftY": 11,
+ "social-fbShiftX": -1,
+ "social-fbShiftY": -15,
  "socialFont": 19,
- "wheelH": 46,
- "wheelSize": 33,
+ "wheelH": 54,
+ "wheelSize": 34,
  "wheelMeta": "",
  "wheelLabel": "Gift Wheel",
- "wheel-iconShiftX": -212,
- "wheel-iconShiftY": -1,
+ "wheel-iconShiftX": -176,
+ "wheel-iconShiftY": -2,
  "wheel-iconScale": 180,
- "wheel-captionShiftX": 32,
- "wheel-captionShiftY": -3,
- "wheelWidth": 82,
+ "wheel-captionShiftX": 29,
+ "wheel-captionShiftY": -1,
+ "wheelWidth": 68,
  "social-captionScale": 90,
  "socialShiftX": 0,
  "socialShiftY": 88,
@@ -312,7 +312,7 @@ const approvedLayout={
  "contentSpace": 60,
  "heading.w": 98.1,
  "sellerHeading": "Sellers",
- "hintText": "اضغط على لوجو البراند واوصله اسرع",
+ "hintText": "إضغط على لوجو البراند و إوصلّه أسرع",
  "mapClose": "Close × ",
  "mapEmpty": "مفيش نتيجة  -  جرّب الاسم أو رقم زي B07.",
  "mapDirections": "في النموذج ده ... الخط المنقّط بيوضّح المسار لحد منطقة {zone}، وبعدين للستاند {stand}.",
@@ -320,42 +320,47 @@ const approvedLayout={
  "mapPitchDark": "أرض 2",
  "mapPitchLight": "أرض ملعب هلنان ",
  "mapSearchPlaceholder": "إبحث عن البراند اللى بتدور عليه  و إوصل ليه أسرع",
- "play-stickerScale": 154,
- "play-stickerShiftY": -41,
+ "play-stickerScale": 155,
+ "play-stickerShiftY": -45,
  "play-stickerShiftX": 0,
  "footerSize": 8,
- "footerStudioFont": 12.5,
- "footerHeight": 204,
+ "footerStudioFont": 11.5,
+ "footerHeight": 154,
  "footerTextBottom": 25,
  "footerTextGap": 9,
- "footerShiftX": 8,
- "footerShiftY": 8,
+ "footerShiftX": 1,
+ "footerShiftY": 20,
  "footerScale": 128,
- "footerWidth": 86,
+ "footerWidth": 100,
  "map-launch.w": 9.9,
  "logo.w": 51.5,
  "logo.x": 28.4,
  "logo.y": 2.5,
  "event.x": 24.2,
  "event.y": 18.9,
- "hashtag.x": 49.3,
- "hashtag.y": 58.4,
- "hashtag.w": 43.3,
+ "hashtag.x": 48.8,
+ "hashtag.y": 57.3,
+ "hashtag.w": 45.6,
  "details.x": 30.2,
  "details.y": 22.8,
  "details.w": 38.5,
- "greeting.x": 39.2,
- "greeting.y": 30.5,
+ "greeting.x": 39,
+ "greeting.y": 28,
  "footer-captionShiftX": 0,
- "footer-captionShiftY": -6,
+ "footer-captionShiftY": -7,
  "footer-studioShiftX": 0,
- "footer-studioShiftY": -9,
+ "footer-studioShiftY": -17,
  "stickerAnchorY": 85,
  "footerStudioText": "MOOteva Transit",
- "footer-studioScale": 126,
+ "footer-studioScale": 97,
  "footerLabel": "Powered By",
- "footer-captionScale": 90,
- "socialTitle": "Follow Sameha’s Mart"
+ "footer-captionScale": 62,
+ "socialTitle": "Follow Sameha’s Mart",
+ "bannerWidth": 274,
+ "bannerHeight": 74,
+ "wheel-captionScale": 97,
+ "hashtagArtFont": 4.9,
+ "wheelScale": 139
 };
 function installApprovedLayout(a){
  const q=s=>document.querySelector(s);
@@ -368,31 +373,34 @@ function installApprovedLayout(a){
  #sameha-gate-pill{transform-box:view-box;transform-origin:50% 50%;transform:scale(${a.pressButtonScale/100})}
  #main .visitor-cover{container-type:inline-size;overflow:visible}
  #main #map-launch{display:none!important}
- #main #seller-map-hint{position:relative;z-index:4;width:min(63%,225px);max-width:100%;font:750 clamp(9px,3.15vw,${a.hintFont}px)/1.3 SamehaCairo,Cairo,sans-serif;text-align:right;white-space:nowrap;translate:clamp(4px,calc(100vw - 331px),${a.hintShiftX+14}px) ${a.hintShiftY}px}
+ #main #seller-map-hint{position:relative;z-index:4;width:min(63%,225px);max-width:100%;font:750 clamp(9px,3.15vw,${a.hintFont}px)/1.3 SamehaCairo,Cairo,sans-serif;text-align:right;white-space:nowrap;translate:clamp(4px,calc(100vw - 304px),${a.hintShiftX}px) ${a.hintShiftY}px}
  #main.winter-main #winter-audio-toggle{position:absolute;z-index:25;display:grid;place-items:center;border:0;background:none;color:#ffe5b6;padding:0;width:44px;height:44px;border-radius:0;box-shadow:none}
  #winter-audio-toggle svg{width:26px;height:26px;overflow:visible;filter:drop-shadow(0 1px 2px #261015b0)}
  #winter-audio-toggle .audio-slash,#winter-audio-toggle[aria-pressed=true] .audio-waves{display:none}
  #winter-audio-toggle[aria-pressed=true] .audio-slash{display:initial}
  #main.winter-main .es-stack{position:relative;width:${a.wheelWidth}%;margin-top:${a.contentSpace}px}
- #main.winter-main .es-stack .gg-portal{height:${a.wheelH}px;translate:${a.wheelShiftX}px ${a.wheelShiftY}px;
+ #main.winter-main .es-stack .gg-portal{height:${a.wheelH}px;translate:${a.wheelShiftX}px ${a.wheelShiftY}px;scale:${a.wheelScale/100};
    position:relative;isolation:isolate;border-color:#efca858f;
    background:radial-gradient(ellipse at 50% 110%,#315e4a61,transparent 75%),linear-gradient(90deg,#122d2866,#233a2c36 48%,#122d2866);
    box-shadow:inset 0 1px 0 #ffe0a127,0 7px 18px #16060f47}
  #main.winter-main .es-stack .gg-portal::before{content:"";position:absolute;inset:3px;border-radius:6px;border-block:1px solid #efca8540;pointer-events:none;z-index:-1}
  #main.winter-main .es-stack .gg-portal::after{content:"";position:absolute;inset-inline-end:11px;top:50%;width:6px;height:6px;translate:0 -50%;rotate:45deg;border:1px solid #eccc83a8;pointer-events:none;z-index:-1}
- #main.winter-main .gg-portal .es-row-label{font-size:clamp(23px,8vw,${a.wheelSize}px);translate:${a['wheel-captionShiftX']}px ${a['wheel-captionShiftY']}px;white-space:nowrap}
+ #main.winter-main .gg-portal .es-row-label{font-size:clamp(23px,8vw,${a.wheelSize}px);translate:${a['wheel-captionShiftX']}px ${a['wheel-captionShiftY']}px;scale:${a['wheel-captionScale']/100};white-space:nowrap}
  #main.winter-main .gg-portal-medallion{translate:clamp(${a['wheel-iconShiftX']}px,calc(-65.3vw + 59px),-120px) ${a['wheel-iconShiftY']}px;scale:${a['wheel-iconScale']/100};pointer-events:none}
  #main.winter-main .main-wrap{position:relative;overflow-x:clip}
- #main.winter-main #play-win-sticker{position:absolute;top:${a.stickerAnchorY}px;translate:${a['play-stickerShiftX']}px ${a['play-stickerShiftY']}px;scale:${a['play-stickerScale']/100};inset-inline:0;margin-inline:auto;z-index:8;width:clamp(120px,51%,184px);display:block;height:auto;pointer-events:none;transform:translateY(-100%)}
+ #main.winter-main #play-win-sticker{position:absolute;top:${a.stickerAnchorY}px;translate:${a['play-stickerShiftX']}px ${a['play-stickerShiftY']}px;scale:${a['play-stickerScale']/100};inset-inline:0;margin-inline:auto;z-index:8;width:min(${a.bannerWidth}px,calc((100vw - 18px) / ${a['play-stickerScale']/100}));display:block;height:${a.bannerHeight}px;object-fit:fill;pointer-events:none;transform:translateY(-100%)}
  #main.winter-main .es-social{translate:${a.socialShiftX}px ${a.socialShiftY}px;scale:${a.socialScale/100}}
  #main.winter-main .es-social h2{font-size:${a.socialFont}px;translate:${a['social-captionShiftX']}px ${a['social-captionShiftY']}px;scale:${a['social-captionScale']/100}}
  #main.winter-main .es-social #es-social-links{gap:${a.socialGap}px;translate:${a['social-iconsShiftX']}px ${a['social-iconsShiftY']}px}
  #es-social-links a[href*="instagram"]{translate:${a['social-igShiftX']}px ${a['social-igShiftY']}px}
  #es-social-links a[href*="tiktok"]{translate:${a['social-ttShiftX']}px ${a['social-ttShiftY']}px}
- #es-social-links a[href*="facebook"]{translate:${a['social-fbShiftX']}px ${a['social-fbShiftY']}px}
+ #main.winter-main nav.es-social #es-social-links{gap:${a.socialGap+12}px!important;translate:${a['social-iconsShiftX']}px ${a['social-iconsShiftY']}px!important}
+ #main.winter-main nav.es-social #es-social-links a.es-social-badge[href*="instagram"]{translate:${a['social-igShiftX']}px ${a['social-igShiftY']}px!important}
+ #main.winter-main nav.es-social #es-social-links a.es-social-badge[href*="tiktok"]{translate:${a['social-ttShiftX']}px ${a['social-ttShiftY']}px!important}
+ #main.winter-main nav.es-social #es-social-links a.es-social-badge[href*="facebook"]{translate:${a['social-fbShiftX']}px ${a['social-fbShiftY']}px!important}
  #main.winter-main .es-footer-surface{
-   width:auto;margin-inline:calc(-1 * clamp(15px,4vw,60px));
-   min-height:${a.footerHeight}px;translate:0 ${a.footerShiftY}px;scale:1 ${a.footerScale/100}
+   width:auto;margin-inline:calc(-1 * clamp(15px,4vw,60px) + (100% - ${a.footerWidth}%) / 2);
+   min-height:${a.footerHeight}px;translate:${a.footerShiftX}px ${a.footerShiftY}px;scale:1 ${a.footerScale/100}
  }
  @media(min-width:431px){#main.winter-main .es-footer-surface{margin-inline:-17px}}
  #main.winter-main .es-footer-surface .site-footer{padding-bottom:${a.footerTextBottom}px;gap:${a.footerTextGap}px;scale:${a.footerScale/100} 1}
@@ -409,6 +417,7 @@ function installApprovedLayout(a){
   if(Number.isFinite(a[id+'.y']))el.style.top=a[id+'.y']+'%';
   if(Number.isFinite(a[id+'.w'])&&!['map-launch','details'].includes(id))el.style.width=a[id+'.w']+'%';
  }
+ if(Number.isFinite(a.hashtagArtFont))$('hashtag').style.setProperty('--artist-font',a.hashtagArtFont+'cqw');
  if(Number.isFinite(a['details.w']))$('details').style.setProperty('--details-font',a['details.w']*.0717+'cqw');
  const title=$('heading');title.style.width=a['heading.w']+'%';title.style.fontSize='clamp(12px,'+(a['heading.w']*8.25/70)+'cqw,68px)';const lettering=Array.from(title.childNodes).find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());if(lettering)lettering.textContent=a.sellerHeading;
  const cover=q('.visitor-cover');
@@ -440,7 +449,8 @@ function installApprovedLayout(a){
 }
 if(visitorConfig)installApprovedLayout(approvedLayout);
 
-/* Optional cinematic view of the existing demo map; existing search stays available. */
+/* The production page exposes only the cinematic map. */
+if(visitorConfig){map.remove();}else{
 const cinematicMapLink=document.createElement("a");
 cinematicMapLink.textContent="جرّب خريطة ليلة كسارة البندق";
 Object.assign(cinematicMapLink.style,{display:"inline-block",marginBlock:"0 12px",padding:"10px 14px",borderRadius:"10px",background:"#ffe6b1",color:"#421a2b",fontWeight:"800",textDecoration:"underline"});
@@ -455,8 +465,9 @@ currentCinematicMap();
 cinematicMapLink.addEventListener("focus",currentCinematicMap);
 cinematicMapLink.addEventListener("pointerdown",currentCinematicMap);
 map.querySelector(".map-top").after(cinematicMapLink);
+}
 
-/* Seller logos open the new map directly. Keep the search dialog as a separate entry point. */
+/* Seller logos go straight to the cinematic map and the selected booth. */
 const sellerMapPreview=document.createElement("dialog");
 sellerMapPreview.className="seller-map-preview";
 const sellerMapGlass=document.createElement("style");
