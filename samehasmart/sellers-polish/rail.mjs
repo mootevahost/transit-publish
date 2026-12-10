@@ -312,7 +312,7 @@ const approvedLayout={
  "contentSpace": 60,
  "heading.w": 98.1,
  "sellerHeading": "Sellers",
- "hintText": "دوس على لوجو البائع وشوف مكانه في أرض البازار",
+ "hintText": "دوس على لوجو البراند وشوف مكانه في أرض البازار",
  "mapClose": "Close × ",
  "mapEmpty": "مفيش نتيجة  -  جرّب الاسم أو رقم زي B07.",
  "mapDirections": "في النموذج ده ... الخط المنقّط بيوضّح المسار لحد منطقة {zone}، وبعدين للستاند {stand}.",
@@ -369,7 +369,7 @@ function installApprovedLayout(a){
  #main .visitor-cover{container-type:inline-size;overflow:visible}
  #main #map-launch.cover-map-button{z-index:24}
  #main #map-launch-label{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;text-align:start}
- #main #seller-map-hint{position:relative;z-index:4;width:min(63%,225px);max-width:100%;font-size:clamp(9px,2.55vw,10.5px);line-height:1.3;text-align:right;white-space:normal;translate:clamp(4px,calc(100vw - 331px),${a.hintShiftX+14}px) ${a.hintShiftY}px}
+ #main #seller-map-hint{position:relative;z-index:4;width:min(63%,225px);max-width:100%;font-size:clamp(7.5px,2.55vw,10.5px);line-height:1.3;text-align:right;white-space:nowrap;translate:clamp(4px,calc(100vw - 331px),${a.hintShiftX+14}px) ${a.hintShiftY}px}
  #main.winter-main #winter-audio-toggle{position:absolute;z-index:25;display:grid;place-items:center;border:0;background:none;color:#ffe5b6;padding:0;width:44px;height:44px;border-radius:0;box-shadow:none}
  #winter-audio-toggle svg{width:26px;height:26px;overflow:visible;filter:drop-shadow(0 1px 2px #261015b0)}
  #winter-audio-toggle .audio-slash,#winter-audio-toggle[aria-pressed=true] .audio-waves{display:none}
@@ -453,7 +453,7 @@ const currentCinematicMap=()=>{
  const url=new URL("../bazaar-map.html",import.meta.url);
  url.searchParams.set("stand",currentSeller.code);
  if(currentSeller.sampleId)url.searchParams.set("sample",String(currentSeller.sampleId));
- url.searchParams.set("v","wayfind-2");
+ url.searchParams.set("v","radar-map-1");
  cinematicMapLink.href=url.href;
 };
 currentCinematicMap();
@@ -463,8 +463,12 @@ map.querySelector(".map-top").after(cinematicMapLink);
 
 /* Seller logos open the new map directly. Keep the search dialog as a separate entry point. */
 const sellerMapPreview=document.createElement("dialog");
+sellerMapPreview.className="seller-map-preview";
+const sellerMapGlass=document.createElement("style");
+sellerMapGlass.textContent=".seller-map-preview::backdrop{background:rgba(13,9,17,.73);backdrop-filter:blur(8px) brightness(.72)}";
+document.head.append(sellerMapGlass);
 sellerMapPreview.setAttribute("aria-labelledby","seller-map-preview-title");
-Object.assign(sellerMapPreview.style,{width:"min(calc(100% - 24px), 830px)",maxHeight:"90dvh",padding:"0",margin:"auto",background:"#231424",color:"#fff2db",border:"1px solid #c8916b",borderRadius:"16px",overflow:"hidden"});
+Object.assign(sellerMapPreview.style,{width:"min(calc(100% - 24px), 830px)",maxHeight:"90dvh",padding:"0",margin:"auto",background:"rgba(20,14,23,.84)",backdropFilter:"blur(12px)",color:"#fff2db",border:"1px solid #c8916b",borderRadius:"16px",overflow:"hidden"});
 const sellerMapHeading=document.createElement("h2");
 sellerMapHeading.id="seller-map-preview-title";
 sellerMapHeading.textContent="ميني ماب بازار سميحة";
@@ -488,7 +492,7 @@ function openCinematicSellerMap(s){
  url.searchParams.set("stand",s.code);
  if(s.sampleId)url.searchParams.set("sample",String(s.sampleId));
  url.searchParams.set("embedded","1");
- url.searchParams.set("v","wayfind-2");
+ url.searchParams.set("v","radar-map-1");
  sellerMapFrame.src=url.href;
  if(!sellerMapPreview.open)sellerMapPreview.showModal();
 }
