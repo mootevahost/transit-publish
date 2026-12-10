@@ -322,7 +322,7 @@ async function start(){
  const entryCues=[[0,0],[.40,.35],[.64,.44],[.88,.73],[1.06,.94],[1.48,1.31],
   [1.88,1.64],[2.14,1.83],[2.30,2.00],[2.71,2.40],[3.13,2.89],[3.40,3.18]];
  let clock=null,visualStart=null,lastTime=0,lastAudio=0,lastAdvance=pressed,lastVector=-Infinity;
- const renderVector=t=>{if(t-lastVector>=SAMEHA_ENTRY_PACE/57){lastVector=t;window.animateCanonical(t);}};
+ const renderVector=t=>{if(t-lastVector>=SAMEHA_ENTRY_PACE/72){lastVector=t;window.animateCanonical(t);}};
  function tick(now){if(k!==run)return;
    if(clock===null){
      if(status==='running'&&sound&&!sound.paused){clock='media';lastAdvance=now;}
