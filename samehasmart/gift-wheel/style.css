@@ -384,9 +384,11 @@
 
 /* Christmas greeting follows the two spoken words in Santa's sound. */
 #main.winter-main #gifts .gg-scene-greeting{
- position:absolute;top:clamp(26px,13.5%,130px);inset-inline:0;margin-inline:auto;z-index:3;
- display:block;width:min(64vw,256px,34vh);height:auto;max-inline-size:calc(100% - 36px);
- filter:drop-shadow(0 2px 3px #060a21c7) drop-shadow(0 0 10px #0a142f);
+ /* Moon center in the painting (47.2%, 45%), corrected for object-fit:cover and the camera push. */
+ position:absolute;top:calc(48% - max(3.2dvh,5.7vw));left:calc(50% - max(3vw,1.7dvh));
+ transform:translate(-50%,-50%);margin:0;z-index:3;
+ display:block;width:min(53vw,235px,31dvh);height:auto;max-inline-size:calc(100% - 36px);
+ filter:drop-shadow(0 1px 1px #16203a) drop-shadow(0 0 4px #182540aa);
  pointer-events:none;overflow:visible;
 }
 #main.winter-main #gifts .gg-scene-greeting path{opacity:0;transform:translateY(3px)}
