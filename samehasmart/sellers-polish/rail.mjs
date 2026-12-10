@@ -312,7 +312,7 @@ const approvedLayout={
  "contentSpace": 60,
  "heading.w": 98.1,
  "sellerHeading": "Sellers",
- "hintText": "دوس على لوجو البائع و شوف مكانه في أرض البازار",
+ "hintText": "دوس على لوجو البائع وشوف مكانه في أرض البازار",
  "mapClose": "Close × ",
  "mapEmpty": "مفيش نتيجة  -  جرّب الاسم أو رقم زي B07.",
  "mapDirections": "في النموذج ده ... الخط المنقّط بيوضّح المسار لحد منطقة {zone}، وبعدين للستاند {stand}.",
@@ -347,15 +347,15 @@ const approvedLayout={
  "greeting.x": 39.2,
  "greeting.y": 30.5,
  "footer-captionShiftX": 0,
- "footer-captionShiftY": -22,
+ "footer-captionShiftY": -6,
  "footer-studioShiftX": 0,
- "footer-studioShiftY": -26,
+ "footer-studioShiftY": -9,
  "stickerAnchorY": 85,
- "footerStudioText": "MOOteva studio",
+ "footerStudioText": "MOOteva Transit",
  "footer-studioScale": 126,
  "footerLabel": "Powered By",
  "footer-captionScale": 90,
- "socialTitle": "Follow Sameha`s Mart"
+ "socialTitle": "Follow Sameha Smart"
 };
 function installApprovedLayout(a){
  const q=s=>document.querySelector(s);
@@ -363,12 +363,13 @@ function installApprovedLayout(a){
  css.id='sameha-approved-layout';
  css.textContent=`
  #intro .scene #press{width:calc(11.4% * ${a.pressButtonScale/100});height:calc(12% * ${a.pressButtonScale/100});min-width:calc(64px * ${a.pressButtonScale/100});min-height:calc(48px * ${a.pressButtonScale/100})}
- #intro #press span{font-size:${a.pressSize}px}
+ #intro #press span{font-size:clamp(18px,3.15vmin,22px)}
+ #main.winter-main #greeting[data-art="gold"]{filter:brightness(1.31) saturate(1.23) drop-shadow(0 1px 2px #451217)}
  #sameha-gate-pill{transform-box:view-box;transform-origin:50% 50%;transform:scale(${a.pressButtonScale/100})}
  #main .visitor-cover{container-type:inline-size;overflow:visible}
  #main #map-launch.cover-map-button{z-index:24}
  #main #map-launch-label{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;text-align:start}
- #main #seller-map-hint{position:relative;z-index:4;width:fit-content;max-width:100%;font-size:${a.hintFont}px;translate:clamp(0px,calc(100vw - 346px),${a.hintShiftX}px) ${a.hintShiftY}px}
+ #main #seller-map-hint{position:relative;z-index:4;width:min(63%,225px);max-width:100%;font-size:clamp(9px,2.55vw,10.5px);line-height:1.3;text-align:right;white-space:normal;translate:clamp(0px,calc(100vw - 346px),${a.hintShiftX}px) ${a.hintShiftY}px}
  #main.winter-main #winter-audio-toggle{position:absolute;z-index:25;display:grid;place-items:center;border:0;background:none;color:#ffe5b6;padding:0;width:44px;height:44px;border-radius:0;box-shadow:none}
  #winter-audio-toggle svg{width:26px;height:26px;overflow:visible;filter:drop-shadow(0 1px 2px #261015b0)}
  #winter-audio-toggle .audio-slash,#winter-audio-toggle[aria-pressed=true] .audio-waves{display:none}
@@ -465,11 +466,11 @@ sellerMapPreview.setAttribute("aria-labelledby","seller-map-preview-title");
 Object.assign(sellerMapPreview.style,{width:"min(calc(100% - 24px), 830px)",maxHeight:"90dvh",padding:"0",margin:"auto",background:"#231424",color:"#fff2db",border:"1px solid #c8916b",borderRadius:"16px",overflow:"hidden"});
 const sellerMapHeading=document.createElement("h2");
 sellerMapHeading.id="seller-map-preview-title";
-sellerMapHeading.textContent="خريطة البازار";
+sellerMapHeading.textContent="ميني ماب بازار سميحة";
 Object.assign(sellerMapHeading.style,{margin:"0",fontSize:"1.05rem"});
 const closeSellerMap=document.createElement("button");
 closeSellerMap.type="button";closeSellerMap.autofocus=true;
-closeSellerMap.textContent="اقفل ×";
+closeSellerMap.textContent="اقفل";
 Object.assign(closeSellerMap.style,{minHeight:"40px",padding:"5px 12px",border:"1px solid #d5a16d",borderRadius:"10px",color:"#fff2db",background:"#442636",cursor:"pointer",font:"inherit"});
 closeSellerMap.addEventListener("click",()=>sellerMapPreview.close());
 const sellerMapBar=document.createElement("div");
@@ -485,6 +486,7 @@ function openCinematicSellerMap(s){
  const url=new URL("../bazaar-map.html",import.meta.url);
  url.searchParams.set("stand",s.code);
  if(s.sampleId)url.searchParams.set("sample",String(s.sampleId));
+ url.searchParams.set("embedded","1");
  sellerMapFrame.src=url.href;
  if(!sellerMapPreview.open)sellerMapPreview.showModal();
 }
