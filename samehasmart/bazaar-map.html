@@ -32,19 +32,28 @@ main{max-width:1000px;padding:10px 8px 22px}h1{font-size:clamp(20px,4vw,30px);ma
 
 #panel[data-field] .map[data-panning=true]{cursor:grabbing}.scene{margin-inline:0}.map-controls{position:absolute;z-index:5;top:8px;left:8px;display:grid;gap:4px}.map-controls button{min-width:38px;min-height:38px;background:#241525f5;border:1px solid #ce9a64;color:#fff0c9;font-size:17px;padding:2px 5px}.map-controls button:disabled{opacity:.46}.map:focus-visible{outline:2px solid #ffe7a7;outline-offset:-3px}.actions{padding:0 3px}small{margin-top:7px;font-size:.75rem}
 </style>
-<main><a class="back" href="./" target="_top">اقفل</a><div class="kicker">SAMEHA’S MART BAZAAR · MOOteva Transit</div><h1>ميني ماب بازار سميحة</h1>
-<section id="panel" data-theme="1" data-field="b"><h2 class="title" id="themeName">ليلة كسارة البندق</h2><p class="hint">الوجهة التجريبية: <bdi id="destination">موتيفا · B07</bdi></p><span class="label" id="gate-label">اختار مدخل جوّه الخريطة</span><div class="gates" aria-labelledby="gate-label" role="group"><button data-gate="0" aria-pressed="false">١ · فوق</button><button data-gate="1" aria-pressed="false">٢ · يمين</button><button data-gate="2" aria-pressed="false">٣ · تحت</button><button data-gate="3" aria-pressed="false">٤ · شمال</button></div>
-<div id="scene" class="scene"><div class="map-controls" aria-label="تحكم في تكبير الخريطة"><button type="button" id="zoom-in" aria-label="كبّر الخريطة">+</button><button type="button" id="zoom-out" aria-label="صغّر الخريطة" disabled>−</button><button type="button" id="zoom-reset" aria-label="رجّع الخريطة للحجم الأصلي" disabled>⟲</button></div><div class="garland" aria-hidden="true"></div><svg class="map" id="field-map" tabindex="0" viewBox="0 0 560 514" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="حدود ملعب من أعلى، فوقها مداخل وباكيات تجريبية" direction="ltr"><defs><radialGradient id="night-floor" cy="41%"><stop stop-color="var(--field-lit)"/><stop offset="1" stop-color="var(--field)"/></radialGradient><pattern id="tiles" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M0 0H15V15" fill="none" stroke="#ffe4a0" stroke-opacity=".10"/></pattern></defs><rect class="pedestal" x="45" y="51" width="470" height="431" rx="25"/><rect class="bg" x="48" y="42" width="464" height="430" rx="24"/><rect x="48" y="42" width="464" height="430" rx="24" fill="url(#tiles)"/><path class="lane" d="M273 42V472 M48 250H512 M73 123H492 M73 250H492 M73 386H492 M73 69H491V449H73Z"/><g id="stalls"></g><path id="guide" class="route-base"/><g id="dots"></g><g id="gatemarks"></g><g id="arrow" hidden><path d="M13 0L-9 -8 -5 0 -9 8Z"/></g><g class="target" id="target"><rect x="400" y="91" width="23" height="24" rx="5"/><text x="411.5" y="108" text-anchor="middle">M</text></g></svg><div class="spark" aria-hidden="true"></div></div>
+<style>
+html.embedded .page-head{display:none}.page-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.page-head .back{padding:6px 10px;border:1px solid #bd9068;border-radius:8px;direction:ltr;text-decoration:none}.page-head .back:hover{background:#493029}
+.seller-find{margin:0 0 8px}.seller-find label{font-size:.84rem;color:#f0ceaa;font-weight:700}.search-line{display:flex;gap:6px;margin-top:3px}.search-line input{min-width:0;width:100%;flex:1;padding:8px 11px;color:#fff6e4;background:#17101b;border:1px solid #b38569;border-radius:8px;font:inherit}.search-line button{padding:0 13px;background:#4b2a3a}.seller-find ul{list-style:none;margin:5px 0;padding:0}.seller-find li button{width:100%;text-align:start;min-height:42px}.seller-find li+li{margin-top:4px}
+.scene{display:grid;grid-template-columns:36px minmax(0,1fr);direction:ltr;column-gap:3px;padding:2px 4px 2px 2px;overflow:hidden}.scene .map-controls{position:relative;grid-column:1;grid-row:1;place-self:center;top:auto;left:auto;z-index:3}.scene .map-controls button{min-width:34px;min-height:35px}.scene #field-map{grid-row:1;grid-column:2;align-self:center;z-index:2}.scene .garland,.scene .spark,.scene:before{pointer-events:none}
+.booth-code{fill:#fff0d0;stroke:#2a1828;stroke-width:1.25px;paint-order:stroke;font:900 9.4px system-ui;text-anchor:middle;pointer-events:none}.zoneName{font-size:13.5px}#guide,#dots,#arrow,#target{pointer-events:none}.gate{touch-action:none}.gate .gate-hit,.gate.selected .gate-hit{fill:transparent;stroke:none;animation:none;filter:none;pointer-events:all}.gate:focus-visible{outline:0}.gate:focus-visible .arch{stroke:white;stroke-width:3}.gate text{pointer-events:none}
+.target .seller-medal{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.55)}.target.arrived .seller-medal{opacity:1;transform:scale(1);animation:seller-heartbeat .8s ease-in-out 2}.target.arrived .target-frame{stroke:#fff5d0;stroke-width:2.2;fill:#b7884a;animation:none}.target .medal-card{fill:#fff7e8;stroke:#f5cc8b;stroke-width:1.6}.target .medal-caption{font-size:8px;font-weight:900;fill:#351b29;stroke:none}
+@keyframes seller-heartbeat{0%,100%{transform:scale(1)}37%{transform:scale(1.33)}64%{transform:scale(.97)}}@media(prefers-reduced-motion:reduce){.target.arrived .seller-medal{animation:none}}
+</style>
+<script>if(new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.classList.add('embedded');</script>
+<main><header class="page-head"><h1>ميني ماب بازار سميحة</h1><a class="back" href="./" target="_top">Close <span aria-hidden="true">×</span></a></header>
+<section id="panel" data-theme="1" data-field="b"><form class="seller-find" id="seller-find"><label for="seller-search">ابحث عن بائع أو رقم باكية</label><div class="search-line"><input id="seller-search" type="search" placeholder="مثلاً: موتيفا أو B07" autocomplete="off" dir="auto"><button type="submit">بحث</button></div><ul id="seller-results" hidden></ul></form><p class="hint">الوجهة: <bdi id="destination">موتيفا · B07</bdi></p><span class="label" id="gate-label">اختار البوابة اللي هتبدأ منها</span><div class="gates" aria-labelledby="gate-label" role="group"><button type="button" data-gate="0" aria-pressed="false">البوابة ١</button><button type="button" data-gate="1" aria-pressed="false">البوابة ٢</button><button type="button" data-gate="2" aria-pressed="false">البوابة ٣</button><button type="button" data-gate="3" aria-pressed="false">البوابة ٤</button></div>
+<div id="scene" class="scene"><div class="map-controls" aria-label="تحكم في تكبير الخريطة"><button type="button" id="zoom-in" aria-label="كبّر الخريطة">+</button><button type="button" id="zoom-out" aria-label="صغّر الخريطة" disabled>−</button><button type="button" id="zoom-reset" aria-label="رجّع الخريطة للحجم الأصلي" disabled>⟲</button></div><div class="garland" aria-hidden="true"></div><svg class="map" id="field-map" tabindex="0" viewBox="0 0 560 514" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="حدود ملعب من أعلى، فوقها مداخل وباكيات تجريبية" direction="ltr"><defs><radialGradient id="night-floor" cy="41%"><stop stop-color="var(--field-lit)"/><stop offset="1" stop-color="var(--field)"/></radialGradient><pattern id="tiles" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M0 0H15V15" fill="none" stroke="#ffe4a0" stroke-opacity=".10"/></pattern></defs><rect class="pedestal" x="45" y="51" width="470" height="431" rx="25"/><rect class="bg" x="48" y="42" width="464" height="430" rx="24"/><rect x="48" y="42" width="464" height="430" rx="24" fill="url(#tiles)"/><path class="lane" d="M273 42V472 M48 250H512 M73 123H492 M73 250H492 M73 386H492 M73 69H491V449H73Z"/><g id="stalls"></g><path id="guide" class="route-base"/><g id="dots"></g><g id="gatemarks"></g><g id="arrow" hidden><path d="M13 0L-9 -8 -5 0 -9 8Z"/></g><g class="target" id="target"></g></svg><div class="spark" aria-hidden="true"></div></div>
 <div id="routeChoices" hidden><button data-route="0" aria-pressed="true">المسار المباشر</button> <button data-route="1" aria-pressed="false">مسار بديل</button></div><div class="actions"><p id="desc" role="status">دوس على بوابة عشان تشوف المسار.</p><button id="replay" disabled>↻ إعادة المسار</button></div><aside class="map-legend" aria-labelledby="legend-heading"><h3 id="legend-heading">دليل الرموز</h3><ul>
 <li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 22V12a8 8 0 1 1 16 0v10z" fill="#ba7443" stroke="#ffde83" stroke-width="1.5"/></svg><span><b>البوابة:</b> دوس عليها عشان تبدأ منها.</span></li>
 <li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M23 13 13 6v5H9v4h4v5z" fill="#ffe98c"/><circle cx="3.4" cy="13" r="1.3" fill="#ffe98c"/></svg><span><b>السهم:</b> تابع اتجاهه لحد البائع.</span></li>
 <li><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="5" width="16" height="16" rx="4" fill="#ffe19b" stroke="#f8c468" stroke-width="2"/><path d="M9 10h8v7H9z" fill="#734731"/></svg><span><b>الباكية المنوّرة:</b> دي وجهتك.</span></li>
-</ul><p>عايز بائع تاني؟ ارجع للصفحة ودوس على لوجوه.</p></aside><small>المسارات استرشادية. اتبع اللافتات الموجودة في البازار.</small></section></main>
+</ul></aside><small>المسارات استرشادية. اتبع اللافتات الموجودة في البازار.</small></section></main>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], ns='http://www.w3.org/2000/svg';
 function S(n,attrs={},tx=''){const x=document.createElementNS(ns,n);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);if(tx)x.textContent=tx;return x}
-const gateNames=['المدخل ١ · فوق','المدخل ٢ · يمين','المدخل ٣ · تحت','المدخل ٤ · شمال'];
+const gateNames=['البوابة ١','البوابة ٢','البوابة ٣','البوابة ٤'];
 const starts=[[273,43],[512,250],[273,472],[48,250]];
 const direct4=[[48,250],[273,250],[273,123],[412,123],[412,115]];
 const alternate4=[[48,250],[73,250],[73,69],[273,69],[273,123],[412,123],[412,115]];
@@ -77,7 +86,7 @@ function zoomAt(value,from,to=from){
  view.x=x-(to[0]-after.x)/after.f;view.y=y-(to[1]-after.y)/after.f;updateView();
 }
 const center=()=>{const r=field.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];};
-zIn.onclick=()=>zoomAt(view.zoom*1.35,center());zOut.onclick=()=>zoomAt(view.zoom/1.35,center());zReset.onclick=()=>{view.zoom=1;view.x=view.y=0;updateView();};
+zIn.onclick=()=>zoomAt(view.zoom*1.58,center());zOut.onclick=()=>zoomAt(view.zoom/1.58,center());zReset.onclick=()=>{view.zoom=1;view.x=view.y=0;updateView();};
 const gesture=()=>{const [a,b]=[...fingers.values()];return b?{mid:[(a[0]+b[0])/2,(a[1]+b[1])/2],dist:Math.hypot(a[0]-b[0],a[1]-b[1])}:null};
 function capture(id){try{if(!field.hasPointerCapture(id))field.setPointerCapture(id);}catch{}}
 field.addEventListener('pointerdown',e=>{
@@ -101,7 +110,7 @@ function release(e){if(!fingers.delete(e.pointerId))return;
 }
 for(const event of ['pointerup','pointercancel','lostpointercapture','pointerleave'])field.addEventListener(event,e=>{if(event!=='pointerleave'||!field.hasPointerCapture(e.pointerId))release(e);});
 field.addEventListener('click',e=>{if(performance.now()<ignoreClickUntil){e.stopImmediatePropagation();e.preventDefault();}},true);
-field.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoomAt(view.zoom*Math.exp(-e.deltaY*.009),[e.clientX,e.clientY]);},{passive:false});
+field.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoomAt(view.zoom*Math.exp(-e.deltaY*.0115),[e.clientX,e.clientY]);},{passive:false});
 field.addEventListener('keydown',e=>{
  if(e.key==='+'||e.key==='=')zIn.click();else if(e.key==='-')zOut.click();else if(e.key==='0')zReset.click();else if(/^Arrow/.test(e.key)&&view.zoom>1){
   if(e.key==='ArrowLeft')view.x-=24;if(e.key==='ArrowRight')view.x+=24;if(e.key==='ArrowUp')view.y-=24;if(e.key==='ArrowDown')view.y+=24;updateView();
@@ -110,37 +119,68 @@ field.addEventListener('keydown',e=>{
 });
 
 const params = new URLSearchParams(location.search);
-if(params.get('embedded')==='1')$('.back').hidden=true;
-const code = /^[A-F](?:0[1-9]|1[0-9]|20)$/.test(params.get('stand')||'') ? params.get('stand') : 'B07';
-const sampleId = /^(?:[1-9]|1[0-2])$/.test(params.get('sample')||'') ? params.get('sample') : '';
 const brands={1:'8 Street',2:'Black Fox Coffee',3:'Al Shaheen Electric',4:'Hamzawy Holding',5:'Avena Group',6:'Grand Shawerma',7:'UNO',9:'Torinno',10:'Lotfy',11:'Portobello Lounge',12:'Wonka'};
-const name=brands[sampleId] || (code==='B07'?'MOOteva Studio':'باكية '+code);
-$('#destination').textContent=name+' · '+code;
-let destination;
+const boothCode=(area,j)=>'ABCDEF'[area]+String(j+1).padStart(2,'0');
+const sampleSellers=Object.entries(brands).map(([sampleId,name],i)=>({sampleId,name,code:boothCode(Math.floor(i*9/20),i*9%20),logo:'./sellers-polish/logo-samples/'+sampleId+'.webp'}));
+const mooteva={name:'MOOteva Studio',code:'B07',logo:'./sellers-polish/seller-demo/mooteva-wide.svg'};
+const normalize=s=>String(s).toLowerCase().replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[أإآ]/g,'ا').replace(/[\u064b-\u065f]/g,'').replace(/[^a-z0-9\u0600-\u06ff]+/g,'');
+const allBooths=new Map();
+let destination, chosen, code='B07';
 for(let area=0;area<6;area++){
  const zx=34+(area%2)*153.5, zy=20+Math.floor(area/2)*(54.6666667+7), mid=zy+54.6666667*.55;
  const block=S('g',{class:'district tone'+area});
- block.append(S('rect',{class:'block',x:sx(zx),y:sy(zy),width:196,height:116,rx:8}),S('text',{class:'zoneName',x:sx(zx)+8,y:sy(zy)+13},'ABCDEF'[area]));
+ block.append(S('rect',{class:'block',x:sx(zx),y:sy(zy),width:196,height:116,rx:8}),S('text',{class:'zoneName',x:sx(zx)+8,y:sy(zy)+14},'ABCDEF'[area]));
  for(let j=0;j<20;j++){
-  const x=sx(zx+8+(j%10)*11.95), y=sy(j<10?mid-14:mid+4), g=S('g',{class:'hut',style:'--delay:'+((area*5+j)%19*.18)+'s'});
-  if ('ABCDEF'[area]+String(j+1).padStart(2,'0')===code){
-   if(code==='B07' && !sampleId)continue;
-   destination={area,cx:x+7.5,y,aisle:sy(mid),upper:j<10};
-   continue;
-  }
-  g.append(S('rect',{x,y:y+4,width:15,height:17,rx:2,class:'house'}),S('path',{d:'M'+(x-1)+' '+(y+5)+'l8.5 -7 8.5 7z',class:'roof'}),S('rect',{x:x+4,y:y+8,width:5,height:4,rx:1,class:'window'}));
+  const x=sx(zx+8+(j%10)*11.95), y=sy(j<10?mid-14:mid+4), key=boothCode(area,j);
+  const g=S('g',{class:'hut','data-booth':key});
+  allBooths.set(key,{area,cx:x+7.5,y,aisle:sy(mid),upper:j<10});
+  g.append(S('rect',{x,y:y+4,width:15,height:17,rx:2,class:'house'}),S('path',{d:'M'+(x-1)+' '+(y+5)+'l8.5 -7 8.5 7z',class:'roof'}),S('text',{class:'booth-code',x:x+7.5,y:y+15,textLength:15,lengthAdjust:'spacingAndGlyphs'},key));
   block.append(g);
- } 
+ }
  $('#stalls').append(block);
 }
-if(destination){
- const d=destination, parent=$('#target'), x=d.cx-9.5,y=d.y+2;
- const badge=S('rect',{x,y,width:19,height:20,rx:3});
- const image=sampleId&&brands[sampleId]?S('image',{href:'./sellers-polish/logo-samples/'+sampleId+'.webp',x:x+2,y:y+2,width:15,height:16,preserveAspectRatio:'xMidYMid meet'}):null;
- parent.replaceChildren(badge);
- if(image){badge.setAttribute('class','logo-back');parent.append(image);}
- else parent.append(S('text',{x:d.cx,y:y+14,'text-anchor':'middle',style:'font-size:7.5px'},code));
+function choose(s){
+ const d=allBooths.get(s.code);if(!d)return;
+ destination=d;chosen=s;code=s.code;
+ $('#destination').textContent=(s.name?s.name+' · ':'')+code;
+ const parent=$('#target');
+ const frame=S('rect',{class:'target-frame',x:d.cx-9.5,y:d.y+2,width:19,height:21,rx:3});
+ const label=S('text',{x:d.cx,y:d.y+16,'text-anchor':'middle',style:'font-size:8.2px'},code);
+ const medal=S('g',{class:'seller-medal'});
+ const badgeY=d.y>320?d.y-29:d.y+29;
+ medal.append(S('rect',{class:'medal-card',x:d.cx-19,y:badgeY-14,width:38,height:29,rx:5}));
+ const fallback=S('text',{class:'medal-caption',x:d.cx,y:badgeY+3,'text-anchor':'middle'},code);
+ if(s.logo){
+  const image=S('image',{href:s.logo,x:d.cx-16,y:badgeY-11,width:32,height:21,preserveAspectRatio:'xMidYMid meet'});
+  image.addEventListener('error',()=>{image.remove();medal.append(fallback);},{once:true});
+  medal.append(image);
+ }else medal.append(fallback);
+ parent.classList.remove('arrived');parent.replaceChildren(frame,label,medal);
+ if(gate>=0)select(gate,route);else $('#desc').textContent='دوس على بوابة عشان تشوف المسار.';
 }
+const search=$('#seller-search'), results=$('#seller-results');
+const boothSellers=[...allBooths.keys()].map(code=>({code,name:''}));
+function searchMatches(value){
+ const q=normalize(value);
+ if(!q)return [];
+ const source=[mooteva,...sampleSellers,...boothSellers.filter(b=>b.code!=='B07'&&!sampleSellers.some(s=>s.code===b.code))];
+ return source.filter(s=>normalize(s.code).includes(q)||normalize(s.name).includes(q)||(s===mooteva&&'موتيفا'.includes(q)))
+ .sort((a,b)=>Number(normalize(b.code)===q)-Number(normalize(a.code)===q)).slice(0,8);
+}
+function showResults(){
+ const matches=searchMatches(search.value);
+ results.replaceChildren();results.hidden=!normalize(search.value);
+ for(const item of matches){
+  const li=document.createElement('li'),button=document.createElement('button');
+  button.type='button';button.textContent=(item.name?item.name+' · ': 'باكية ')+item.code;
+  button.onclick=()=>{choose(item);search.value='';results.hidden=true;search.blur();};
+  li.append(button);results.append(li);
+ }
+ if(!matches.length&&!results.hidden){const li=document.createElement('li');li.textContent='مفيش نتيجة بالاسم أو الرقم ده.';results.append(li);}
+ return matches;
+}
+search.addEventListener('input',showResults);
+$('#seller-find').addEventListener('submit',e=>{e.preventDefault();const list=showResults();if(list.length===1){choose(list[0]);search.value='';results.hidden=true;search.blur();}});
 function routePoints(i, variant){
  if(!destination)return i===3&&variant===1?alternate4:paths[i];
  const d=destination;
@@ -154,29 +194,66 @@ function routePoints(i, variant){
    [[near,250],[near,d.aisle]];
  return [start,...lead,[d.cx,d.aisle],[d.cx,end]].filter((p,j,a)=>!j||p[0]!==a[j-1][0]||p[1]!==a[j-1][1]);
 }
-starts.forEach(([x,y],i)=>{const g=S('g',{class:'gate','data-marker':i,transform:'translate('+x+' '+y+')'});g.append(S('circle',{r:22,class:'gate-glow'}),S('path',{d:'M-14 15V-3a14 14 0 0 1 28 0v18z',class:'arch'}),S('text',{'text-anchor':'middle',y:9},'١٢٣٤'[i]));g.addEventListener('click',()=>select(i));$('#gatemarks').append(g)});
 let gate=-1, req=0, route=0;
+function roundedPath(points){
+ const pair=p=>p.map(x=>Number(x.toFixed(2))).join(' ');let out='M'+pair(points[0]);
+ for(let j=1;j<points.length-1;j++){
+  const a=points[j-1],b=points[j],c=points[j+1];
+  const ab=Math.hypot(b[0]-a[0],b[1]-a[1]),bc=Math.hypot(c[0]-b[0],c[1]-b[1]);
+  if(!ab||!bc){out+=' L'+pair(b);continue;}
+  const radius=Math.min(11,ab/2,bc/2);
+  const pre=b.map((v,k)=>v+(a[k]-v)*radius/ab);const post=b.map((v,k)=>v+(c[k]-v)*radius/bc);
+  out+=' L'+pair(pre)+' Q'+pair(b)+' '+pair(post);
+ }
+ return out+' L'+pair(points.at(-1));
+}
 function select(i, variant=0){
- cancelAnimationFrame(req);gate=i;route=variant;const points=routePoints(i,variant), guide=$('#guide'), arrow=$('#arrow'), target=$('#target');
- $$('.gates button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
- $$('.gate').forEach((m,j)=>m.classList.toggle('selected',i===j));
- $('#routeChoices').hidden=i!==3; $$('[data-route]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===3&&j===route))); $('#desc').textContent=destination?(i===3&&route===1?'المسار البديل':'المسار')+' لباكية '+code+'. تابع السهم المنوّر.':i===3&&route===1?'لو الممر العرضي زحمة، خُد الممر الجانبي لفوق وبعدين ادخل ناحية B.':hints[i];$('#replay').disabled=false;target.classList.remove('arrived');
- guide.setAttribute('d',points.map((p,j)=>(j?'L':'M')+p.join(' ')).join(' '));
- const length=guide.getTotalLength(),dots=$('#dots');dots.replaceChildren();
- const samples=[];for(let s=10;s<length-3;s+=9){const p=guide.getPointAtLength(s);const e=S('circle',{cx:p.x,cy:p.y,r:2.65,class:'dot',opacity:0});dots.append(e);samples.push([s,e]);}
- arrow.removeAttribute('hidden');const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
- let start;
+ if(!starts[i]||!destination)return;
+ cancelAnimationFrame(req);gate=i;route=variant;
+ const points=routePoints(i,variant), guide=$('#guide'), arrow=$('#arrow'), target=$('#target');
+ $$('[data-gate]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ $$('.gate').forEach((m,j)=>{m.classList.toggle('selected',i===j);m.setAttribute('aria-pressed',String(i===j));});
+ $('#routeChoices').hidden=i!==3;
+ $$('[data-route]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===3&&j===route)));
+ $('#desc').textContent=gateNames[i]+' ← '+code+' · تابع السهم المنوّر.';
+ $('#replay').disabled=false;target.classList.remove('arrived');
+ guide.setAttribute('d',roundedPath(points));
+ const length=guide.getTotalLength(),dots=$('#dots');
+ dots.replaceChildren();
+ const samples=[];const marks=document.createDocumentFragment();
+ for(let s=7;s<length-3;s+=8){const p=guide.getPointAtLength(s),e=S('circle',{cx:p.x,cy:p.y,r:2.5,class:'dot',opacity:0});marks.append(e);samples.push([s,e]);}
+ dots.append(marks);
+ arrow.removeAttribute('hidden');const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const duration=Math.max(720,Math.min(2420,length*5.3));let start, lit=0;
  function draw(now){
   if(start===undefined)start=now;
-  const dist=reduce?length:Math.min(length,(now-start)*.112),p=guide.getPointAtLength(dist), a=guide.getPointAtLength(Math.max(0,dist-3)),b=guide.getPointAtLength(Math.min(length,dist+3));
+  const t=reduced?1:Math.max(0,Math.min(1,(now-start)/duration));
+  const dist=length*(t+.10*Math.sin(Math.PI*t)),p=guide.getPointAtLength(dist);
+  const a=guide.getPointAtLength(Math.max(0,dist-4)),b=guide.getPointAtLength(Math.min(length,dist+4));
   arrow.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+(180/Math.PI*Math.atan2(b.y-a.y,b.x-a.x))+')');
-  samples.forEach(([s,e])=>e.setAttribute('opacity',s<=dist?1:0));
-  if(dist<length)req=requestAnimationFrame(draw);else target.classList.add('arrived');
+  while(lit<samples.length&&samples[lit][0]<=dist)samples[lit++][1].setAttribute('opacity',1);
+  if(t<1)req=requestAnimationFrame(draw);else{
+   arrow.setAttribute('hidden','');target.classList.add('arrived');$('#desc').textContent='وصلت إلى '+(chosen.name?chosen.name+' · ':'')+code+'.';
+  }
  }
- req=requestAnimationFrame(draw);
+ draw(performance.now());
 }
+starts.forEach(([x,y],i)=>{
+ const g=S('g',{class:'gate','data-marker':i,transform:'translate('+x+' '+y+')',tabindex:'0',role:'button','aria-label':gateNames[i],'aria-pressed':'false'});
+ g.append(S('circle',{r:27,class:'gate-hit'}),S('circle',{r:22,class:'gate-glow'}),S('path',{d:'M-14 15V-3a14 14 0 0 1 28 0v18z',class:'arch'}),S('text',{'text-anchor':'middle',y:9},'١٢٣٤'[i]));
+ let down, lastTap=0;
+ g.addEventListener('pointerdown',e=>{down=[e.pointerId,e.clientX,e.clientY];});
+ g.addEventListener('pointerup',e=>{if(down&&e.pointerId===down[0]&&Math.hypot(e.clientX-down[1],e.clientY-down[2])<9&&performance.now()>=ignoreClickUntil&&!lastGesture){lastTap=performance.now();select(i);}down=null;});
+ g.addEventListener('pointercancel',()=>{down=null;});
+ g.addEventListener('click',()=>{if(performance.now()-lastTap>350)select(i);});
+ g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i);}});
+ $('#gatemarks').append(g);
+});
 $$('[data-gate]').forEach(b=>b.onclick=()=>select(Number(b.dataset.gate)));
-$('#replay').onclick=()=>{if(gate>=0)select(gate,route)};
+$('#replay').onclick=()=>{if(gate>=0)select(gate,route);};
 $$('[data-route]').forEach(b=>b.onclick=()=>select(3,Number(b.dataset.route)));
+const requested=params.get('stand'), sampleId=params.get('sample');
+choose(sampleSellers.find(s=>s.code===requested&&s.sampleId===sampleId)||
+ (requested==='B07'||!allBooths.has(requested)?mooteva:sampleSellers.find(s=>s.code===requested)||{code:requested,name:''}));
 
 </script>
