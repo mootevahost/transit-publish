@@ -269,10 +269,10 @@ const approvedLayout={
  "hintFont": 11.5,
  "hintShiftX": 77,
  "hintShiftY": -57,
- "wheelShiftX": 0,
- "wheelShiftY": 95,
- "social-captionShiftX": 4,
- "social-captionShiftY": 14,
+ "wheelShiftX": 1,
+ "wheelShiftY": 73,
+ "social-captionShiftX": 0,
+ "social-captionShiftY": 0,
  "social-iconsShiftX": 1,
  "social-iconsShiftY": 25,
  "heading.x": 27.1,
@@ -292,22 +292,22 @@ const approvedLayout={
  "social-ttShiftY": -22,
  "social-fbShiftX": -6,
  "social-fbShiftY": -21,
- "socialFont": 20,
- "wheelH": 45,
+ "socialFont": 19,
+ "wheelH": 46,
  "wheelSize": 33,
  "wheelMeta": "",
  "wheelLabel": "Gift Wheel",
- "wheel-iconShiftX": -219,
- "wheel-iconShiftY": -4,
+ "wheel-iconShiftX": -212,
+ "wheel-iconShiftY": -1,
  "wheel-iconScale": 180,
- "wheel-captionShiftX": 22,
- "wheel-captionShiftY": -2,
- "wheelWidth": 81,
+ "wheel-captionShiftX": 32,
+ "wheel-captionShiftY": -3,
+ "wheelWidth": 82,
  "social-captionScale": 90,
  "socialShiftX": 0,
  "socialShiftY": 88,
  "socialScale": 95,
- "socialGap": 2,
+ "socialGap": 3,
  "contentSpace": 60,
  "heading.w": 98.1,
  "sellerHeading": "Sellers",
@@ -319,18 +319,18 @@ const approvedLayout={
  "mapPitchDark": "أرض 2",
  "mapPitchLight": "أرض ملعب هلنان ",
  "mapSearchPlaceholder": "إبحث عن البراند اللى بتدور عليه  و إوصل ليه أسرع",
- "play-stickerScale": 176,
- "play-stickerShiftY": 36,
- "play-stickerShiftX": -5,
+ "play-stickerScale": 154,
+ "play-stickerShiftY": -41,
+ "play-stickerShiftX": 0,
  "footerSize": 8,
- "footerStudioFont": 16.5,
- "footerHeight": 202,
- "footerTextBottom": 36,
- "footerTextGap": 10,
- "footerShiftX": 10,
- "footerShiftY": -5,
+ "footerStudioFont": 12.5,
+ "footerHeight": 204,
+ "footerTextBottom": 25,
+ "footerTextGap": 9,
+ "footerShiftX": 8,
+ "footerShiftY": 8,
  "footerScale": 128,
- "footerWidth": 100,
+ "footerWidth": 86,
  "map-launch.w": 9.9,
  "logo.w": 51.5,
  "logo.x": 28.4,
@@ -346,9 +346,15 @@ const approvedLayout={
  "greeting.x": 39.2,
  "greeting.y": 30.5,
  "footer-captionShiftX": 0,
- "footer-captionShiftY": -13,
+ "footer-captionShiftY": -22,
  "footer-studioShiftX": 0,
- "footer-studioShiftY": -14
+ "footer-studioShiftY": -26,
+ "stickerAnchorY": 85,
+ "footerStudioText": "MOOteva studio",
+ "footer-studioScale": 126,
+ "footerLabel": "Powered By",
+ "footer-captionScale": 90,
+ "socialTitle": "Follow Sameha`s Mart"
 };
 function installApprovedLayout(a){
  const q=s=>document.querySelector(s);
@@ -376,7 +382,7 @@ function installApprovedLayout(a){
  #main.winter-main .gg-portal .es-row-label{font-size:clamp(23px,8vw,${a.wheelSize}px);translate:${a['wheel-captionShiftX']}px ${a['wheel-captionShiftY']}px;white-space:nowrap}
  #main.winter-main .gg-portal-medallion{translate:clamp(${a['wheel-iconShiftX']}px,calc(-65.3vw + 59px),-120px) ${a['wheel-iconShiftY']}px;scale:${a['wheel-iconScale']/100};pointer-events:none}
  #main.winter-main .main-wrap{position:relative;overflow-x:clip}
- #main.winter-main #play-win-sticker{position:absolute;top:calc(${a.wheelShiftY}px - 10px);inset-inline:0;margin-inline:auto;z-index:8;width:clamp(120px,51%,184px);display:block;height:auto;pointer-events:none;transform:translateY(-100%)}
+ #main.winter-main #play-win-sticker{position:absolute;top:${a.stickerAnchorY}px;translate:${a['play-stickerShiftX']}px ${a['play-stickerShiftY']}px;scale:${a['play-stickerScale']/100};inset-inline:0;margin-inline:auto;z-index:8;width:clamp(120px,51%,184px);display:block;height:auto;pointer-events:none;transform:translateY(-100%)}
  #main.winter-main .es-social{translate:${a.socialShiftX}px ${a.socialShiftY}px;scale:${a.socialScale/100}}
  #main.winter-main .es-social h2{font-size:${a.socialFont}px;translate:${a['social-captionShiftX']}px ${a['social-captionShiftY']}px;scale:${a['social-captionScale']/100}}
  #main.winter-main .es-social #es-social-links{gap:${a.socialGap}px;translate:${a['social-iconsShiftX']}px ${a['social-iconsShiftY']}px}
@@ -387,9 +393,9 @@ function installApprovedLayout(a){
    width:${a.footerWidth}%;margin-inline:calc((100% - ${a.footerWidth}%)/2);
    min-height:${a.footerHeight}px;translate:${a.footerShiftX}px ${a.footerShiftY}px;scale:${a.footerScale/100}
  }
- #main.winter-main .es-footer-surface .site-footer{padding-bottom:${Math.max(8,a.footerTextBottom-10)}px;gap:${a.footerTextGap}px}
- #main.winter-main .es-footer-surface .footer-powered{font-size:${a.footerSize}px;translate:${a['footer-captionShiftX']}px ${a['footer-captionShiftY']}px}
- #main.winter-main .es-footer-surface .mooteva-link{font-size:${a.footerStudioFont}px;translate:${a['footer-studioShiftX']}px ${a['footer-studioShiftY']}px}
+ #main.winter-main .es-footer-surface .site-footer{padding-bottom:${a.footerTextBottom}px;gap:${a.footerTextGap}px}
+ #main.winter-main .es-footer-surface .footer-powered{font-size:${a.footerSize}px;translate:${a['footer-captionShiftX']}px ${a['footer-captionShiftY']}px;scale:${a['footer-captionScale']/100}}
+ #main.winter-main .es-footer-surface .mooteva-link{font-size:${a.footerStudioFont}px;translate:${a['footer-studioShiftX']}px ${a['footer-studioShiftY']}px;scale:${a['footer-studioScale']/100}}
  #main.winter-main .es-footer-surface .mooteva-link span{font-size:inherit}
  `;
  document.head.append(css);
@@ -426,9 +432,9 @@ function installApprovedLayout(a){
  q('.gg-portal .es-row-meta').textContent=a.wheelMeta;
  const art=document.createElement('img');art.id='play-win-sticker';art.src=new URL('sameha-play-win-sticker.webp',import.meta.url).href;art.alt='العب واكسب';art.width=900;art.height=300;art.decoding='async';
  q('.es-stack').prepend(art);
- const social=q('.es-social h2');social.textContent='Follow Sameha Smart';social.lang='en';social.dir='ltr';
- const follow=document.createElement('img');follow.src=new URL('sameha-follow-lettering.webp',import.meta.url).href;follow.alt=social.textContent;follow.decoding='async';follow.style.cssText='display:block;margin-inline:auto;width:min(100%,10em);height:auto';
- follow.addEventListener('load',()=>social.replaceChildren(follow),{once:true});
+ const social=q('.es-social h2');social.textContent=a.socialTitle;social.lang='en';social.dir='ltr';
+ q('.footer-powered').textContent=a.footerLabel;
+ q('.mooteva-link').textContent=a.footerStudioText;
  q('.gg-source-note').hidden=true;
  q('#bazaar-map form button').textContent=a.mapClose;
  q('[data-pitch="light"]').textContent=a.mapPitchLight;q('[data-pitch="dark"]').textContent=a.mapPitchDark;
