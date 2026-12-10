@@ -112,6 +112,12 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
 #intro #press.sameha-intro-entry .sameha-enter-art{width:clamp(61px,17vmin,87px);height:auto;transform:none}
 #intro #press.sameha-intro-entry .sameha-entry-pill{width:var(--switch-width);height:var(--switch-height);display:block;box-sizing:border-box;border-radius:999px;background:#2a2528;border:1px solid #725a3d;box-shadow:inset 0 0 3px #e9b77316;position:relative;flex:none;pointer-events:none;opacity:var(--entry-pill-opacity,1);transform:none}
 #intro #press.sameha-intro-entry .sameha-entry-pill::before{content:'';position:absolute;width:36%;aspect-ratio:1;left:8%;top:50%;transform:translateY(-50%);border-radius:50%;background:#a88350;box-shadow:0 0 4px #d29e5040}
+</style><style>
+#intro #press[data-armed=yes] .sameha-entry-pill::before{animation:se-arm .36s ease-out both}
+@keyframes se-arm{to{left:55%;background:#e1b774;box-shadow:0 0 7px #c3924c6b}}
+#intro #intro-sound-retry{position:absolute;z-index:6;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-height:42px;padding:6px 13px;border:1px solid #a47948;border-radius:10px;background:#241b18;color:#ffe7c0;font-family:inherit;white-space:nowrap}
+#intro #intro-sound-retry[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#intro #press[data-armed=yes] .sameha-entry-pill::before{animation:none;left:55%}}
 </style></head>
 <body><svg class="gold-filter-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -266,18 +272,17 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
  <p id="loading" role="status" hidden>لحظة، بنحمّل الانترو…</p>
  <div id="hold-controls" hidden><button type="button" id="open-main">معاينة الصفحة الرئيسية</button><button type="button" id="replay">أعد الانترو</button></div>
 </section>
-<audio id="preview-sound" preload="auto" playsinline webkit-playsinline src="./intro/christmas-logo.mp3?v=entry-fix1"></audio><script>
+<button id="intro-sound-retry" type="button" hidden>شغّل صوت الانترو</button><audio id="preview-sound" preload="auto" playsinline webkit-playsinline src="./intro/christmas-logo.mp3?v=entry-fix1"></audio><script>
 (()=>{const el=document.getElementById('press'),a=document.getElementById('preview-sound'),loading=document.getElementById('loading');
 let queued=null,ready=null;
 window.samehaGateReady=fn=>{ready=fn;if(queued){const tap=queued;queued=null;fn(tap.media);}};
 el.addEventListener('click',()=>{
- if(ready){ready(null);return;}
- if(queued)return;
- el.disabled=true;loading.textContent='لحظة، بنحمّل الانترو…';loading.hidden=false;
+ if(queued||el.disabled)return;
+ el.disabled=true;el.dataset.armed='yes';loading.textContent='';loading.hidden=true;
  let media=null;
+ try{a.muted=false;a.volume=1;a.playbackRate=1.24;a.preservesPitch=true;media=Promise.resolve(a.play());media.catch(()=>{});}catch{}
  try{const C=window.AudioContext||window.webkitAudioContext;if(C&&!window.samehaWarmAudio){window.samehaWarmAudio=new C();window.samehaWarmAudio.resume().catch(()=>{});}}catch{}
- try{a.playbackRate=1.24;a.preservesPitch=true;media=Promise.resolve(a.play());media.catch(()=>{});}catch{}
- queued={media};
+ if(ready)ready(media);else queued={media};
 });
 })();
 </script><script>const SAMEHA_ENTRY_PACE=1.24;(()=>{const $=s=>document.getElementById(s),stage=$('intro'),page=$('main'),canvas=$('motion'),ctx=canvas.getContext('2d'),press=$('press'),hold=$('hold'),gate=$('gate-visual'),buttons=$('hold-controls'),loading=$('loading'),sound=$('preview-sound');let raf=0,run=0,cache=new Map,last=-1;
@@ -285,7 +290,7 @@ const colors=["#030303", "#030303", "#030303", "#030303", "#030303", "#030303", 
 function sheet(j){if(j<0||j>=paths.length)return;if(!cache.has(j)){const e={image:new Image(),ready:false};e.promise=new Promise((resolve,reject)=>{e.image.onload=async()=>{try{await e.image.decode?.();}catch{} e.ready=true;resolve(e)};e.image.onerror=reject;e.image.src=paths[j]});e.promise.catch(()=>{cache.delete(j)});cache.set(j,e)}return cache.get(j);}
 const entryTile=document.createElement('canvas');entryTile.width=entryTile.height=D;
 const entryCtx=entryTile.getContext('2d',{willReadFrequently:true});
-function showEntryLabel(){press.disabled=false;press.style.removeProperty('opacity');press.style.removeProperty('--entry-pill-opacity');press.hidden=false;}
+function showEntryLabel(){press.disabled=false;delete press.dataset.armed;$('intro-sound-retry').hidden=true;press.style.removeProperty('opacity');press.style.removeProperty('--entry-pill-opacity');press.hidden=false;}
 function draw(f){
  let j=Math.floor(f/K),n=f%K;
  const e=sheet(j);
@@ -318,17 +323,22 @@ function logoHold(){stage.dataset.stage="hold";stage.style.removeProperty("--bg"
 function still(){run++;pause();window.startRoll();stage.hidden=true;}
 function reset(){run++;pause();if(sound){sound.currentTime=0;}canvas.hidden=true;stage.hidden=false;stage.style.removeProperty('--bg');stage.dataset.stage='gate';page.hidden=true;gate.removeAttribute('hidden');hold.hidden=true;buttons.hidden=true;showEntryLabel();loading.hidden=true;loading.textContent='لحظة، بنحمّل الانترو…';last=-1;cache.clear();sheet(0);sheet(1);press.focus({preventScroll:true});}
 async function start(earlyMedia){
- const k=++run;press.disabled=true;loading.hidden=false;
+ const k=++run;press.disabled=true;loading.hidden=true;
  if(!ctx){failed();return}
- let status=sound?'pending':'none', endedAt=null;
+ let status=sound?'pending':'none',endedAt=null;
+ const pressed=performance.now(),retry=$('intro-sound-retry');retry.hidden=true;
+ let clock=null,visualStart=null,lastTime=0,lastAudio=0,lastAdvance=pressed,lastVector=-Infinity;
+ function heard(){if(k!==run||stage.hidden)return;status='running';retry.hidden=true;stage.dataset.audio='playing';if(clock==='visual'&&lastTime<7.9){if(sound.readyState>=1&&Math.abs(sound.currentTime-lastTime)>.16)sound.currentTime=Math.min(Number.isFinite(sound.duration)?sound.duration:lastTime,lastTime);clock='media';lastAudio=sound.currentTime;lastAdvance=performance.now();}}
+ function blocked(error){if(k!==run||stage.hidden)return;status='none';stage.dataset.audio=error?.name||'unavailable';retry.hidden=false;}
+ retry.onclick=()=>{if(k!==run||!sound)return;try{sound.muted=false;if(sound.readyState>=1)sound.currentTime=lastTime;Promise.resolve(sound.play()).then(heard,blocked);}catch(e){blocked(e);}};
  if(sound){
    sound.muted=false;sound.volume=1;sound.playbackRate=SAMEHA_ENTRY_PACE;sound.preservesPitch=true;if(sound.currentTime>0)sound.currentTime=0;
    sound.addEventListener('ended',()=>{endedAt=performance.now()},{once:true});
    // Same trusted click as PRESS, before waiting for image decode.
    const play=earlyMedia?earlyMedia.catch(()=>sound.play()):Promise.resolve(sound.play());
-   play.then(()=>{if(k===run){status='running';stage.dataset.audio='playing';}}).catch(error=>{if(k===run){status='none';stage.dataset.audio=error?.name||'unavailable';}});
+   play.then(heard,blocked);
  }
- const pressed=performance.now();sheet(2);
+ sheet(2);
  try{await Promise.race([sheet(0).promise,new Promise((_,bad)=>setTimeout(bad,6000))]);}
  catch{if(k===run){failed();}return;}
  if(k!==run)return;
@@ -336,22 +346,22 @@ async function start(earlyMedia){
  // Frames follow the audio clock. Each paired point pins a gesture to a musical accent.
  const entryCues=[[0,0],[.40,.35],[.64,.44],[.88,.73],[1.06,.94],[1.48,1.31],
   [1.88,1.64],[2.14,1.83],[2.30,2.00],[2.71,2.40],[3.13,2.89],[3.40,3.18]];
- let clock=null,visualStart=null,lastTime=0,lastAudio=0,lastAdvance=pressed,lastVector=-Infinity;
  const renderVector=t=>{if(t-lastVector>=SAMEHA_ENTRY_PACE/72){lastVector=t;window.animateCanonical(t);}};
  function tick(now){if(k!==run)return;
    if(clock===null){
      if(status==='running'&&sound&&!sound.paused){clock='media';lastAdvance=now;}
-     else if(status==='none'||now-pressed>=5200){clock='visual';visualStart=now;if(sound&&status==='pending')sound.pause();}
+     else if(status==='none'||now-pressed>=420){clock='visual';visualStart=now;}
      else{raf=requestAnimationFrame(tick);return;}
    }
    if(clock==='media'&&endedAt===null){
      if(sound.currentTime>lastAudio+.008){lastAudio=sound.currentTime;lastAdvance=now;}
-     else if(now-lastAdvance>1500){clock='visual';visualStart=now-lastTime*1000/SAMEHA_ENTRY_PACE;sound.pause();}
+     else if(now-lastAdvance>1100){clock='visual';visualStart=now-lastTime*1000/SAMEHA_ENTRY_PACE;sound.pause();retry.hidden=false;}
    }
    const sampled=clock==='media'
      ?endedAt!==null?sound.duration+Math.max(0,now-endedAt)*SAMEHA_ENTRY_PACE/1000:Math.max(sound.currentTime,Math.min(sound.currentTime+.075,lastAudio+(now-lastAdvance)*SAMEHA_ENTRY_PACE/1000))
      :(now-visualStart)*SAMEHA_ENTRY_PACE/1000;
    const t=lastTime=Math.max(lastTime,sampled);
+   if(status==='pending'&&now-pressed>1200&&t<7.9)retry.hidden=false;
    const SHINE=8.17;
    if(t<SHINE){
      const entry=window.followScore(t,entryCues);
@@ -364,7 +374,7 @@ async function start(earlyMedia){
      raf=requestAnimationFrame(tick);return;
    }
        if(stage.dataset.stage!=='revealing'){
-      window.animateCanonical(SHINE);stage.dataset.stage='revealing';stage.hidden=true;
+      window.animateCanonical(SHINE);retry.hidden=true;stage.dataset.stage='revealing';stage.hidden=true;
     }
     window.lightFrame(t-SHINE);
     if(document.getElementById('stage').dataset.state==='winter'){window.finishLight();return;}
