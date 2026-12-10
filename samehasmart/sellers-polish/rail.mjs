@@ -390,10 +390,11 @@ function installApprovedLayout(a){
  #es-social-links a[href*="tiktok"]{translate:${a['social-ttShiftX']}px ${a['social-ttShiftY']}px}
  #es-social-links a[href*="facebook"]{translate:${a['social-fbShiftX']}px ${a['social-fbShiftY']}px}
  #main.winter-main .es-footer-surface{
-   width:${a.footerWidth}%;margin-inline:calc((100% - ${a.footerWidth}%)/2);
-   min-height:${a.footerHeight}px;translate:${a.footerShiftX}px ${a.footerShiftY}px;scale:${a.footerScale/100}
+   width:auto;margin-inline:calc(-1 * clamp(15px,4vw,60px));
+   min-height:${a.footerHeight}px;translate:0 ${a.footerShiftY}px;scale:1 ${a.footerScale/100}
  }
- #main.winter-main .es-footer-surface .site-footer{padding-bottom:${a.footerTextBottom}px;gap:${a.footerTextGap}px}
+ @media(min-width:431px){#main.winter-main .es-footer-surface{margin-inline:-17px}}
+ #main.winter-main .es-footer-surface .site-footer{padding-bottom:${a.footerTextBottom}px;gap:${a.footerTextGap}px;scale:${a.footerScale/100} 1}
  #main.winter-main .es-footer-surface .footer-powered{font-size:${a.footerSize}px;translate:${a['footer-captionShiftX']}px ${a['footer-captionShiftY']}px;scale:${a['footer-captionScale']/100}}
  #main.winter-main .es-footer-surface .mooteva-link{font-size:${a.footerStudioFont}px;translate:${a['footer-studioShiftX']}px ${a['footer-studioShiftY']}px;scale:${a['footer-studioScale']/100}}
  #main.winter-main .es-footer-surface .mooteva-link span{font-size:inherit}
