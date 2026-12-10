@@ -361,7 +361,7 @@ async function start(earlyMedia){
      ?endedAt!==null?sound.duration+Math.max(0,now-endedAt)*SAMEHA_ENTRY_PACE/1000:Math.max(sound.currentTime,Math.min(sound.currentTime+.075,lastAudio+(now-lastAdvance)*SAMEHA_ENTRY_PACE/1000))
      :(now-visualStart)*SAMEHA_ENTRY_PACE/1000;
    const t=lastTime=Math.max(lastTime,sampled);
-   if(status==='pending'&&now-pressed>1200&&t<7.9)retry.hidden=false;
+   if(sound&&clock==='visual'&&now-pressed>1200&&t<7.9&&(status!=='running'||sound.paused))retry.hidden=false;
    const SHINE=8.17;
    if(t<SHINE){
      const entry=window.followScore(t,entryCues);
