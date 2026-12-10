@@ -266,33 +266,33 @@ order.forEach(draw);
 const approvedLayout={
  "pressButtonScale": 162,
  "pressSize": 14.5,
- "hintFont": 10.5,
+ "hintFont": 11.5,
  "hintShiftX": 77,
- "hintShiftY": -63,
- "wheelShiftX": 1,
- "wheelShiftY": 21,
- "social-captionShiftX": 0,
- "social-captionShiftY": 25,
- "social-iconsShiftX": -2,
- "social-iconsShiftY": 47,
+ "hintShiftY": -57,
+ "wheelShiftX": 0,
+ "wheelShiftY": 95,
+ "social-captionShiftX": 4,
+ "social-captionShiftY": 14,
+ "social-iconsShiftX": 1,
+ "social-iconsShiftY": 25,
  "heading.x": 27.1,
  "heading.y": 64.7,
  "rail.x": 19.1,
  "rail.y": 70.3,
- "map-launch.x": 23.8,
- "map-launch.y": 95.8,
- "searchText": "أو دوس هنا و إوصل أسرع",
+ "map-launch.x": 20.6,
+ "map-launch.y": 96.9,
+ "searchText": "أو  دوس هنا و إوصل للبائع أسرع",
  "searchFont": 3.7,
  "pinRotation": -42,
  "winter-audio-toggle.x": 3.7,
  "winter-audio-toggle.y": 11.8,
  "social-igShiftX": 2,
- "social-igShiftY": -24,
+ "social-igShiftY": -25,
  "social-ttShiftX": -2,
  "social-ttShiftY": -22,
  "social-fbShiftX": -6,
  "social-fbShiftY": -21,
- "socialFont": 16,
+ "socialFont": 20,
  "wheelH": 45,
  "wheelSize": 33,
  "wheelMeta": "",
@@ -305,7 +305,7 @@ const approvedLayout={
  "wheelWidth": 81,
  "social-captionScale": 90,
  "socialShiftX": 0,
- "socialShiftY": 6,
+ "socialShiftY": 88,
  "socialScale": 95,
  "socialGap": 2,
  "contentSpace": 60,
@@ -318,7 +318,37 @@ const approvedLayout={
  "mapEntrance": "مدخل البازار ( تجريبي ) ",
  "mapPitchDark": "أرض 2",
  "mapPitchLight": "أرض ملعب هلنان ",
- "mapSearchPlaceholder": "إبحث عن البراند اللى بتدور عليه  و إوصل ليه أسرع"
+ "mapSearchPlaceholder": "إبحث عن البراند اللى بتدور عليه  و إوصل ليه أسرع",
+ "play-stickerScale": 176,
+ "play-stickerShiftY": 36,
+ "play-stickerShiftX": -5,
+ "footerSize": 8,
+ "footerStudioFont": 16.5,
+ "footerHeight": 202,
+ "footerTextBottom": 36,
+ "footerTextGap": 10,
+ "footerShiftX": 10,
+ "footerShiftY": -5,
+ "footerScale": 128,
+ "footerWidth": 100,
+ "map-launch.w": 9.9,
+ "logo.w": 51.5,
+ "logo.x": 28.4,
+ "logo.y": 2.5,
+ "event.x": 24.2,
+ "event.y": 18.9,
+ "hashtag.x": 49.3,
+ "hashtag.y": 58.4,
+ "hashtag.w": 43.3,
+ "details.x": 30.2,
+ "details.y": 22.8,
+ "details.w": 38.5,
+ "greeting.x": 39.2,
+ "greeting.y": 30.5,
+ "footer-captionShiftX": 0,
+ "footer-captionShiftY": -13,
+ "footer-studioShiftX": 0,
+ "footer-studioShiftY": -14
 };
 function installApprovedLayout(a){
  const q=s=>document.querySelector(s);
@@ -340,20 +370,35 @@ function installApprovedLayout(a){
  #main.winter-main .es-stack .gg-portal{height:${a.wheelH}px;translate:${a.wheelShiftX}px ${a.wheelShiftY}px}
  #main.winter-main .gg-portal .es-row-label{font-size:clamp(23px,8vw,${a.wheelSize}px);translate:${a['wheel-captionShiftX']}px ${a['wheel-captionShiftY']}px;white-space:nowrap}
  #main.winter-main .gg-portal-medallion{translate:clamp(${a['wheel-iconShiftX']}px,calc(-65.3vw + 59px),-120px) ${a['wheel-iconShiftY']}px;scale:${a['wheel-iconScale']/100};pointer-events:none}
+ #main.winter-main .main-wrap{position:relative;overflow-x:clip}
+ #main.winter-main #play-win-sticker{position:absolute;top:5px;inset-inline:0;margin-inline:auto;z-index:8;width:clamp(125px,44%,190px);min-height:44px;padding:0;border:0;background:none;border-radius:0;cursor:pointer;translate:${a['play-stickerShiftX']}px ${a['play-stickerShiftY']}px;scale:${a['play-stickerScale']/100}}
+ #main.winter-main #play-win-sticker img{display:block;width:100%;height:auto;pointer-events:none}
  #main.winter-main .es-social{translate:${a.socialShiftX}px ${a.socialShiftY}px;scale:${a.socialScale/100}}
  #main.winter-main .es-social h2{font-size:${a.socialFont}px;translate:${a['social-captionShiftX']}px ${a['social-captionShiftY']}px;scale:${a['social-captionScale']/100}}
- #main.winter-main #es-social-links{gap:${a.socialGap}px;translate:${a['social-iconsShiftX']}px ${a['social-iconsShiftY']}px}
+ #main.winter-main .es-social #es-social-links{gap:${a.socialGap}px;translate:${a['social-iconsShiftX']}px ${a['social-iconsShiftY']}px}
  #es-social-links a[href*="instagram"]{translate:${a['social-igShiftX']}px ${a['social-igShiftY']}px}
  #es-social-links a[href*="tiktok"]{translate:${a['social-ttShiftX']}px ${a['social-ttShiftY']}px}
  #es-social-links a[href*="facebook"]{translate:${a['social-fbShiftX']}px ${a['social-fbShiftY']}px}
- .es-footer-surface{margin-top:26px}
+ #main.winter-main .es-footer-surface{
+   width:${a.footerWidth}%;margin-inline:calc((100% - ${a.footerWidth}%)/2);
+   min-height:${a.footerHeight}px;translate:${a.footerShiftX}px ${a.footerShiftY}px;scale:${a.footerScale/100}
+ }
+ #main.winter-main .es-footer-surface .site-footer{padding-bottom:${a.footerTextBottom}px;gap:${a.footerTextGap}px}
+ #main.winter-main .es-footer-surface .footer-powered{font-size:${a.footerSize}px;translate:${a['footer-captionShiftX']}px ${a['footer-captionShiftY']}px}
+ #main.winter-main .es-footer-surface .mooteva-link{font-size:${a.footerStudioFont}px;translate:${a['footer-studioShiftX']}px ${a['footer-studioShiftY']}px}
+ #main.winter-main .es-footer-surface .mooteva-link span{font-size:inherit}
  `;
  document.head.append(css);
  const gate=q('#gate-visual');
  const pill=document.createElementNS('http://www.w3.org/2000/svg','g');pill.id='sameha-gate-pill';pill.append(...Array.from(gate.children).slice(1));gate.append(pill);
- for(const id of ['heading','rail','map-launch','winter-audio-toggle']){
-  const el=$(id);el.style.left=a[id+'.x']+'%';el.style.top=a[id+'.y']+'%';
+ for(const id of ['heading','rail','map-launch','winter-audio-toggle','logo','event','hashtag','details','greeting']){
+  const el=$(id);
+  if(Number.isFinite(a[id+'.x']))el.style.left=a[id+'.x']+'%';
+  if(Number.isFinite(a[id+'.y']))el.style.top=a[id+'.y']+'%';
+  if(Number.isFinite(a[id+'.w'])&&!['map-launch','details'].includes(id))el.style.width=a[id+'.w']+'%';
  }
+ if(Number.isFinite(a['map-launch.w']))$('map-launch').style.setProperty('--pin-size',a['map-launch.w']+'cqw');
+ if(Number.isFinite(a['details.w']))$('details').style.setProperty('--details-font',a['details.w']*.0717+'cqw');
  const title=$('heading');title.style.width=a['heading.w']+'%';title.style.fontSize='clamp(12px,'+(a['heading.w']*8.25/70)+'cqw,68px)';const lettering=Array.from(title.childNodes).find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());if(lettering)lettering.textContent=a.sellerHeading;
  const cover=q('.visitor-cover'), launch=$('map-launch'), caption=$('map-launch-label');
  cover.append(launch);
@@ -375,6 +420,9 @@ function installApprovedLayout(a){
  const wheel=q('.gg-portal'), wheelLabel=q('.gg-portal .es-row-label');
  wheelLabel.textContent=a.wheelLabel;wheelLabel.lang='en';wheel.setAttribute('aria-label',a.wheelLabel);
  q('.gg-portal .es-row-meta').textContent=a.wheelMeta;
+ const sticker=document.createElement('button');sticker.type='button';sticker.id='play-win-sticker';sticker.setAttribute('aria-label','إلعب إكسب، افتح عجلة الهدايا');
+ const art=document.createElement('img');art.src=new URL('sameha-play-win-sticker.webp',import.meta.url).href;art.alt='';art.width=900;art.height=300;art.decoding='async';sticker.append(art);
+ q('.es-stack').before(sticker);sticker.addEventListener('click',()=>wheel.click());
  const social=q('.es-social h2');social.textContent='Follow Sameha’s Mart';social.lang='en';social.dir='ltr';
  q('.gg-source-note').hidden=true;
  q('#bazaar-map form button').textContent=a.mapClose;
