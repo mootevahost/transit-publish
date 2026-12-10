@@ -20,14 +20,24 @@ const cardPortrait=new Image();cardPortrait.src=new URL('./sameha-card.webp',imp
 const prizeArt=element=>element.getAttribute('href');
 const pocketBoxes=Array.from(disc.querySelectorAll('[data-slot]'),element=>{const img=new Image();img.src=prizeArt(element);return img;});
 let sceneKey=0, silent=false, ctx, musicGain, tickGain, tickNoise, audioRouted=false, swipeStart=null, opening=false, bedReady=false, cardURL=null;
-let fadeFrame=0,voiceFrame=0,voiceGain;
+let fadeFrame=0,voiceFrame=0,voiceGain,musicRequest=0;
+const WHEEL_MUSIC_LEVEL=.68,WHEEL_FADE_IN=1360,WHEEL_FADE_OUT=1050,WHEEL_MUTE_FADE=240;
 const flightImages=[...flight.querySelectorAll('img')];
 function warmFlight(){for(const im of flightImages)im.decode?.().catch(()=>{});}
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function prepareSceneSound(){
  try{
   ctx ||= new (window.AudioContext||window.webkitAudioContext)();
-  if(!audioRouted){musicGain=ctx.createGain();musicGain.gain.value=0;ctx.createMediaElementSource(music).connect(musicGain).connect(ctx.destination);voiceGain=ctx.createGain();voiceGain.gain.value=1;ctx.createMediaElementSource(laughTrack).connect(voiceGain).connect(ctx.destination);tickGain=ctx.createGain();tickGain.gain.value=1;tickGain.connect(ctx.destination);audioRouted=true;}
+  if(!audioRouted){
+   const gain=ctx.createGain();gain.gain.value=0;
+   ctx.createMediaElementSource(music).connect(gain).connect(ctx.destination);
+   musicGain=gain;audioRouted=true;
+  }
+  if(!voiceGain){
+   const gain=ctx.createGain();gain.gain.value=1;
+   ctx.createMediaElementSource(laughTrack).connect(gain).connect(ctx.destination);voiceGain=gain;
+  }
+  if(!tickGain){tickGain=ctx.createGain();tickGain.gain.value=1;tickGain.connect(ctx.destination);}
   ctx.resume().catch(()=>{});
  }catch{}
 }
@@ -56,17 +66,32 @@ function sceneVoice(value,ms=0){
  if(ms)voiceFrame=requestAnimationFrame(step);else laughTrack.volume=value;
 }
 function primeBed(){
+ ++musicRequest;
  sceneVolume(0,0);
  music.muted=!audioRouted&&silent;
+ // Reserve playback in the trusted tap, but keep its gain at zero until the scene cue.
  if(!silent)music.play().catch(()=>{});
+}
+function raiseBed(id,ms=WHEEL_FADE_IN){
+ if(id!==sceneKey||!dialog.open||!bedReady||silent)return;
+ const pending=++musicRequest;
+ sceneVolume(0,0);
+ music.muted=false;
+ music.dataset.scene='starting';
+ music.play().then(()=>{
+  if(pending!==musicRequest||id!==sceneKey||!dialog.open||!bedReady||silent)return;
+  music.dataset.scene='playing';
+  sceneVolume(WHEEL_MUSIC_LEVEL,ms);
+ },()=>{
+  if(pending!==musicRequest||id!==sceneKey||!dialog.open||silent)return;
+  music.dataset.scene='blocked';status.textContent='دوس علامة النغمة عشان تشغّل المزيكا.';
+ });
 }
 function startBed(id){
  if(id!==sceneKey||!dialog.open||bedReady)return;
  bedReady=true;
- music.dataset.scene='playing';
- music.muted=!audioRouted&&silent;
- sceneVolume(silent?0:.68,780);
- if(!silent&&music.paused)music.play().catch(()=>{status.textContent='دوس علامة النغمة عشان تشغّل المزيكا.';});
+ if(silent){music.dataset.scene='muted';return;}
+ raiseBed(id);
 }
 // Cue each word to the recording, not the render frame of the incoming sleigh.
 const SANTA_PREROLL=.23, MERRY_CUE=2.035, CHRISTMAS_CUE=2.80;
@@ -113,7 +138,9 @@ async function openPortal(evt){
  let black, piece;
  try{
   const bed=window.setGiftAudioFocus?.(true);silent=!!bed?.muted;
-  setSoundLabel();prepareSceneSound();bedReady=false;music.dataset.scene='waiting';primeBed();warmFlight();
+  setSoundLabel();prepareSceneSound();
+  if(tickGain){tickGain.gain.cancelScheduledValues(ctx.currentTime);tickGain.gain.setValueAtTime(silent?0:1,ctx.currentTime);}
+  bedReady=false;music.dataset.scene='waiting';primeBed();warmFlight();
   if(!silent){
    laughTrack.muted=true;
    laughTrack.play().then(()=>{laughTrack.pause();laughTrack.currentTime=0;laughTrack.muted=false},()=>{laughTrack.muted=false});
@@ -175,7 +202,8 @@ entry.addEventListener('click',()=>{
 });
 async function closePortal(){
  if(!dialog.open||dialog.classList.contains('gg-exiting'))return;
- const closed=++sceneKey, audioFadeMs=720, duration=reduced()?150:audioFadeMs;
+ const closed=++sceneKey, audioFadeMs=WHEEL_FADE_OUT, duration=reduced()?150:audioFadeMs;
+ ++musicRequest;
  dialog.style.setProperty('--gg-exit-ms',duration+'ms');
  dialog.classList.add('gg-exiting');
  dialog.inert=true;
@@ -206,7 +234,17 @@ portal.addEventListener('click',openPortal);
 $('close').addEventListener('click',closePortal);
 dialog.addEventListener('cancel',e=>{e.preventDefault();closePortal()});
 function setSoundLabel(){$('sound').setAttribute('aria-pressed',String(silent));$('sound').setAttribute('aria-label',silent?'شغّل صوت اللعبة':'اكتم صوت اللعبة');$('sound').textContent=silent?'♩':'♪';}
-$('sound').onclick=()=>{silent=!silent;setSoundLabel();prepareSceneSound();sceneVoice(silent?0:1,180);if(tickGain)tickGain.gain.value=silent?0:1;if(bedReady){music.muted=!audioRouted&&silent;sceneVolume(silent?0:.68);if(!silent&&music.paused)music.play().catch(()=>{})}};
+$('sound').onclick=()=>{
+ const retry=!silent&&music.dataset.scene==='blocked';
+ if(!retry)silent=!silent;
+ setSoundLabel();prepareSceneSound();sceneVoice(silent?0:1,180);
+ if(tickGain)tickGain.gain.value=silent?0:1;
+ if(!bedReady)return;
+ if(!silent){status.textContent='';raiseBed(sceneKey,760);return;}
+ const token=++musicRequest;
+ music.dataset.scene='muted';sceneVolume(0,WHEEL_MUTE_FADE);
+ if(!audioRouted)setTimeout(()=>{if(token===musicRequest&&silent)music.muted=true;},WHEEL_MUTE_FADE);
+};
 async function revealGame(){
  const id=sceneKey;
  register.hidden=true;freeze.hidden=true;shade.hidden=true;stage.inert=false;
