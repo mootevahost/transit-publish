@@ -488,3 +488,21 @@ function openCinematicSellerMap(s){
  sellerMapFrame.src=url.href;
  if(!sellerMapPreview.open)sellerMapPreview.showModal();
 }
+
+/* Intro entry label shares the typography of the visible social heading. */
+const introEntryButton=document.getElementById("press");
+const introEntryLabel=introEntryButton?.querySelector("span");
+const introSocialHeading=document.querySelector("#main .es-social h2");
+if(introEntryLabel && introSocialHeading){
+ const followType=getComputedStyle(introSocialHeading);
+ introEntryLabel.textContent="Enter";
+ introEntryLabel.lang="en";
+ Object.assign(introEntryLabel.style,{
+  fontFamily:followType.fontFamily,
+  fontStyle:followType.fontStyle,
+  fontWeight:followType.fontWeight,
+  letterSpacing:followType.letterSpacing,
+  textTransform:"none"
+ });
+ introEntryButton.setAttribute("aria-label","دخول | Enter");
+}
