@@ -453,6 +453,7 @@ const currentCinematicMap=()=>{
  const url=new URL("../bazaar-map.html",import.meta.url);
  url.searchParams.set("stand",currentSeller.code);
  if(currentSeller.sampleId)url.searchParams.set("sample",String(currentSeller.sampleId));
+ url.searchParams.set("v","wayfind-2");
  cinematicMapLink.href=url.href;
 };
 currentCinematicMap();
@@ -470,7 +471,7 @@ sellerMapHeading.textContent="ميني ماب بازار سميحة";
 Object.assign(sellerMapHeading.style,{margin:"0",fontSize:"1.05rem"});
 const closeSellerMap=document.createElement("button");
 closeSellerMap.type="button";closeSellerMap.autofocus=true;
-closeSellerMap.textContent="اقفل";
+closeSellerMap.textContent="Close ×";closeSellerMap.dir="ltr";
 Object.assign(closeSellerMap.style,{minHeight:"40px",padding:"5px 12px",border:"1px solid #d5a16d",borderRadius:"10px",color:"#fff2db",background:"#442636",cursor:"pointer",font:"inherit"});
 closeSellerMap.addEventListener("click",()=>sellerMapPreview.close());
 const sellerMapBar=document.createElement("div");
@@ -487,6 +488,7 @@ function openCinematicSellerMap(s){
  url.searchParams.set("stand",s.code);
  if(s.sampleId)url.searchParams.set("sample",String(s.sampleId));
  url.searchParams.set("embedded","1");
+ url.searchParams.set("v","wayfind-2");
  sellerMapFrame.src=url.href;
  if(!sellerMapPreview.open)sellerMapPreview.showModal();
 }
