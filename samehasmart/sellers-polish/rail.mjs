@@ -366,13 +366,17 @@ function installApprovedLayout(a){
  #winter-audio-toggle svg{width:26px;height:26px;overflow:visible;filter:drop-shadow(0 1px 2px #261015b0)}
  #winter-audio-toggle .audio-slash,#winter-audio-toggle[aria-pressed=true] .audio-waves{display:none}
  #winter-audio-toggle[aria-pressed=true] .audio-slash{display:initial}
- #main.winter-main .es-stack{width:${a.wheelWidth}%;margin-top:${a.contentSpace}px}
- #main.winter-main .es-stack .gg-portal{height:${a.wheelH}px;translate:${a.wheelShiftX}px ${a.wheelShiftY}px}
+ #main.winter-main .es-stack{position:relative;width:${a.wheelWidth}%;margin-top:${a.contentSpace}px}
+ #main.winter-main .es-stack .gg-portal{height:${a.wheelH}px;translate:${a.wheelShiftX}px ${a.wheelShiftY}px;
+   position:relative;isolation:isolate;border-color:#efca858f;
+   background:radial-gradient(ellipse at 50% 110%,#315e4a61,transparent 75%),linear-gradient(90deg,#122d2866,#233a2c36 48%,#122d2866);
+   box-shadow:inset 0 1px 0 #ffe0a127,0 7px 18px #16060f47}
+ #main.winter-main .es-stack .gg-portal::before{content:"";position:absolute;inset:3px;border-radius:6px;border-block:1px solid #efca8540;pointer-events:none;z-index:-1}
+ #main.winter-main .es-stack .gg-portal::after{content:"";position:absolute;inset-inline-end:11px;top:50%;width:6px;height:6px;translate:0 -50%;rotate:45deg;border:1px solid #eccc83a8;pointer-events:none;z-index:-1}
  #main.winter-main .gg-portal .es-row-label{font-size:clamp(23px,8vw,${a.wheelSize}px);translate:${a['wheel-captionShiftX']}px ${a['wheel-captionShiftY']}px;white-space:nowrap}
  #main.winter-main .gg-portal-medallion{translate:clamp(${a['wheel-iconShiftX']}px,calc(-65.3vw + 59px),-120px) ${a['wheel-iconShiftY']}px;scale:${a['wheel-iconScale']/100};pointer-events:none}
  #main.winter-main .main-wrap{position:relative;overflow-x:clip}
- #main.winter-main #play-win-sticker{position:absolute;top:5px;inset-inline:0;margin-inline:auto;z-index:8;width:clamp(125px,44%,190px);min-height:44px;padding:0;border:0;background:none;border-radius:0;cursor:pointer;translate:${a['play-stickerShiftX']}px ${a['play-stickerShiftY']}px;scale:${a['play-stickerScale']/100}}
- #main.winter-main #play-win-sticker img{display:block;width:100%;height:auto;pointer-events:none}
+ #main.winter-main #play-win-sticker{position:absolute;top:calc(${a.wheelShiftY}px - 10px);inset-inline:0;margin-inline:auto;z-index:8;width:clamp(120px,51%,184px);display:block;height:auto;pointer-events:none;transform:translateY(-100%)}
  #main.winter-main .es-social{translate:${a.socialShiftX}px ${a.socialShiftY}px;scale:${a.socialScale/100}}
  #main.winter-main .es-social h2{font-size:${a.socialFont}px;translate:${a['social-captionShiftX']}px ${a['social-captionShiftY']}px;scale:${a['social-captionScale']/100}}
  #main.winter-main .es-social #es-social-links{gap:${a.socialGap}px;translate:${a['social-iconsShiftX']}px ${a['social-iconsShiftY']}px}
@@ -383,7 +387,7 @@ function installApprovedLayout(a){
    width:${a.footerWidth}%;margin-inline:calc((100% - ${a.footerWidth}%)/2);
    min-height:${a.footerHeight}px;translate:${a.footerShiftX}px ${a.footerShiftY}px;scale:${a.footerScale/100}
  }
- #main.winter-main .es-footer-surface .site-footer{padding-bottom:${a.footerTextBottom}px;gap:${a.footerTextGap}px}
+ #main.winter-main .es-footer-surface .site-footer{padding-bottom:${Math.max(8,a.footerTextBottom-10)}px;gap:${a.footerTextGap}px}
  #main.winter-main .es-footer-surface .footer-powered{font-size:${a.footerSize}px;translate:${a['footer-captionShiftX']}px ${a['footer-captionShiftY']}px}
  #main.winter-main .es-footer-surface .mooteva-link{font-size:${a.footerStudioFont}px;translate:${a['footer-studioShiftX']}px ${a['footer-studioShiftY']}px}
  #main.winter-main .es-footer-surface .mooteva-link span{font-size:inherit}
@@ -420,10 +424,11 @@ function installApprovedLayout(a){
  const wheel=q('.gg-portal'), wheelLabel=q('.gg-portal .es-row-label');
  wheelLabel.textContent=a.wheelLabel;wheelLabel.lang='en';wheel.setAttribute('aria-label',a.wheelLabel);
  q('.gg-portal .es-row-meta').textContent=a.wheelMeta;
- const sticker=document.createElement('button');sticker.type='button';sticker.id='play-win-sticker';sticker.setAttribute('aria-label','إلعب إكسب، افتح عجلة الهدايا');
- const art=document.createElement('img');art.src=new URL('sameha-play-win-sticker.webp',import.meta.url).href;art.alt='';art.width=900;art.height=300;art.decoding='async';sticker.append(art);
- q('.es-stack').before(sticker);sticker.addEventListener('click',()=>wheel.click());
- const social=q('.es-social h2');social.textContent='Follow Sameha’s Mart';social.lang='en';social.dir='ltr';
+ const art=document.createElement('img');art.id='play-win-sticker';art.src=new URL('sameha-play-win-sticker.webp',import.meta.url).href;art.alt='العب واكسب';art.width=900;art.height=300;art.decoding='async';
+ q('.es-stack').prepend(art);
+ const social=q('.es-social h2');social.textContent='Follow Sameha Smart';social.lang='en';social.dir='ltr';
+ const follow=document.createElement('img');follow.src=new URL('sameha-follow-lettering.webp',import.meta.url).href;follow.alt=social.textContent;follow.decoding='async';follow.style.cssText='display:block;margin-inline:auto;width:min(100%,10em);height:auto';
+ follow.addEventListener('load',()=>social.replaceChildren(follow),{once:true});
  q('.gg-source-note').hidden=true;
  q('#bazaar-map form button').textContent=a.mapClose;
  q('[data-pitch="light"]').textContent=a.mapPitchLight;q('[data-pitch="dark"]').textContent=a.mapPitchDark;
