@@ -98,7 +98,7 @@ function paintSeller(s){
  $("map-svg-title").textContent=model.name+(outline?"، حدود تقريبية":"، مسار افتراضي لستاند "+s.code);
  $("map-seller").textContent=s.name;
  $("map-location").textContent="المنطقة "+"ABCDEF"[s.zone]+" · ستاند "+s.code+" · "+s.name;
- $("map-directions").textContent="في النموذج ده، الخط المنقّط بيوضّح المسار لحد منطقة "+"ABCDEF"[s.zone]+"، وبعدين للستاند "+s.code+".";
+ $("map-directions").textContent=approvedLayout.mapDirections.replaceAll("{zone}","ABCDEF"[s.zone]).replaceAll("{stand}",s.code);
  layout.replaceChildren(mapEl("rect",{...frame,width:frame.w,height:frame.h,rx:8,fill:model.fill,stroke:model.border,"stroke-width":2}));
  if(!outline){
   for(const [i,z] of zones.entries()){
@@ -113,7 +113,7 @@ function paintSeller(s){
   layout.append(mapEl("path",{d:`M${entryX} ${entryY+3} V${bottomWalk} H${t.z.x-6} V${t.z.mid} H${t.x+(standW-1)/2} V${endY}`,class:"map-path"}));
   layout.append(mapEl("circle",{cx:t.x+(standW-1)/2,cy:t.y+standH/2,r:Math.max(2.3,(standW-1)/2),fill:"#882339",stroke:"#fff6e4","stroke-width":1.1}));
   layout.append(mapEl("path",{d:`M${entryX} ${entryY+12}v-10m-4 4 4-4 4 4`,fill:"none",stroke:"#463527","stroke-width":1.7,"stroke-linecap":"round"}));
-  layout.append(mapEl("text",{x:entryX,y:entryY+25,"text-anchor":"middle",class:"map-small-label"},"المدخل التجريبي"));
+  layout.append(mapEl("text",{x:entryX,y:entryY+25,"text-anchor":"middle",class:"map-small-label"},approvedLayout.mapEntrance));
  }
  for(const el of document.querySelectorAll("[data-pitch]"))el.setAttribute("aria-pressed",String(el.dataset.pitch===currentPitch));
 }
@@ -132,7 +132,7 @@ sellerSearch.addEventListener("input",()=>{
   const button=document.createElement("button");button.type="button";button.textContent=s.name+" · "+s.code;
   button.onclick=()=>{openSellerMap(s);$("map-location").setAttribute("tabindex","-1");$("map-location").focus();};results.append(button);
  }
- if(!matches.length){const p=document.createElement("p");p.textContent="مفيش نتيجة. جرّب الاسم أو رقم زي B07.";results.append(p);}
+ if(!matches.length){const p=document.createElement("p");p.textContent=approvedLayout.mapEmpty;results.append(p);}
 });
 sellerSearch.addEventListener("keydown",e=>{if(e.key==="Enter"&&!results.hidden){e.preventDefault();results.querySelector("button")?.click();}});
 const orderInRail=sampleStands;
@@ -261,3 +261,124 @@ function animateRail(now){
 }
 requestAnimationFrame(animateRail);
 order.forEach(draw);
+
+// Approved visitor layout, exported from the Sameha editor on 10 December.
+const approvedLayout={
+ "pressButtonScale": 162,
+ "pressSize": 14.5,
+ "hintFont": 10.5,
+ "hintShiftX": 77,
+ "hintShiftY": -63,
+ "wheelShiftX": 1,
+ "wheelShiftY": 21,
+ "social-captionShiftX": 0,
+ "social-captionShiftY": 25,
+ "social-iconsShiftX": -2,
+ "social-iconsShiftY": 47,
+ "heading.x": 27.1,
+ "heading.y": 64.7,
+ "rail.x": 19.1,
+ "rail.y": 70.3,
+ "map-launch.x": 23.8,
+ "map-launch.y": 95.8,
+ "searchText": "أو دوس هنا و إوصل أسرع",
+ "searchFont": 3.7,
+ "pinRotation": -42,
+ "winter-audio-toggle.x": 3.7,
+ "winter-audio-toggle.y": 11.8,
+ "social-igShiftX": 2,
+ "social-igShiftY": -24,
+ "social-ttShiftX": -2,
+ "social-ttShiftY": -22,
+ "social-fbShiftX": -6,
+ "social-fbShiftY": -21,
+ "socialFont": 16,
+ "wheelH": 45,
+ "wheelSize": 33,
+ "wheelMeta": "",
+ "wheelLabel": "Gift Wheel",
+ "wheel-iconShiftX": -219,
+ "wheel-iconShiftY": -4,
+ "wheel-iconScale": 180,
+ "wheel-captionShiftX": 22,
+ "wheel-captionShiftY": -2,
+ "wheelWidth": 81,
+ "social-captionScale": 90,
+ "socialShiftX": 0,
+ "socialShiftY": 6,
+ "socialScale": 95,
+ "socialGap": 2,
+ "contentSpace": 60,
+ "heading.w": 98.1,
+ "sellerHeading": "Sellers",
+ "hintText": "دوس على لوجو البائع و شوف مكانه في أرض البازار",
+ "mapClose": "Close × ",
+ "mapEmpty": "مفيش نتيجة  -  جرّب الاسم أو رقم زي B07.",
+ "mapDirections": "في النموذج ده ... الخط المنقّط بيوضّح المسار لحد منطقة {zone}، وبعدين للستاند {stand}.",
+ "mapEntrance": "مدخل البازار ( تجريبي ) ",
+ "mapPitchDark": "أرض 2",
+ "mapPitchLight": "أرض ملعب هلنان ",
+ "mapSearchPlaceholder": "إبحث عن البراند اللى بتدور عليه  و إوصل ليه أسرع"
+};
+function installApprovedLayout(a){
+ const q=s=>document.querySelector(s);
+ const css=document.createElement('style');
+ css.id='sameha-approved-layout';
+ css.textContent=`
+ #intro .scene #press{width:calc(11.4% * ${a.pressButtonScale/100});height:calc(12% * ${a.pressButtonScale/100});min-width:calc(64px * ${a.pressButtonScale/100});min-height:calc(48px * ${a.pressButtonScale/100})}
+ #intro #press span{font-size:${a.pressSize}px}
+ #sameha-gate-pill{transform-box:view-box;transform-origin:50% 50%;transform:scale(${a.pressButtonScale/100})}
+ #main .visitor-cover{container-type:inline-size;overflow:visible}
+ #main #map-launch.cover-map-button{z-index:24}
+ #main #map-launch-label{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;text-align:start}
+ #main #seller-map-hint{position:relative;z-index:4;width:fit-content;max-width:100%;font-size:${a.hintFont}px;translate:clamp(0px,calc(100vw - 346px),${a.hintShiftX}px) ${a.hintShiftY}px}
+ #main.winter-main #winter-audio-toggle{position:absolute;z-index:25;display:grid;place-items:center;border:0;background:none;color:#ffe5b6;padding:0;width:44px;height:44px;border-radius:0;box-shadow:none}
+ #winter-audio-toggle svg{width:26px;height:26px;overflow:visible;filter:drop-shadow(0 1px 2px #261015b0)}
+ #winter-audio-toggle .audio-slash,#winter-audio-toggle[aria-pressed=true] .audio-waves{display:none}
+ #winter-audio-toggle[aria-pressed=true] .audio-slash{display:initial}
+ #main.winter-main .es-stack{width:${a.wheelWidth}%;margin-top:${a.contentSpace}px}
+ #main.winter-main .es-stack .gg-portal{height:${a.wheelH}px;translate:${a.wheelShiftX}px ${a.wheelShiftY}px}
+ #main.winter-main .gg-portal .es-row-label{font-size:clamp(23px,8vw,${a.wheelSize}px);translate:${a['wheel-captionShiftX']}px ${a['wheel-captionShiftY']}px;white-space:nowrap}
+ #main.winter-main .gg-portal-medallion{translate:clamp(${a['wheel-iconShiftX']}px,calc(-65.3vw + 59px),-120px) ${a['wheel-iconShiftY']}px;scale:${a['wheel-iconScale']/100};pointer-events:none}
+ #main.winter-main .es-social{translate:${a.socialShiftX}px ${a.socialShiftY}px;scale:${a.socialScale/100}}
+ #main.winter-main .es-social h2{font-size:${a.socialFont}px;translate:${a['social-captionShiftX']}px ${a['social-captionShiftY']}px;scale:${a['social-captionScale']/100}}
+ #main.winter-main #es-social-links{gap:${a.socialGap}px;translate:${a['social-iconsShiftX']}px ${a['social-iconsShiftY']}px}
+ #es-social-links a[href*="instagram"]{translate:${a['social-igShiftX']}px ${a['social-igShiftY']}px}
+ #es-social-links a[href*="tiktok"]{translate:${a['social-ttShiftX']}px ${a['social-ttShiftY']}px}
+ #es-social-links a[href*="facebook"]{translate:${a['social-fbShiftX']}px ${a['social-fbShiftY']}px}
+ .es-footer-surface{margin-top:26px}
+ `;
+ document.head.append(css);
+ const gate=q('#gate-visual');
+ const pill=document.createElementNS('http://www.w3.org/2000/svg','g');pill.id='sameha-gate-pill';pill.append(...Array.from(gate.children).slice(1));gate.append(pill);
+ for(const id of ['heading','rail','map-launch','winter-audio-toggle']){
+  const el=$(id);el.style.left=a[id+'.x']+'%';el.style.top=a[id+'.y']+'%';
+ }
+ const title=$('heading');title.style.width=a['heading.w']+'%';title.style.fontSize='clamp(12px,'+(a['heading.w']*8.25/70)+'cqw,68px)';const lettering=Array.from(title.childNodes).find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());if(lettering)lettering.textContent=a.sellerHeading;
+ const cover=q('.visitor-cover'), launch=$('map-launch'), caption=$('map-launch-label');
+ cover.append(launch);
+ caption.textContent=a.searchText;caption.dir='auto';caption.hidden=false;launch.dataset.caption='on';
+ launch.title=a.searchText;launch.setAttribute('aria-label',a.searchText);
+ launch.style.setProperty('--search-font',a.searchFont+'cqw');launch.style.setProperty('--pin-angle',a.pinRotation+'deg');
+ const hint=q('.box-sample-note');hint.id='seller-map-hint';hint.textContent=a.hintText;$('rail').setAttribute('aria-describedby',hint.id);
+ const sound=$('winter-audio-toggle'), oldButton=sound.onclick, oldControls=sound.parentElement;
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ for(const [key,value] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.9','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))svg.setAttribute(key,value);
+ for(const [cls,shape] of [['audio-speaker','M3 9v6h4l5 4V5L7 9H3Z'],['audio-waves','M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'],['audio-slash','M3 21 21 3']]){
+  const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('class',cls);path.setAttribute('d',shape);svg.append(path);
+ }
+ function displaySound(){
+  sound.replaceChildren(svg);sound.setAttribute('aria-label',sound.getAttribute('aria-pressed')==='true'?'شغّل المزيكا':'اكتم المزيكا');
+ }
+ cover.append(sound);if(!oldControls.childElementCount)oldControls.hidden=true;
+ displaySound();sound.onclick=function(e){oldButton?.call(sound,e);displaySound();};
+ const wheel=q('.gg-portal'), wheelLabel=q('.gg-portal .es-row-label');
+ wheelLabel.textContent=a.wheelLabel;wheelLabel.lang='en';wheel.setAttribute('aria-label',a.wheelLabel);
+ q('.gg-portal .es-row-meta').textContent=a.wheelMeta;
+ const social=q('.es-social h2');social.textContent='Follow Sameha’s Mart';social.lang='en';social.dir='ltr';
+ q('.gg-source-note').hidden=true;
+ q('#bazaar-map form button').textContent=a.mapClose;
+ q('[data-pitch="light"]').textContent=a.mapPitchLight;q('[data-pitch="dark"]').textContent=a.mapPitchDark;
+ sellerSearch.placeholder=a.mapSearchPlaceholder;
+}
+if(visitorConfig)installApprovedLayout(approvedLayout);
