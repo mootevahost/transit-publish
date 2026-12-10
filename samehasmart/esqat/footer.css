@@ -84,3 +84,53 @@ opacity: 0.7;
 padding-block: 34px;
 
 }
+
+/* Sameha's snowy closing section. Keep the credit as a selectable link. */
+#main.winter-main .es-social .es-social-badge {
+  color: #f5d17d;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  box-shadow: none;
+  transition: color .18s ease, background-color .18s ease;
+}
+#main.winter-main .es-social .es-social-badge:where(:hover,:focus-visible) {
+  color: #ffebac;
+  background: #f7ce8016;
+}
+#main.winter-main .es-social #es-social-links { gap: 9px; }
+#main.winter-main .main-wrap:has(.es-footer-surface) { padding-block-end: 0; }
+#main.winter-main .es-footer-surface {
+  margin: 60px -17px 0;
+  min-block-size: clamp(182px, 47vw, 220px);
+  display: grid;
+  align-items: end;
+  background: url("./sameha-snow-footer.webp") center bottom / 100% 100% no-repeat,
+              linear-gradient(transparent 90%, #f3f5fa 90%);
+  border-radius: 0;
+}
+#main.winter-main .es-footer-surface .site-footer {
+  background: transparent;
+  border: 0;
+  gap: 4px;
+  padding: 0 14px clamp(25px, 7vw, 34px);
+  color: #3e0718;
+}
+#main.winter-main .es-footer-surface .footer-powered {
+  color: inherit;
+  font: 600 clamp(9px, 2.5vw, 11px)/1.3 Georgia, serif;
+  letter-spacing: .34em;
+}
+#main.winter-main .es-footer-surface .mooteva-link,
+#main.winter-main .es-footer-surface .mooteva-link span {
+  color: inherit;
+  font: 500 clamp(20px, 6vw, 28px)/1.15 Georgia, 'Times New Roman', serif;
+  letter-spacing: 0;
+}
+#main.winter-main .es-footer-surface .mooteva-link { gap: .27em; }
+#main.winter-main .es-footer-surface .mooteva-link:focus-visible {
+  outline: 2px solid #6c243c;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #main.winter-main .es-social .es-social-badge { transition: none; }
+}
