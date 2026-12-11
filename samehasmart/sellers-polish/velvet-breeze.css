@@ -1,3 +1,13 @@
-/* Decorative ribbon: the center stays fixed; reduced motion uses a still. */
-#main.winter-main #play-win-sticker { content: url("./velvet-breeze.webp"); height:auto; pointer-events:none; }
-@media (prefers-reduced-motion:reduce) { #main.winter-main #play-win-sticker { content:url("./velvet-breeze-poster.webp"); } }
+/* Sameha's Mart: approved gold lettering, without a fabric backing. */
+#main.winter-main #play-win-sticker {
+  content: url("./games-gold-dec11.webp") !important;
+  width: clamp(132px, 37vw, 166px) !important;
+  max-width: 85%;
+  height: auto !important;
+  aspect-ratio: 551 / 520;
+  object-fit: contain;
+  top: 48px !important;
+  translate: none !important;
+  scale: none !important;
+  pointer-events: none;
+}
