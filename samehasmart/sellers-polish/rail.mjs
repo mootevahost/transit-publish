@@ -458,7 +458,7 @@ const currentCinematicMap=()=>{
  const url=new URL("../bazaar-map.html",import.meta.url);
  url.searchParams.set("stand",currentSeller.code);
  if(currentSeller.sampleId)url.searchParams.set("sample",String(currentSeller.sampleId));
- url.searchParams.set("v","nutcracker-map-2");
+ url.searchParams.set("v","nutcracker-map-dec11");
  cinematicMapLink.href=url.href;
 };
 currentCinematicMap();
@@ -521,3 +521,29 @@ if(introEntryLabel && introSocialHeading){
  });
  introEntryButton.setAttribute("aria-label","دخول | Enter");
 }
+
+// Approved 11 December owner layout; scope this release to the visitor page.
+if (visitorConfig && document.querySelector('#main #sellers-stage')) (()=>{
+ const main=document.getElementById('main');
+ const st=document.createElement('style');st.id='sameha-approved-dec11';st.textContent="\n:root{--sameha-layout-vw:min(100vw,430px)}\n#main.winter-main{overflow-x:clip;overflow-y:visible;padding-bottom:var(--sameha-dec11-footer-space,0px)}\n#main.winter-main :is(#sellers-stage,.visitor-cover,.main-wrap){overflow:visible!important;z-index:auto!important;isolation:auto!important}\n#main.winter-main #sellers-stage{background:transparent!important}\n#main.winter-main #sellers-stage #floor{mask-image:linear-gradient(#000 52%,#0000 69%)}\n#main.winter-main .visitor-cover::before{\n content:\"\";position:absolute;z-index:0;pointer-events:none;top:53.5%;left:0;right:0;bottom:calc(-1 * clamp(70px,calc(var(--sameha-layout-vw)*.21),120px));\n background:url(\"./sellers-polish/floor.webp\") center 85% / 100% 270% no-repeat;\n mask-image:linear-gradient(#0000 0%,#000 12%),radial-gradient(ellipse 83% 100% at 50% -4%,#000 67%,#0000 100%);mask-composite:intersect\n}\n#main.winter-main #play-win-sticker{width:clamp(132px,calc(var(--sameha-layout-vw)*.37),166px)!important}\n#main.winter-main [data-sameha-dec11-depth=\"front\"]{z-index:90!important}\n#main.winter-main [data-sameha-dec11-depth=\"back\"]{z-index:-1!important}\n";document.head.append(st);
+ const intro={"#gate-visual > rect:nth-of-type(1)":{"style":{"scale":"0.971 0.971","transform-box":"fill-box","transform-origin":"center"}},"#press > svg:nth-of-type(1) > path:nth-of-type(1)":{"style":{"scale":"0.763 0.763","transform-box":"fill-box","transform-origin":"center"}},"#press > i:nth-of-type(1)":{"style":{"scale":"0.904 0.904"}},"#press":{"style":{"scale":"0.846 0.846"},"x":-10,"y":-25}};
+ const page={"#play-win-sticker":{"style":{"scale":"1.306 1.306"},"x":-1,"y":154},"#seller-map-hint":{"style":{"scale":"1.122 1.122"},"x":-17,"y":37},"#rail":{"style":{"scale":"1.529 1.529"},"x":139,"y":35},"#floor":{"style":{"scale":"1.751 1.751"},"x":70,"y":-177,"depth":"back"},"#sellers-stage":{"style":{"scale":"0.591 0.591"},"x":-37,"y":-87,"depth":"back"},".visitor-cover":{"style":{},"x":-1,"y":190},"#greeting":{"style":{"scale":"1.78 1.78"},"x":98,"y":-158},"#winter-audio-toggle":{"style":{},"x":-13,"y":-108},"#logo":{"style":{"scale":"1.884 1.884"},"x":38,"y":-312},"#event":{"style":{"scale":"1.646 1.646"},"x":34,"y":-258},"#details":{"style":{"scale":"1.723 1.723"},"x":30,"y":-237},"#hashtag":{"style":{"scale":"1.654 1.654"},"x":108,"y":-61},"#character":{"style":{"scale":"1.62 1.62"},"x":-13,"y":-31,"depth":"front"},"#heading":{"style":{"scale":"1.77 1.77","opacity":"100","z-index":"1"},"x":127,"y":-26,"depth":"front"},".es-row-label":{"style":{"scale":"0.867 0.867"},"x":4,"y":1},".gg-portal":{"style":{},"x":0,"y":160},".es-social h2":{"style":{"scale":"0.963 0.963"},"x":-26,"y":-2},"#es-social-links":{"style":{"scale":"1.009 1.009"},"x":-30,"y":-22},"#es-social-links a[href*=\"facebook\"]":{"style":{},"x":15,"y":14},"#es-social-links a[href*=\"instagram\"]":{"style":{},"x":11,"y":31},"#es-social-links a[href*=\"tiktok\"]":{"style":{},"x":3,"y":-8},".es-footer-surface":{"style":{"scale":"1.125 1.44"},"x":-9,"y":476},".es-social":{"style":{"scale":"0.86 0.86"},"x":2,"y":464},".site-footer":{"style":{},"x":0,"y":17}};
+ const mount=(values)=>{for(const [sel,v] of Object.entries(values)){
+   const e=document.querySelector(sel);if(!e)continue;
+   const cs=getComputedStyle(e), t=cs.translate;
+   if(v.depth){e.dataset.samehaDec11Depth=v.depth;if(cs.position==='static')e.style.position='relative';}
+   for(const [name,value] of Object.entries(v.style))e.style.setProperty(name,value,'important');
+   if(v.x!==undefined||v.y!==undefined){const [x='0px',y='0px']=(t==='none'?'0px 0px':t).split(/\s+(?![^(]*\))/);e.style.setProperty('translate',`calc(${x} + ${v.x||0}px) calc(${y} + ${v.y||0}px)`,'important');}
+ }};
+ mount(intro);
+ function measureTail(){
+   const footer=main.querySelector('.es-footer-surface');if(!footer||!main.dataset.revealed)return;
+   const prev=parseFloat(main.style.getPropertyValue('--sameha-dec11-footer-space'))||0;
+   const needed=Math.max(0,Math.ceil(footer.getBoundingClientRect().bottom-(main.getBoundingClientRect().bottom-prev)+28));
+   if(prev!==needed)main.style.setProperty('--sameha-dec11-footer-space',needed+'px');
+ }
+ let mounted=false;
+ const ready=()=>{if(!mounted&&main.classList.contains('winter-main')){mounted=true;mount(page);}if(main.dataset.revealed==='yes')requestAnimationFrame(measureTail);};
+ new MutationObserver(ready).observe(main,{attributes:true,attributeFilter:['class','data-revealed']});
+ window.addEventListener('resize',measureTail,{passive:true});document.fonts?.ready.then(measureTail);ready();
+})();
