@@ -373,7 +373,7 @@ function installApprovedLayout(a){
  #sameha-gate-pill{transform-box:view-box;transform-origin:50% 50%;transform:scale(${a.pressButtonScale/100})}
  #main .visitor-cover{container-type:inline-size;overflow:visible}
  #main #map-launch{display:none!important}
- #main #seller-map-hint{position:relative;z-index:4;width:min(63%,225px);max-width:100%;font:750 clamp(9px,3.15vw,${a.hintFont}px)/1.3 SamehaCairo,Cairo,sans-serif;text-align:right;white-space:nowrap;translate:clamp(4px,calc(100vw - 304px),${a.hintShiftX}px) ${a.hintShiftY}px}
+ #main #seller-map-hint{position:relative;z-index:4;width:min(63%,225px);max-width:100%;font:750 clamp(9px,3.15vw,${a.hintFont}px)/1.3 SamehaCairo,Cairo,sans-serif;text-align:right;white-space:nowrap;translate:calc(clamp(4px,calc(100vw - 304px),${a.hintShiftX}px) + clamp(6px,calc((min(100vw,430px) - 384px)*.5),14px)) ${a.hintShiftY}px}
  #main.winter-main #winter-audio-toggle{position:absolute;z-index:25;display:grid;place-items:center;border:0;background:none;color:#ffe5b6;padding:0;width:44px;height:44px;border-radius:0;box-shadow:none}
  #winter-audio-toggle svg{width:26px;height:26px;overflow:visible;filter:drop-shadow(0 1px 2px #261015b0)}
  #winter-audio-toggle .audio-slash,#winter-audio-toggle[aria-pressed=true] .audio-waves{display:none}
