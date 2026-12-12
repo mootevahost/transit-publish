@@ -190,7 +190,7 @@ function draw(id){
 const reduceRollMotion=matchMedia("(prefers-reduced-motion: reduce)");
 const contacts=new Set();
 const resumeDelay=1800;
-let drag=null,suppressClick=false,until=performance.now()+850,lastFrame=null,offset=null,lastWritten=null,cycle=null;
+let drag=null,suppressClick=false,until=performance.now()+850,lastFrame=null,offset=null,lastWritten=null,cycle=null,nativeSettle=0;
 function rollMode(mode){if(rail.dataset.rollMode!==mode)rail.dataset.rollMode=mode;}
 function holdRail(){
  until=performance.now()+resumeDelay;offset=null;lastWritten=null;
@@ -200,8 +200,14 @@ function getCycle(){
  if(!loopMeasureDirty&&cycle)return cycle;
  if(!rail.clientWidth)return null;
  const b=rail.getBoundingClientRect(),a=firstMain.getBoundingClientRect(),z=firstAfter.getBoundingClientRect();
- const start=a.left-b.left-rail.clientLeft+rail.scrollLeft, width=z.left-a.left;
- if(width<=0)return null;
+ // The cover and rail are scaled for the design; scrollLeft uses unscaled CSS pixels.
+ const cs=getComputedStyle(rail);
+ const side=name=>parseFloat(cs[name])||0;
+ const cssWidth=side("width")+(cs.boxSizing==="border-box"?0:side("paddingLeft")+side("paddingRight")+side("borderLeftWidth")+side("borderRightWidth"));
+ const scale=b.width/(cssWidth||rail.offsetWidth);
+ if(!(scale>0))return null;
+ const start=(a.left-b.left)/scale-rail.clientLeft+rail.scrollLeft, width=(z.left-a.left)/scale;
+ if(!(width>0))return null;
  loopMeasureDirty=false;cycle={start,width};
  return cycle;
 }
@@ -213,26 +219,39 @@ function wrapAt(value,c){
  if(!c)return value;
  return value-Math.floor((value-c.start)/c.width)*c.width;
 }
-function writeRail(value){rail.scrollLeft=Math.round(value);lastWritten=rail.scrollLeft;}
+function writeRail(value){rail.scrollLeft=value;lastWritten=rail.scrollLeft;}
+function settleNativeRail(){
+ clearTimeout(nativeSettle);
+ // Let touch/trackpad momentum finish before moving to the equivalent middle copy.
+ nativeSettle=setTimeout(()=>{
+  if(contacts.size||drag||rail.querySelector(":focus-visible"))return;
+  const current=rail.scrollLeft, wrapped=wrapAt(current,getCycle());
+  if(Math.abs(wrapped-current)>1){writeRail(wrapped);offset=null;}
+ },150);
+}
 rail.addEventListener("pointerdown",e=>{
  suppressClick=false;contacts.add(e.pointerId);holdRail();
  if(e.pointerType!=="mouse"||e.button!==0||!e.isPrimary)return;
- drag={id:e.pointerId,x:e.clientX,start:rail.scrollLeft,moved:false};
+ const rendered=rail.getBoundingClientRect().width;
+ const scale=rail.offsetWidth&&rendered?rendered/rail.offsetWidth:1;
+ drag={id:e.pointerId,x:e.clientX,start:rail.scrollLeft,scale,moved:false};
 },{passive:true});
 rail.addEventListener("pointermove",e=>{
  if(!drag||drag.id!==e.pointerId)return;
  if(!drag.moved&&Math.abs(e.clientX-drag.x)<6)return;
  if(!drag.moved){drag.moved=true;suppressClick=true;rail.setPointerCapture(e.pointerId);rail.classList.add("drag");}
- const wanted=drag.start+drag.x-e.clientX, shifted=wrapAt(wanted,getCycle());
+ const wanted=drag.start+(drag.x-e.clientX)/drag.scale, shifted=wrapAt(wanted,getCycle());
  if(shifted!==wanted)drag.start+=shifted-wanted;
- rail.scrollLeft=shifted;holdRail();
+ holdRail();writeRail(shifted);
 });
 for(const type of ["pointerup","pointercancel","lostpointercapture"])window.addEventListener(type,e=>{
- if(contacts.delete(e.pointerId))holdRail();
+ if(contacts.delete(e.pointerId)){holdRail();settleNativeRail();}
  if(drag?.id===e.pointerId){drag=null;rail.classList.remove("drag");}
 });
 window.addEventListener("blur",()=>{contacts.clear();drag=null;rail.classList.remove("drag");holdRail();});
-rail.addEventListener("scroll",()=>{if(lastWritten===null||Math.abs(rail.scrollLeft-lastWritten)>1)holdRail();},{passive:true});
+rail.addEventListener("scroll",()=>{
+ if(lastWritten===null||Math.abs(rail.scrollLeft-lastWritten)>1){holdRail();settleNativeRail();}
+},{passive:true});
 rail.addEventListener("wheel",holdRail,{passive:true});
 map.addEventListener("close",holdRail);
 rail.addEventListener("click",e=>{if(suppressClick&&e.detail>0){e.preventDefault();e.stopImmediatePropagation();}},true);
