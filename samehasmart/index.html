@@ -147,6 +147,19 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
 }
 #main.winter-main .es-stack .sameha-locked-lilia img{display:block;width:min(358px,100%);height:auto;max-width:100%;pointer-events:none}
 </style>
+<style id="lilia-wheel-hover">
+#main.winter-main .sameha-locked-lilia .lilia-hover-art{display:block;position:relative;width:min(358px,100%);pointer-events:none}
+#main.winter-main .sameha-locked-lilia .lilia-hover-art img{width:100%;transition:filter .23s,transform .23s}
+#main.winter-main .sameha-locked-lilia .lilia-hover-character{position:absolute;inset:0;transform-origin:82% 50%}
+@media(hover:hover) and (pointer:fine){
+ #main.winter-main .sameha-locked-lilia:hover .lilia-hover-panel{filter:brightness(1.13)}
+ #main.winter-main .sameha-locked-lilia:hover .lilia-hover-character{transform:scale(1.08) rotate(-6deg);filter:drop-shadow(0 0 10px #ffbb5280)}
+}
+@media(prefers-reduced-motion:reduce){
+ #main.winter-main .sameha-locked-lilia .lilia-hover-art img{transition:none}
+ #main.winter-main .sameha-locked-lilia:hover .lilia-hover-character{transform:none}
+}
+</style>
 </head>
 <body><svg class="gold-filter-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -186,7 +199,7 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
    <span class="es-row-label">عجلة الهدايا</span><span class="es-row-meta" dir="ltr">Gift Wheel</span>
  </a>
  <div class="sameha-locked-games" role="group" aria-label="الألعاب المقفولة">
-   <button class="sameha-locked-game sameha-locked-lilia" type="button" disabled aria-label="Lilia’s Adventures | اللعبة مقفولة"><img src="./lilia-button-dec12-trim.svg" width="358" height="186" alt="" loading="lazy" decoding="async"></button>
+   <button class="sameha-locked-game sameha-locked-lilia" type="button" disabled aria-label="Lilia’s Adventures | اللعبة مقفولة"><span class="lilia-hover-art" aria-hidden="true"><img class="lilia-hover-panel" src="./lilia-button-dec12-hover-panel.svg" width="358" height="186" alt="" loading="lazy" decoding="async"><img class="lilia-hover-character" src="./lilia-button-dec12-hover-character.svg" width="358" height="186" alt="" loading="lazy" decoding="async"></span></button>
    <button class="sameha-locked-game" type="button" disabled><span dir="ltr" lang="en">Christmas Tree Jump</span></button>
    <button class="sameha-locked-game" type="button" disabled><span>السحب</span></button>
  </div>
