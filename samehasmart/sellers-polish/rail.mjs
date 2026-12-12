@@ -254,7 +254,7 @@ function animateRail(now){
   const next=wrapAt(rail.scrollLeft,c);if(Math.abs(next-rail.scrollLeft)>2)writeRail(next);
   rollMode("off");offset=null;
  }else{
-  offset=wrapAt((offset??rail.scrollLeft)+bound(rail.clientWidth*.067,13,24)*dt,c);
+  offset=wrapAt((offset??rail.scrollLeft)+bound(rail.clientWidth*.077,15,28)*dt,c);
   if(Math.abs(Math.round(offset)-rail.scrollLeft)>.49)writeRail(offset);
   rollMode("auto");
  }
