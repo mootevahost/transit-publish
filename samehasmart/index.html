@@ -857,7 +857,7 @@ btn.onclick=()=>location.reload();window.addEventListener('resize',()=>{if(!stag
   const fadeMs=window.setLiliaAudioFocus?.(true)??560;quietAt=performance.now()+fadeMs;
   media=Array.from(document.querySelectorAll('audio,video')).filter(item=>!item.paused&&!item.ended&&!item.muted).map(item=>({item,volume:item.volume}));
   media.forEach(({item,volume})=>fade(item,volume,0,fadeMs,()=>{if(dialog.open)item.pause();}));
-  const url=new URL(opener.href);url.searchParams.set('embed','1');url.searchParams.set('v','arcade-mix-3');
+  const url=new URL(opener.href);url.searchParams.set('embed','1');url.searchParams.set('v','arcade-portrait-1');
   frame.src=url.href;frame.focus();
  });
  function beginExit(){
