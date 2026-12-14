@@ -160,6 +160,13 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
  #main.winter-main .sameha-locked-lilia:hover .lilia-hover-character{transform:none}
 }
 </style>
+<style id="sameha-lilia-published-css">
+#main.winter-main .es-stack a#lilia-adventures{cursor:pointer;text-decoration:none}
+#lilia-adventures:focus-visible{outline:2px solid #ffda66;outline-offset:4px}
+#sameha-lilia-dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#210712;overflow:hidden;z-index:9999}
+#sameha-lilia-dialog::backdrop{background:#210712}
+#sameha-lilia-frame{display:block;border:0;width:100%;height:100%;background:#210712}
+</style>
 </head>
 <body><svg class="gold-filter-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -198,8 +205,8 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
    <span class="gg-portal-medallion"><img src="./gift-wheel/psd/medallion.webp" width="48" height="48" alt="" /></span>
    <span class="es-row-label">عجلة الهدايا</span><span class="es-row-meta" dir="ltr">Gift Wheel</span>
  </a>
- <div class="sameha-locked-games" role="group" aria-label="الألعاب المقفولة">
-   <button class="sameha-locked-game sameha-locked-lilia" type="button" disabled aria-label="Lilia’s Adventures | اللعبة مقفولة"><span class="lilia-hover-art" aria-hidden="true"><img class="lilia-hover-panel" src="./lilia-editor-v3-panel.svg" width="354" height="187" alt="" loading="lazy" decoding="async"><img class="lilia-hover-character" src="./lilia-editor-v3-character.svg" width="354" height="187" alt="" loading="lazy" decoding="async"><img class="lilia-hover-foreground" src="./lilia-editor-v3-foreground.svg" width="354" height="187" alt="" loading="lazy" decoding="async"></span></button>
+ <div class="sameha-locked-games" role="group" aria-label="الألعاب">
+   <a id="lilia-adventures" class="sameha-locked-game sameha-locked-lilia" href="./lilia/" aria-label="العب مغامرات ليليا | Lilia’s Adventures"><span class="lilia-hover-art" aria-hidden="true"><img class="lilia-hover-panel" src="./lilia-editor-v3-panel.svg" width="354" height="187" alt="" loading="lazy" decoding="async"><img class="lilia-hover-character" src="./lilia-editor-v3-character.svg" width="354" height="187" alt="" loading="lazy" decoding="async"><img class="lilia-hover-foreground" src="./lilia-editor-v3-foreground.svg" width="354" height="187" alt="" loading="lazy" decoding="async"></span></a>
    <button class="sameha-locked-game" type="button" disabled><span dir="ltr" lang="en">Christmas Tree Jump</span></button>
    <button class="sameha-locked-game" type="button" disabled><span>السحب</span></button>
  </div>
@@ -811,4 +818,13 @@ btn.onclick=()=>location.reload();window.addEventListener('resize',()=>{if(!stag
 <p class="map-key"><strong id="map-location"></strong><br><span id="map-directions"></span></p>
 <p class="map-footer">ده نموذج للتجربة، مش خريطة إرشاد للمكان. الأسماء والأرقام تجريبية لحد ما يتأكد التوزيع الفعلي.</p>
 </dialog>
-<script type="module" src="./sellers-polish/rail.mjs?v=dec12-rail-loop"></script></body></html>
+<script type="module" src="./sellers-polish/rail.mjs?v=dec12-rail-loop"></script><dialog id="sameha-lilia-dialog" aria-label="مغامرات ليليا"><iframe id="sameha-lilia-frame" title="لعبة مغامرات ليليا" allow="autoplay"></iframe></dialog>
+<script id="sameha-lilia-published">
+(()=>{const opener=document.getElementById('lilia-adventures'),dialog=document.getElementById('sameha-lilia-dialog'),frame=document.getElementById('sameha-lilia-frame');let media=[],oldOverflow='';
+opener.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||typeof dialog.showModal!=='function')return;
+try{dialog.showModal();}catch(error){return;}event.preventDefault();oldOverflow=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';media=Array.from(document.querySelectorAll('audio,video')).filter(item=>!item.paused&&!item.ended);media.forEach(item=>item.pause());const url=new URL(opener.href);url.searchParams.set('embed','1');frame.src=url.href;frame.focus();});
+dialog.addEventListener('close',()=>{frame.removeAttribute('src');document.documentElement.style.overflow=oldOverflow;const resume=media;media=[];resume.forEach(item=>{if(item.isConnected)item.play().catch(()=>{});});opener.focus({preventScroll:true});});
+window.addEventListener('message',event=>{if(event.origin===location.origin&&event.source===frame.contentWindow&&event.data?.type==='sameha-lilia-exit'&&dialog.open)dialog.close();});
+})();
+</script>
+</body></html>
