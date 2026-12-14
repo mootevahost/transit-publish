@@ -33,7 +33,32 @@
 @media(max-height:420px){#game .bar button{min-height:29px}}
 
 </style>
-<main id="lobby"><article><h1>مغامرات ليليا</h1><p>اهربي من سميحة واجمعي الصناديق الدهبي!</p><p class="hint">الأسهم أو اتجاهات اللمس. عندك مهلة في أول كل محاولة عشان تلحقي أول صندوق. على الموبايل واجهة اللعبة بالعرض لحد ما تختار «خروج».</p><canvas id="walkPreview" width="280" height="126" aria-label="معاينة حبو ليليا"></canvas><div class="lobbybuttons"><button id="open">ادخل اللعبة</button><button id="returnToSameha">رجوع لسميحة</button><button id="openL2" hidden>جرّب المستوى التاني</button><button id="peek" hidden>شوف لقطة سميحة</button><button id="flip">غيّر اتجاه الحبو</button><button id="walkPause">وقّف الحبو</button></div></article></main><dialog id="catchDemo" class="catch-demo"><img id="catchDemoArt" alt="سميحة شايلة ليليا ومعاها طبق السيريلاك"><button id="closeDemo">رجوع للعبة</button></dialog>
+<style id="lilia-arcade-boot-css">
+#lobby{padding:20px;isolation:isolate;position:relative;background:radial-gradient(ellipse at 50% 44%,#3a0515 0%,#230611 48%,#150713 84%);overflow:hidden}
+#lobby::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#0002 3px 4px)}
+#lobby .boot-shell{width:min(91vw,510px);text-align:center;margin:auto;padding:clamp(14px,5vw,30px) clamp(12px,5vw,36px);border:2px solid #a87843;border-radius:0;box-shadow:inset 0 0 0 3px #2a0816,inset 0 0 0 4px #5a4329,0 7px 0 #130709;background:#240a19}
+.boot-mark{width:54px;height:54px;image-rendering:pixelated;margin:0 0 7px;filter:drop-shadow(0 3px #190611)}
+.boot-title{margin:0;color:#ff373a;text-shadow:2px 2px #7b0c2a,4px 4px #130913;font-family:'Courier New',monospace;line-height:.96;font-size:clamp(26px,7vw,44px);font-weight:1000;letter-spacing:-.055em}
+.boot-title span{display:block;color:#71df43;text-shadow:2px 2px #0b652d,4px 4px #130913;font-size:.76em;letter-spacing:.025em;margin-top:7px}
+.boot-kicker{font:700 clamp(8px,2.7vw,13px)/1.2 'Courier New',monospace;letter-spacing:.24em;color:#e1b15e;margin:15px 0 12px}
+.boot-slot{height:55px;text-align:center;display:grid;place-items:center;margin-top:3px}
+.boot-load{width:min(100%,235px)}
+.boot-status{margin:0 0 7px;color:#ffe4a2;font:700 14px 'Courier New',monospace;letter-spacing:.1em}
+.boot-meter{height:13px;border:2px solid #9e753c;padding:2px;background:#180813;direction:ltr}
+.boot-meter>div{width:0;height:100%;background:repeating-linear-gradient(90deg,#ffc423 0 7px,#eaa743 7px 9px,#3a0515 9px 11px);transition:width .13s linear}
+#lobby .boot-start{min-width:132px;min-height:46px;border:2px solid #c9a378;border-radius:2px;background:linear-gradient(112deg,#1f4033,#33272c);box-shadow:inset 0 0 0 2px #513c30,inset 0 -5px 0 #170b15;color:#fff0a8;font:900 20px 'Courier New',monospace;letter-spacing:.13em;text-shadow:1px 2px #29101a}
+#lobby .boot-start:focus-visible,#lobby .boot-start:hover{border-color:#ffcb4b;background:#224b37;outline:2px solid #ffcb4b;outline-offset:2px}
+.boot-load[hidden],#lobby .boot-start[hidden]{display:none}
+@media(max-height:480px) and (orientation:landscape){#lobby .boot-shell{padding:9px 20px}.boot-mark{width:34px;height:34px;margin-bottom:3px}.boot-kicker{margin:8px 0 4px}.boot-slot{height:46px}}
+@media(prefers-reduced-motion:reduce){.boot-meter>div{transition:none}}
+</style>
+<main id="lobby" aria-labelledby="boot-title"><div class="boot-shell">
+<svg class="boot-mark" aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#55192c" d="M2 9h20v13H2z"/><path fill="#dda130" d="M3 12h18v9H3z"/><path fill="#ffd363" d="M2 8h20v5H2z"/><path fill="#ffedac" d="M3 9h17v2H3z"/><path fill="#e53837" d="M10 8h4v13h-4zM5 3h5v2h2v3h-2V7H5zM14 3h5v4h-5v1h-2V5h2z"/><path fill="#fd7864" d="M5 3h5v2H5zM14 3h5v2h-5z"/></svg>
+<h1 id="boot-title" class="boot-title" dir="ltr" lang="en">LILIA'S<span>ADVENTURES</span></h1>
+<p class="boot-kicker" dir="ltr" lang="en">CHRISTMAS ARCADE</p>
+<div class="boot-slot"><div id="boot-load" class="boot-load"><div id="boot-status" class="boot-status" role="status" lang="en" dir="ltr">LOADING...</div><div id="boot-meter" class="boot-meter" role="progressbar" aria-label="تحميل اللعبة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="boot-fill"></div></div></div>
+<button id="open" class="boot-start" type="button" hidden aria-label="START | ابدأ اللعبة">START</button></div>
+</div></main>
 <main id="game" hidden><header class="bar"><strong id="lev"></strong><span class="chip" id="hearts" aria-label="المحاولات"></span><span class="chip" id="boxes"></span><span class="chip" id="score"></span><button id="music" aria-pressed="false">المزيكا: مقفولة</button><button id="audio" aria-pressed="false">الصوت: مقفول</button><button id="pause">وقفة</button><button id="exit">خروج</button></header>
 <section id="stage"><canvas id="board" width="800" height="572" aria-label="متاهة ليليا"></canvas><p class="speech" id="line" role="status"></p>
 <div class="pad leftright"><button data-d="1" aria-label="شمال"><span aria-hidden="true">◀</span></button><button data-d="0" aria-label="يمين"><span aria-hidden="true">▶</span></button></div><div class="pad updown"><button data-d="3" aria-label="فوق"><span aria-hidden="true">▲</span></button><button data-d="2" aria-label="تحت"><span aria-hidden="true">▼</span></button></div>
@@ -399,9 +424,9 @@ function frame(ts){
 function direction(d){if(open&&s.phase==='play')s.want=d;}
 function stopVoice(){if(window.speechSynthesis)speechSynthesis.cancel();}
 function launch(level){s=Maze.create();if(level===1)s.phase='next';Maze.resume(s);open=true;last=0;catchRevealAt=0;oldLine='';lastPhase='';if(musicOn)startMusic();document.body.classList.add('session');$('lobby').hidden=true;$('game').hidden=false;hud();anim=requestAnimationFrame(frame);}
-$('open').onclick=()=>launch(0);$('openL2').onclick=()=>launch(1);
+$('open').onclick=()=>launch(0);
 function leaveForSameha(){open=false;cancelAnimationFrame(anim);stopVoice();stopMusic();if(window.parent!==window&&new URLSearchParams(location.search).get('embed')==='1'){window.parent.postMessage({type:'sameha-lilia-exit'},location.origin);}else location.assign('../');}
-$('exit').onclick=leaveForSameha;$('returnToSameha').onclick=leaveForSameha;
+$('exit').onclick=leaveForSameha;
 $('pause').onclick=()=>{if(s.phase==='play'){s.phase='pause';hud();}};
 $('audio').onclick=()=>{if(!window.speechSynthesis||!speechSynthesis.getVoices().some(v=>/^ar/i.test(v.lang))){$('audio').textContent='مفيش صوت عربي على الجهاز';return;}voiceOff=!voiceOff;$('audio').textContent='الصوت: '+(voiceOff?'مقفول':'شغّال');$('audio').setAttribute('aria-pressed',!voiceOff);if(voiceOff)stopVoice();else speak(s.dialogue);};
 $('action').onclick=()=>{if(['won','lost'].includes(s.phase)){s=Maze.create();oldLine='';}Maze.resume(s);hud();};
@@ -409,15 +434,15 @@ document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('pointerdown
 window.addEventListener('keydown',e=>{if(!open)return;const d={ArrowRight:0,ArrowLeft:1,ArrowDown:2,ArrowUp:3,d:0,a:1,s:2,w:3}[e.key];if(d!==undefined){e.preventDefault();direction(d);}if(e.key==='Escape'){e.preventDefault();if(s.phase==='play'){s.phase='pause';hud();}else if(s.phase==='pause'){Maze.resume(s);hud();}}});
 board.addEventListener('pointerdown',e=>{startTouch=[e.clientX,e.clientY];board.setPointerCapture?.(e.pointerId);});board.addEventListener('pointerup',e=>{if(!startTouch)return;let dx=e.clientX-startTouch[0],dy=e.clientY-startTouch[1];startTouch=null;if(Math.max(Math.abs(dx),Math.abs(dy))<12)return;if(matchMedia('(orientation:portrait) and (pointer:coarse)').matches)[dx,dy]=[dy,-dx];direction(Math.abs(dx)>Math.abs(dy)?(dx>0?0:1):(dy>0?2:3));});
 const walkBoxes=[[35, 136, 479, 488], [575, 136, 467, 494], [1092, 136, 496, 492], [1658, 136, 477, 492]];const samehaBoxes=[[79, 13, 394, 697], [606, 13, 405, 697], [1150, 15, 393, 695], [1698, 13, 350, 697]];
-$('catchArt').src=$('catchDemoArt').src='./assets/catch.webp';
-$('peek').onclick=()=>{if(typeof $('catchDemo').showModal==='function')$('catchDemo').showModal();};
-$('closeDemo').onclick=()=>$('catchDemo').close();
+$('catchArt').src='./assets/catch.webp';
 function drawWalk(ctx,i,height){if(!walk.naturalWidth)return;const [x,y,w,h]=walkBoxes[i%4], drawW=height*w/h;ctx.imageSmoothingEnabled=false;ctx.drawImage(walk,x,y,w,h,Math.round(-drawW/2),-height,Math.round(drawW),height);}
-let previewFlip=false,previewPaused=false,previewI=0;
-$('walkPause').onclick=()=>{previewPaused=!previewPaused;$('walkPause').textContent=previewPaused?'شغّل الحبو':'وقّف الحبو';};
-$('flip').onclick=()=>{previewFlip=!previewFlip;};
-function walkPreview(ts){if(!open){const q=$('walkPreview').getContext('2d');q.fillStyle='#341b2a';q.fillRect(0,0,280,126);q.fillStyle='#bd8246';q.fillRect(10,113,260,2);q.fillStyle='#242025';q.fillRect(108,111,64,6);if(!previewPaused)previewI=Math.floor(ts/200)%4;q.save();q.translate(140,112);if(previewFlip)q.scale(-1,1);drawWalk(q,previewI,102);q.restore();}requestAnimationFrame(walkPreview);}
-requestAnimationFrame(walkPreview);
+(()=>{const assets=[sheet,walk,samehaWalk,shop,roomProps,$('catchArt')],start=$('open');let done=0, failed=false, ready=false;const begin=performance.now();
+const mark=()=>{const pc=Math.round(done/assets.length*100);$('boot-fill').style.width=pc+'%';$('boot-meter').setAttribute('aria-valuenow',String(pc));};
+const fail=()=>{if(ready||failed)return;failed=true;$('boot-status').textContent='LOAD ERROR';$('boot-load').hidden=true;start.textContent='RETRY';start.setAttribute('aria-label','إعادة تحميل اللعبة');start.hidden=false;start.onclick=()=>location.reload();};
+const timeout=setTimeout(fail,16000);
+const loaded=()=>{if(failed||ready)return;done++;mark();if(done===assets.length){ready=true;clearTimeout(timeout);setTimeout(()=>{$('boot-load').hidden=true;start.hidden=false;start.focus({preventScroll:true});},Math.max(0,550-(performance.now()-begin)));}};
+for(const img of assets){if(img.complete){if(img.naturalWidth>0)loaded();else fail();}else{img.addEventListener('load',loaded,{once:true});img.addEventListener('error',fail,{once:true});}}
+})();
 // Original Christmas arcade tune. The score is in MIDI pitches; -1 denotes a rest.
 const tune=[
 [72,76,79,-1,81,79,76,74],[72,-1,76,74,71,74,79,-1],
