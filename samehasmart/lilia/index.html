@@ -32,6 +32,16 @@
 #game #dialog>div{border-color:#eec468;background:#3a0515}
 @media(max-height:420px){#game .bar button{min-height:29px}}
 
+/* Single-line arcade HUD; secondary controls sit outside the header. */
+#game .bar{direction:ltr;justify-self:center;display:grid;grid-template-columns:1fr .65fr 1.25fr 34px;gap:0;align-items:center;width:min(100%,800px);min-height:36px;margin-bottom:4px;padding:0 3px 0 0;border:1px solid #a88760;background:linear-gradient(#30131f,#270b17);box-shadow:inset 0 -2px #14070e;font:900 clamp(11px,2.4vmin,18px)/1 'Courier New',monospace;font-variant-numeric:tabular-nums}
+#game .bar [id]:not(button){display:block;text-align:center;padding:2px 4px;border:0;border-radius:0;background:none;font:inherit;color:#fff0ba;white-space:nowrap}
+#game .bar #boxes{color:#ffc423;border-inline:1px solid #7e5737}
+#game .bar #exit{font:900 21px/1 'Courier New',monospace;padding:0;width:34px;min-height:32px}
+#game .session-tools{position:absolute;right:5px;top:5px;z-index:2;display:grid;justify-items:center;gap:3px;font-size:9px}
+#game #hearts{font-size:10px;color:#ff6268;text-shadow:0 1px #6c1834;white-space:nowrap}
+#game #pause{min-height:29px;width:34px;padding:0;font:900 15px/1 monospace}
+#game .pause-tools{display:flex;justify-content:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+#game .pause-tools[hidden]{display:none}
 </style>
 <style id="lilia-arcade-boot-css">
 #lobby{padding:20px;isolation:isolate;position:relative;background:radial-gradient(ellipse at 50% 44%,#3a0515 0%,#230611 48%,#150713 84%);overflow:hidden}
@@ -59,10 +69,11 @@
 <div class="boot-slot"><div id="boot-load" class="boot-load"><div id="boot-status" class="boot-status" role="status" lang="en" dir="ltr">LOADING...</div><div id="boot-meter" class="boot-meter" role="progressbar" aria-label="تحميل اللعبة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="boot-fill"></div></div></div>
 <button id="open" class="boot-start" type="button" hidden aria-label="START | ابدأ اللعبة">START</button></div>
 </div></main>
-<main id="game" hidden><header class="bar"><strong id="lev"></strong><span class="chip" id="hearts" aria-label="المحاولات"></span><span class="chip" id="boxes"></span><span class="chip" id="score"></span><button id="music" aria-pressed="false">المزيكا: مقفولة</button><button id="audio" aria-pressed="false">الصوت: مقفول</button><button id="pause">وقفة</button><button id="exit">خروج</button></header>
+<main id="game" hidden><header class="bar" dir="ltr"><strong id="lev" lang="en">LEVEL 01</strong><span id="boxes" aria-label="٤ صناديق متبقية من ٤">4/4</span><span id="score" lang="en">SCORE 000</span><button type="button" id="exit" aria-label="خروج من اللعبة">×</button></header>
 <section id="stage"><canvas id="board" width="800" height="572" aria-label="متاهة ليليا"></canvas><p class="speech" id="line" role="status"></p>
 <div class="pad leftright"><button data-d="1" aria-label="شمال"><span aria-hidden="true">◀</span></button><button data-d="0" aria-label="يمين"><span aria-hidden="true">▶</span></button></div><div class="pad updown"><button data-d="3" aria-label="فوق"><span aria-hidden="true">▲</span></button><button data-d="2" aria-label="تحت"><span aria-hidden="true">▼</span></button></div>
-<div class="dialog" id="dialog" hidden><div><img id="catchArt" alt="سميحة شايلة ليليا ومعاها طبق السيريلاك" hidden><strong id="dtitle"></strong><p id="dtext"></p><button id="action"></button></div></div></section></main>
+<div class="session-tools"><span id="hearts" aria-label="المحاولات"></span><button type="button" id="pause" aria-label="وقفة وإعدادات الصوت">Ⅱ</button></div>
+<div class="dialog" id="dialog" hidden><div><img id="catchArt" alt="سميحة شايلة ليليا ومعاها طبق السيريلاك" hidden><strong id="dtitle"></strong><p id="dtext"></p><div class="pause-tools" id="pauseTools" hidden><button id="music" aria-pressed="true">المزيكا: شغّالة</button><button id="audio" aria-pressed="true">الصوت: شغّال</button></div><button id="action"></button></div></div></section></main>
 <script>'use strict';
 const Maze=(()=>{
 const W=10,H=7, dirs=[[1,0],[-1,0],[0,1],[0,-1]], id=(x,y)=>y*W+x, xy=i=>[i%W,Math.floor(i/W)], edge=(a,b)=>a<b?a+':'+b:b+':'+a;
@@ -221,7 +232,7 @@ return {W,H,xy,id,layout,next,distances,create,place,caught,resume,step,advance,
 </script><script>'use strict';
 const $=id=>document.getElementById(id), board=$('board'),c=board.getContext('2d'), C=76, T=330, sheet=new Image(), walk=new Image(), samehaWalk=new Image(), shop=new Image(), roomProps=new Image();
 const rects=[[164,119,393,560],[862,62,446,618],[1600,54,401,632]], COLORS=['#3a182c','#371527'];
-let s=Maze.create(),open=false,last=0,anim=0,voiceOff=true,oldLine='',startTouch=null,catchRevealAt=0;
+let s=Maze.create(),open=false,last=0,anim=0,voiceOff=false,oldLine='',startTouch=null,catchRevealAt=0;
 sheet.src='./assets/cast.webp';walk.src='./assets/crawl.webp';samehaWalk.src='./assets/sameha.webp';shop.src='./assets/board-art.webp';roomProps.src='./assets/gift-room.webp';c.imageSmoothingEnabled=false;
 const col=(i)=>Maze.xy(i).map(x=>x*C+C/2);
 const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));};
@@ -393,12 +404,12 @@ function speak(t){if(voiceOff||!window.speechSynthesis||!window.SpeechSynthesisU
 const list={caught:['استني يا لوو!','الصناديق والنقط محفوظين.','كمّلي المحاولة'],next:['المستوى التاني','سميحة وكسارة البندق بقوا بيجروا وراكِ.','ابدئي المستوى'],lost:['قفشتك يا صغنوون!','المحاولات خلصت.','العبي من الأول'],won:['خلصتي المتاهة!','جمعتي الصناديق المطلوبة من المستويين.','العبي من الأول'],pause:['وقفة','اللعبة مستنياكِ.','كمّلي']};
 let lastPhase='';
 function hud(){
- $('lev').textContent=s.room?'أوضة الهدايا':'مستوى '+(s.level+1);$('hearts').textContent='♥'.repeat(s.lives)+'♡'.repeat(3-s.lives);$('hearts').setAttribute('aria-label',s.lives+' محاولات متبقية');
- $('boxes').textContent='صناديق '+s.boxes+' / '+s.map.goal;$('score').textContent='نقط '+s.score;
+ $('lev').textContent='LEVEL '+String(s.level+1).padStart(2,'0');$('hearts').textContent='♥'.repeat(s.lives)+'♡'.repeat(3-s.lives);$('hearts').setAttribute('aria-label',s.lives+' محاولات متبقية');
+ const remaining=Math.max(0,s.map.goal-s.boxes);$('boxes').textContent=remaining+'/'+s.map.goal;$('boxes').setAttribute('aria-label',remaining+' صناديق متبقية من '+s.map.goal);$('score').textContent='SCORE '+String(s.score).padStart(3,'0');
  const msg=s.room?'أوضة هدايا • اجمعي النقط وارجعي من نفس الباب':'سميحة: '+s.dialogue;
  if(oldLine!==msg){oldLine=msg;$('line').textContent=msg;if(!s.room)speak(s.dialogue);}
  $('line').classList.toggle('angry',s.anger>0);
- const q=catchRevealAt?null:list[s.phase];$('dialog').hidden=!q;const showCatch=s.phase==='caught'||s.phase==='lost';$('catchArt').hidden=!showCatch;$('dialog').classList.toggle('caught-card',showCatch);if(q){$('dtitle').textContent=q[0];$('dtext').textContent=(s.phase==='caught'?(s.lives===2?'لقطتك يا لوو! لسه فاضل محاولتين. ':'يا ليليا، السيريلاك هيبرد! فاضلة محاولة واحدة. '):'')+q[1]+(['won','lost'].includes(s.phase)?' النقط: '+s.score+'.':'');$('action').textContent=q[2];if(lastPhase!==s.phase)$('action').focus({preventScroll:true});}
+ $('pauseTools').hidden=s.phase!=='pause';const q=catchRevealAt?null:list[s.phase];$('dialog').hidden=!q;const showCatch=s.phase==='caught'||s.phase==='lost';$('catchArt').hidden=!showCatch;$('dialog').classList.toggle('caught-card',showCatch);if(q){$('dtitle').textContent=q[0];$('dtext').textContent=(s.phase==='caught'?(s.lives===2?'لقطتك يا لوو! لسه فاضل محاولتين. ':'يا ليليا، السيريلاك هيبرد! فاضلة محاولة واحدة. '):'')+q[1]+(['won','lost'].includes(s.phase)?' النقط: '+s.score+'.':'');$('action').textContent=q[2];if(lastPhase!==s.phase)$('action').focus({preventScroll:true});}
  if(!catchRevealAt)lastPhase=s.phase;
 }
 function frame(ts){
@@ -424,6 +435,7 @@ function frame(ts){
 function direction(d){if(open&&s.phase==='play')s.want=d;}
 function stopVoice(){if(window.speechSynthesis)speechSynthesis.cancel();}
 function launch(level){s=Maze.create();if(level===1)s.phase='next';Maze.resume(s);open=true;last=0;catchRevealAt=0;oldLine='';lastPhase='';if(musicOn)startMusic();document.body.classList.add('session');$('lobby').hidden=true;$('game').hidden=false;hud();anim=requestAnimationFrame(frame);}
+if(window.speechSynthesis)speechSynthesis.getVoices();
 $('open').onclick=()=>launch(0);
 function leaveForSameha(){open=false;cancelAnimationFrame(anim);stopVoice();stopMusic();if(window.parent!==window&&new URLSearchParams(location.search).get('embed')==='1'){window.parent.postMessage({type:'sameha-lilia-exit'},location.origin);}else location.assign('../');}
 $('exit').onclick=leaveForSameha;
@@ -449,7 +461,7 @@ const tune=[
 [77,81,84,-1,83,81,79,76],[74,77,81,79,76,74,72,-1],
 [76,79,84,83,81,-1,79,76],[74,77,81,-1,79,77,74,71],
 [72,76,79,82,81,77,76,74],[71,74,79,77,76,74,72,-1]];
-const roots=[48,43,53,55,48,50,53,55];let musicOn=false,musicCtx=null,musicBus=null,musicTimer=null,beat=0,musicAt=0;
+const roots=[48,43,53,55,48,50,53,55];let musicOn=true,musicCtx=null,musicBus=null,musicTimer=null,beat=0,musicAt=0;
 const beatLength=60/122/2;
 function tone(m,t,d,level,kind){const o=musicCtx.createOscillator(),g=musicCtx.createGain();o.type=kind;o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(level,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(musicBus);o.start(t);o.stop(t+d+.015);}
 function bells(t,k){for(let i=0;i<3;i++)tone(94+i*5+(k%2)*2,t+i*.013,.085,.015,'sine');}
