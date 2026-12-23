@@ -1,0 +1,11 @@
+/* Food is a true transparent, independent image layer. Card background is independently adjustable. */
+.carousel-viewport .category-card:nth-child(3n+1),.expanded-card-cover[data-index="0"],.expanded-card-cover[data-index="3"],.expanded-card-cover[data-index="6"],.expanded-card-cover[data-index="9"]{background:#c40412}
+.carousel-viewport .category-card:nth-child(3n+2),.expanded-card-cover[data-index="1"],.expanded-card-cover[data-index="4"],.expanded-card-cover[data-index="7"]{background:#ffcc05}
+.carousel-viewport .category-card:nth-child(3n),.expanded-card-cover[data-index="2"],.expanded-card-cover[data-index="5"],.expanded-card-cover[data-index="8"]{background:#fbeed8}
+.carousel-viewport .category-card .card-food{inset:auto 7% 4%;width:86%;height:63%;object-fit:contain;object-position:center bottom;mask-image:none;filter:drop-shadow(0 10px 7px #32140832);z-index:2;pointer-events:auto;background:transparent}
+.carousel-viewport .category-card[data-category="2"] .card-food,.carousel-viewport .category-card[data-category="3"] .card-food,.carousel-viewport .category-card[data-category="6"] .card-food,.carousel-viewport .category-card[data-category="7"] .card-food,.carousel-viewport .category-card[data-category="9"] .card-food{width:96%;left:2%;right:2%}
+.expanded-card-cover .card-food{inset:auto 12% 0;width:76%;height:62%;object-fit:contain;object-position:center bottom;mask-image:none;filter:drop-shadow(0 5px 5px #32140830);background:transparent;z-index:2}
+.expanding .expanded-card-cover .card-food{inset:auto 3% 4%;height:70%;width:94%;object-position:center bottom;mask-image:none}
+.carousel-viewport .category-card .poster-accent,.expanded-card-cover .poster-accent{display:none!important}
+
+html,body{overflow-x:clip}

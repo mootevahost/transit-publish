@@ -1,0 +1,22 @@
+
+/* Expressive poster artwork: bold ink, flame, motion trail and smoke. Each is a layer. */
+.carousel-viewport .category-card .poster-accent,.expanded-card-cover .poster-accent{position:absolute;inset:auto;width:32%;height:auto;aspect-ratio:150/125;object-fit:contain;mask-image:none;z-index:2;pointer-events:none;opacity:1;filter:none;transform-origin:center}
+.carousel-viewport .category-card .accent-0{left:3%;right:auto;top:27%;bottom:auto;rotate:-8deg}
+.carousel-viewport .category-card .accent-1{right:3%;left:auto;top:27%;bottom:auto;rotate:9deg;width:28%}
+.carousel-viewport .category-card .accent-rocket{width:38%;rotate:2deg}
+.carousel-viewport .category-card[data-category="2"] .accent-0{left:4%;top:25%;width:39%}
+.carousel-viewport .category-card[data-category="2"] .accent-1{right:5%;top:34%;width:28%;rotate:20deg}
+.carousel-viewport .category-card[data-category="1"] .accent-0{left:2%;top:24%;width:35%}
+.carousel-viewport .category-card[data-category="1"] .accent-1{right:-2%;top:25%;width:30%}
+.carousel-viewport .category-card[data-category="5"] .accent-1{right:2%;top:30%}
+.carousel-viewport .category-card[data-category="6"] .accent-0,.carousel-viewport .category-card[data-category="7"] .accent-0{top:27%;left:1%;width:30%}
+.carousel-viewport .category-card.active-card .accent-0{animation:poster-punch 2.6s cubic-bezier(.2,.8,.3,1) infinite}
+.carousel-viewport .category-card.active-card .accent-1{animation:poster-jolt 2.6s cubic-bezier(.2,.8,.3,1) infinite}
+@keyframes poster-punch{0%,75%,100%{transform:translate(0,0) scale(1)}18%{transform:translate(3px,-6px) scale(1.08) rotate(2deg)}32%{transform:translate(0,1px) scale(.98)}}
+@keyframes poster-jolt{0%,48%,100%{transform:translate(0,0) scale(1)}20%{transform:translate(2px,-4px) scale(1.15) rotate(4deg)}34%{transform:translate(-1px,0) scale(.99)}}
+.expanded-card-cover .poster-accent{width:16%;max-width:105px;top:36%;height:auto}
+.expanded-card-cover .accent-0{left:5%;right:auto;rotate:-7deg}
+.expanded-card-cover .accent-1{right:5%;left:auto;rotate:8deg;width:13%}
+@media(prefers-reduced-motion:reduce){.carousel-viewport .category-card.active-card .poster-accent{animation:none}}
+
+html,body{overflow-x:clip}

@@ -1,0 +1,161 @@
+/* Shared expanded-category layout: food left, display title right, controls below. */
+#category-dialog:not(.expanding) .expanded-card-cover{height:clamp(148px,24dvh,220px)}
+#category-dialog:not(.expanding) .expanded-card-cover .card-title{top:25%;z-index:3;align-items:center}
+#category-dialog:not(.expanding) .category-sheet header{position:relative;min-height:65px;padding:10px 16px}
+#category-dialog:not(.expanding) .category-sheet header h2{visibility:hidden}
+#category-body .dish{align-items:center;gap:12px}
+#category-body .prices{max-width:100%;flex-wrap:wrap}
+#category-cart{position:relative;display:inline-flex;justify-content:center;align-items:center;min-width:53px;min-height:46px;padding:7px 12px}
+.bag-symbol{width:30px;height:30px;display:block;flex:none}
+.bag-badge{position:absolute;inset-block-start:-7px;inset-inline-end:-7px;border:2px solid #fff3db;min-width:25px;height:25px;padding:0 3px;border-radius:99px;display:grid;place-items:center;background:#b20a15;color:white;font:900 15px/1 Cairo,Arial;scale:none!important;translate:none!important}
+#open-cart-inline{position:relative;gap:12px;justify-content:center}
+#open-cart-inline .bag-badge{position:static;border:0;min-width:26px;height:26px}
+#open-cart .bag-symbol{color:#fff3db}
+#open-cart .bag-badge{position:relative;inset:auto;background:#ffd206;color:#a50d0d;border:0}
+#open-cart .dock-arrow{display:none}
+.phones a,.checkout-call{display:flex;direction:ltr;align-items:center;justify-content:center;gap:12px;border:2px solid #b20a15;border-radius:999px;background:#fff3db;color:#b20a15;min-height:54px;padding:10px 14px;text-decoration:none}
+.phones a>span{font-size:0;display:grid!important;place-items:center;width:34px;height:34px;translate:none!important;scale:none!important}
+.phones a bdi,.checkout-call bdi{font:900 clamp(17px,3vw,23px)/1 Cairo,Arial;color:#ae0b0d;letter-spacing:0;translate:none!important;scale:none!important;direction:ltr}
+.phone-symbol{width:25px;height:25px;fill:currentColor}
+#delivery-message{background:#fff3db;color:#aa0d0d;padding:12px 14px;border-radius:14px;font-size:15px;font-weight:800;margin:10px 0}
+.cart-panel.reviewing>#delivery-message{display:none}
+#receipt-preview{background:#fffbef;color:#311501;padding:20px;border-radius:18px;box-shadow:0 4px 0 #e5b458;font-family:Cairo,Arial}
+#receipt-preview h3{font:900 2rem/1 Zain,Cairo;margin:6px 0 10px;color:#ad0c15;text-align:center}
+.receipt-brand{text-align:center;color:#ad0c15;font:900 1.3rem Oswald,Arial;letter-spacing:.08em}
+#receipt-preview .summary strong{color:#ad0c15}
+#receipt-preview .summary{border-color:#a50d0d55}
+#receipt-preview .review-line{font-size:15px;border-color:#a50d0d22}
+#receipt-preview .review-line strong{white-space:nowrap;color:#a50d0d}
+#receipt-preview #review-method,#receipt-preview #receipt-delivery{font-size:14px}
+.receipt-controls{display:grid;gap:10px;margin:18px 0}
+.receipt-controls .primary,.receipt-controls .outline{justify-content:center;text-align:center;width:100%;border:0}
+.receipt-controls .outline{border:1px solid #e2ac4a}
+#receipt-confirm{background:#1f7f4b;color:#fff}
+#receipt-download{display:none}
+#receipt-download.ready{display:flex}
+#receipt-image{width:100%;border-radius:10px;max-height:55dvh;object-fit:contain;background:#fff3db}
+#receipt-share-status{font-size:.89rem;color:#fff0b7}
+.checkout-calls{display:grid;gap:8px;margin:12px 0}
+.checkout-calls a{font-size:20px}
+@media(max-width:650px){
+ #category-dialog:not(.expanding) .expanded-card-cover .card-food{inset:0 auto 0 1%;height:100%;width:49%;object-position:center;translate:none;scale:1.32}
+ #category-dialog:not(.expanding) .expanded-card-cover .card-title{top:50%;left:73%;width:48%;transform:translate(-50%,-50%)}
+ #category-dialog:not(.expanding) .expanded-card-cover .card-title strong{font-size:clamp(1.7rem,8vw,2.55rem)}
+ #category-dialog:not(.expanding) .expanded-card-cover .card-title small{font-size:.85rem}
+ #category-dialog:not(.expanding) .category-sheet header{min-height:54px}
+ #category-body .dish h5{font-size:1rem}
+}
+#receipt-share-status{color:#78210d;background:#ffedc7;padding:10px 12px;border-radius:12px;line-height:1.5}
+#receipt-fallback{color:#4f2419}
+#receipt-preview .summary strong{white-space:nowrap;font-size:clamp(1rem,4vw,1.3rem)}
+#receipt-preview .summary{gap:8px;align-items:center;font-size:.92rem}
+#receipt-image[hidden],#receipt-share[hidden],#receipt-fallback[hidden]{display:none!important}
+#category-dialog:not(.expanding) .expanded-card-cover .card-title strong{font-size:calc(clamp(1.8rem,4vw,2.8rem)*var(--ar-ratio,1))}
+#category-dialog:not(.expanding) .expanded-card-cover .card-title small{font-size:calc(.9rem*var(--en-ratio,1))}
+@media(max-width:650px){
+ #category-dialog:not(.expanding) .expanded-card-cover .card-title strong{font-size:calc(clamp(1.7rem,8vw,2.55rem)*var(--ar-ratio,1));order:2}
+ #category-dialog:not(.expanding) .expanded-card-cover .card-title small{order:1;font-size:calc(.85rem*var(--en-ratio,1))}
+}
+#open-cart-inline{display:flex!important;flex-wrap:nowrap;align-items:center;font-size:1rem}
+#open-cart-inline .bag-badge{flex:0 0 26px;width:26px;max-width:26px;min-width:26px}
+#open-cart-inline .bag-symbol{flex:0 0 28px;width:28px;height:28px}
+#receipt-confirm:disabled{opacity:.55;cursor:not-allowed}
+/* Preserve the designed phone and laptop layouts; avoid desktop absolute offsets
+   colliding where a laptop viewport becomes tablet-sized. */
+.carousel-viewport .category-card:focus-visible{outline:2px solid #a50d0d;outline-offset:2px}
+#open-cart-inline{justify-content:center;min-height:48px}
+#open-cart .dock-bag{position:relative;display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;margin-inline-start:5px}
+#open-cart .dock-bag .bag-badge{position:absolute;inset:auto;top:-3px;left:-5px;min-width:21px;height:21px;font-size:12px}
+#open-cart #cart-total{direction:rtl;unicode-bidi:isolate;white-space:nowrap;min-width:max-content;margin-inline-start:auto}
+#open-cart .dock-bag .bag-symbol{width:34px;height:34px}
+@media (min-width:651px) and (max-width:960px){
+ #menu .menu-controls>label[for="menu-search"]{display:block!important;float:none!important;text-align:center!important;translate:none!important;scale:none!important;position:static!important;margin:12px auto 5px!important;width:fit-content!important;max-width:90%!important;font-size:1.65rem}
+ #menu .menu-controls>label[for="menu-search"] *{translate:none!important;scale:none!important}
+ #menu .menu-controls>#menu-search{display:block!important;float:none!important;translate:none!important;scale:none!important;position:static!important;width:min(calc(100% - 40px),590px)!important;max-width:none!important;margin:0 auto 16px!important;min-height:45px!important;font-size:.95rem}
+ #menu .carousel-viewport .category-card .card-title{top:16px!important;left:50%!important;width:calc(100% - 28px)!important;translate:none!important;scale:none!important;gap:5px}
+ #menu .carousel-viewport .category-card .card-title strong{font-size:clamp(1.9rem,4.3vw,2.55rem);line-height:.95}
+ #menu .carousel-viewport .category-card .card-title small{font-size:.92rem;line-height:1}
+ #menu .carousel-viewport .category-card .card-title [data-studio-word]{translate:none!important;scale:none!important}
+ /* Preserve the owner’s saved sticker positions and scales across mid-width displays. */
+ #menu #open-cart-inline,#menu .cart-dock,#menu #open-cart{translate:none!important;scale:none!important}
+ #menu #open-cart-inline,#menu .cart-dock{width:min(calc(100% - 40px),590px)!important;margin-inline:auto!important}
+}
+@media (min-width:651px) and (max-width:960px){
+ #menu,#order{translate:none!important;scale:none!important}
+ #menu .cart-dock{margin-bottom:16px!important}
+}
+
+/* V11 — one items-only order block, followed by the account. */
+#menu .order-inline-panel{margin:14px auto 12px;width:calc(100% - 36px);max-width:720px;padding:13px 16px 16px;background:#ffd206;color:#4d170c;border-radius:25px;box-shadow:0 4px 0 #dfaa08;position:relative;box-sizing:border-box;display:grid;gap:8px}
+#menu .order-inline-panel #open-cart-inline{width:100%!important;margin:0!important;background:transparent;color:#a50d0d;padding:3px;min-height:38px;font:900 1.65rem/1.1 Zain,Cairo;box-shadow:none;border:0;translate:none!important;scale:none!important;justify-content:center}
+#order-inline-items{display:grid;gap:5px;max-height:240px;overflow:auto}
+#order-inline-items[hidden],#order-to-account[hidden]{display:none!important}
+.order-inline-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:8px;border-top:1px solid #a50d0d25;padding:7px 1px;font:800 .94rem/1.4 Cairo,Arial}
+.order-inline-row small{font-size:.76rem;color:#78210d;white-space:normal}
+.order-qty{font-weight:900;color:#fff;background:#b20a15;min-width:30px;text-align:center;border-radius:12px;padding:4px}
+.order-empty{font:700 .86rem Cairo,Arial;text-align:center;margin:1px 0}
+#order-to-account{display:block;width:100%;min-height:43px;border:0;border-radius:14px;background:#b20a15;color:#fff4dc;font:900 1rem Cairo,Arial;cursor:pointer}
+#order-to-account:disabled{opacity:.55;cursor:not-allowed}
+#menu .cart-dock{max-width:720px!important;margin:8px auto 20px!important}
+#menu .cart-dock #open-cart{translate:none!important;scale:none!important;min-height:58px}
+#cart-dialog .cart-panel.items-only>.summary,#cart-dialog .cart-panel.items-only>.cart-small,#cart-dialog .cart-panel.items-only>.order-options,#cart-dialog .cart-panel.items-only>#delivery-message,#cart-dialog .cart-panel.items-only .account-price{display:none!important}
+@media(max-width:650px){#menu .order-inline-panel{padding:10px 13px 13px}.order-inline-row{grid-template-columns:34px minmax(0,1fr) auto;font-size:.86rem}.order-inline-row small{font-size:.7rem}}
+
+#menu .cart-dock{margin-bottom:36px!important}
+
+/* Verified business address, independently editable in Visual Studio. */
+.restaurant-address{display:flex;align-items:center;justify-content:center;gap:9px;max-width:640px;width:calc(100% - 36px);margin:16px auto 4px;padding:5px 4px;border:0;border-radius:0;font:800 1rem/1.7 Cairo,Arial,sans-serif;text-align:right;color:#52340b;box-sizing:border-box}
+.address-pin{display:inline-grid;place-items:center;color:#b20a15;width:35px;height:35px;flex-shrink:0}.address-pin svg{width:35px;height:35px}.restaurant-address:hover,.restaurant-address:focus-visible{color:#a50d0d;text-decoration:underline}
+@media(max-width:650px){.restaurant-address{font-size:.93rem;padding:4px 0;margin-top:15px}.address-pin,.address-pin svg{width:32px;height:32px}}
+
+#receipt-whatsapp{display:block;text-align:center;margin:10px 0 4px;padding:12px;border:2px solid #b20a15;border-radius:14px;color:#b20a15;font:900 1rem/1.6 Cairo,Arial}
+#receipt-whatsapp[hidden]{display:none!important}
+
+/* New Bites feature: composed original stickers, no duplicate cart catalog entries. */
+#menu #menu-10{display:none!important}
+.carousel-viewport .category-card[data-category="10"],.expanded-card-cover[data-index="10"]{background:#ffcc05!important}
+.carousel-viewport .category-card[data-category="10"] .card-title,.expanded-card-cover[data-index="10"] .card-title{color:#a50d0d!important}
+.carousel-viewport .category-card[data-category="10"] .card-food{inset:auto 2% 3%!important;width:96%;height:75%;object-fit:contain;object-position:center bottom}
+#category-dialog:not(.expanding) .expanded-card-cover[data-index="10"] .card-food{inset:0 auto 0 1%;width:50%;height:100%;object-fit:contain;object-position:center;translate:none;scale:1}
+#category-dialog:not(.expanding) .expanded-card-cover[data-index="10"] .card-title{top:50%;left:74%;width:46%;transform:translate(-50%,-50%);align-items:center}
+
+/* Slogan stickers: editable independently, full transparent source pixels, no clipping. */
+.slogan-options{position:relative;display:grid;gap:12px;width:min(calc(100% - 24px),680px);margin:12px auto 12px;overflow:visible;z-index:4;isolation:auto}
+.slogan-options .slogan-graffiti{position:relative;display:block;width:100%;height:auto;object-fit:contain;max-width:none;transform-origin:center;z-index:5;background:transparent}
+@media(max-width:650px){.slogan-options{gap:10px;width:calc(100% - 12px);margin:10px auto -4px}}
+
+/* Tighten only the gap between the account button and the approved slogan. */
+#menu .cart-dock:has(+.slogan-options){margin-bottom:32px!important}
+@media(max-width:650px){#menu .cart-dock:has(+.slogan-options){margin-bottom:16px!important}}
+
+/* Desktop only: New Bites expanded title left and artwork right, matching the owner's mobile arrangement. */
+@media(min-width:651px){
+ #category-dialog:not(.expanding) .expanded-card-cover[data-index="10"] .card-title{left:25%;top:48%;width:46%;gap:10px}
+ #category-dialog:not(.expanding) .expanded-card-cover[data-index="10"] .card-food{position:absolute;inset:0 0 0 auto!important;width:50%;height:100%}
+}
+
+/* V22: Order and Account occupy the same centered track at every width. The yellow
+   panel expands in its own flow without moving or overlapping the red button. */
+#menu #order-inline-panel{box-sizing:border-box;max-width:720px;margin-inline:auto}
+#menu #order-inline-panel #open-cart-inline{width:100%!important;max-width:none!important;margin-inline:0!important;justify-content:center;touch-action:manipulation}
+@media(min-width:651px) and (max-width:960px){
+ #menu #order-inline-panel{width:min(calc(100% - 40px),590px)!important}
+}
+
+/* V24: preserve the desktop side-by-side social composition without fixed offsets. */
+@media(min-width:651px){
+  .social{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(24px,4vw,56px)}
+  .social h2{flex:0 1 auto;width:auto;min-width:0;margin:0;text-align:center}
+  .social .links{flex:0 0 auto;width:auto;max-width:100%;margin:0;justify-content:center}
+}
+
+/* V25: the compact opened-card header is responsive, like the owner's original left title/right artwork. */
+#category-grab small{display:none!important}
+#category-grab{min-height:10px;padding:3px 0;gap:0}
+@media(max-width:650px){
+ #category-dialog:not(.expanding) .expanded-card-cover{height:clamp(126px,22dvh,168px)}
+ #category-dialog:not(.expanding) .expanded-card-cover .card-title,#category-dialog:not(.expanding) .expanded-card-cover[data-index="10"] .card-title{top:50%;left:25%;width:46%;max-width:none;transform:translate(-50%,-50%);gap:7px;padding:3px;align-items:center}
+ #category-dialog:not(.expanding) .expanded-card-cover .card-title strong{order:1;font-size:calc(clamp(1.55rem,7.3vw,2.15rem)*var(--ar-ratio,1));line-height:1.03;text-align:center;max-width:100%}
+ #category-dialog:not(.expanding) .expanded-card-cover .card-title small{order:2;font-size:calc(clamp(.72rem,3.2vw,1rem)*var(--en-ratio,1));line-height:1.05;text-align:center;max-width:100%;letter-spacing:.08em}
+ #category-dialog:not(.expanding) .expanded-card-cover .card-food,#category-dialog:not(.expanding) .expanded-card-cover[data-index="10"] .card-food{position:absolute;inset:0 0 0 auto!important;width:52%;height:100%;object-fit:contain;object-position:center;translate:none;scale:1.12;transform-origin:100% 50%;max-width:none;max-height:none}
+}

@@ -1,0 +1,38 @@
+/* V4: continuous Y-axis carousel, unobstructed photographic poster titles. */
+.cover-brand h1 img{max-height:235px}
+.hero .hero-inner{gap:12px}
+.carousel-viewport{height:clamp(350px,44vw,460px);perspective:1050px;perspective-origin:50% 50%;touch-action:pan-y;overflow:hidden;display:block;user-select:none;isolation:isolate}
+.menu-controls .category-carousel,.menu.searching .category-carousel{--card-width:clamp(215px,27vw,285px);--radius:400px;--spin:0deg;display:block!important;position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(-1 * var(--radius))) rotateY(var(--spin))!important;transition:transform .43s cubic-bezier(.22,.8,.26,1);padding:0;margin:0;overflow:visible!important;gap:0;touch-action:pan-y;scroll-snap-type:none;will-change:transform}
+.menu-controls .category-carousel.dragging{transition:none}
+.carousel-viewport .category-card,.carousel-viewport .category-card.active-card,.carousel-viewport .category-card:active,.carousel-viewport .category-card:nth-child(2n){position:absolute;top:21px;left:50%;flex:none;width:var(--card-width);height:clamp(300px,40vw,398px);transform:translateX(-50%) rotateY(var(--angle)) translateZ(var(--radius));backface-visibility:hidden;pointer-events:auto;max-width:none;filter:none;border-radius:34px 40px 36px 30px;box-shadow:0 7px 0 #9f120e35,0 17px 23px #8e301433,inset 0 0 0 1.5px #fff9ed;transition:filter .2s ease,border-color .2s ease;will-change:transform}
+.carousel-viewport .category-card.active-card{border-color:#ffd206;box-shadow:0 6px 0 #9f120e40,0 18px 25px #8e30143f,inset 0 0 0 1px #fff}
+.carousel-viewport .category-card[data-distance="2"]{filter:saturate(.85) brightness(.98)}
+.carousel-viewport .category-card[data-distance="3"],.carousel-viewport .category-card[data-distance="4"],.carousel-viewport .category-card[data-distance="5"]{pointer-events:none}
+.carousel-viewport .category-card .card-title,.expanded-card-cover .card-title{top:18px;left:50%;right:auto;transform:translateX(-50%);width:calc(100% - 24px);max-width:none;padding:4px 5px;display:flex;gap:4px;background:none!important;border:0;box-shadow:none;backdrop-filter:none;text-shadow:none;color:#fff5df!important;text-align:center}
+.carousel-viewport .category-card .card-title strong,.expanded-card-cover .card-title strong{font:900 clamp(2.05rem,5vw,2.8rem)/.92 Zain,Cairo;letter-spacing:-.025em}
+.carousel-viewport .category-card .card-title small,.expanded-card-cover .card-title small{font:700 .9rem/1 Oswald;letter-spacing:.1em;color:inherit}
+.carousel-viewport .category-card:nth-child(3n+2) .card-title,.carousel-viewport .category-card:nth-child(3n) .card-title,.expanded-card-cover[data-index="1"] .card-title,.expanded-card-cover[data-index="2"] .card-title,.expanded-card-cover[data-index="4"] .card-title,.expanded-card-cover[data-index="5"] .card-title,.expanded-card-cover[data-index="7"] .card-title,.expanded-card-cover[data-index="8"] .card-title{color:#a50d0d!important}
+.carousel-viewport .category-card::before,.expanded-card-cover::before{background:linear-gradient(136deg,#ffffff60 0%,#ffffff08 13%,transparent 31%,transparent 68%,#fff2d029 81%,#fff8e754 100%)}
+.expanded-card-cover .card-title{top:15px}
+.expanded-card-cover img{object-position:50% 5%}
+.expanded-card-cover{height:clamp(138px,22dvh,210px)}
+.expanding .expanded-card-cover{height:100%}
+@media(max-width:650px){
+ .cover-brand h1 img{max-height:155px}
+ .carousel-viewport{height:370px;perspective:850px}
+ .menu-controls .category-carousel,.menu.searching .category-carousel{--card-width:clamp(195px,60vw,245px)}
+ .carousel-viewport .category-card,.carousel-viewport .category-card.active-card,.carousel-viewport .category-card:active,.carousel-viewport .category-card:nth-child(2n){height:326px;top:18px}
+ .carousel-viewport .category-card .card-title strong{font-size:2.35rem}
+ .expanded-card-cover .card-title strong{font-size:2.1rem}
+}
+@media(max-width:360px){.carousel-viewport{height:325px}.carousel-viewport .category-card,.carousel-viewport .category-card.active-card,.carousel-viewport .category-card:active,.carousel-viewport .category-card:nth-child(2n){height:288px}.carousel-viewport .category-card .card-title strong{font-size:2.05rem}}
+@media(prefers-reduced-motion:reduce){.menu-controls .category-carousel{transition:none}}
+.expanded-card-cover[data-index="0"],.expanded-card-cover[data-index="3"],.expanded-card-cover[data-index="6"],.expanded-card-cover[data-index="9"]{background:#c40412}
+.expanded-card-cover[data-index="1"],.expanded-card-cover[data-index="4"],.expanded-card-cover[data-index="7"]{background:#ffcc05}
+.expanded-card-cover[data-index="2"],.expanded-card-cover[data-index="5"],.expanded-card-cover[data-index="8"]{background:#fbeed8}
+.expanded-card-cover img{inset:auto 0 0 0;height:64%;object-position:50% 65%;mask-image:linear-gradient(to bottom,transparent 0%,#000 24%)}
+.expanding .expanded-card-cover img{inset:0;height:100%;object-position:50% 5%;mask-image:none}
+/* Cart joins the normal document flow directly under the yellow basket button. */
+.page{padding-bottom:0}
+#menu .cart-dock{position:relative;bottom:auto;left:auto;right:auto;transform:none;width:calc(100% - 36px);max-width:none;margin:12px auto 0;padding:0;background:transparent;z-index:auto}
+#menu .cart-dock button{border-radius:24px}

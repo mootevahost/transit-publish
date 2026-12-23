@@ -1,0 +1,29 @@
+@font-face{font-family:Cairo;src:url("./fonts/Cairo.ttf")}
+body{font-family:Cairo,Arial,sans-serif;color:#ffd206}#air-defs{position:fixed;width:0;height:0;overflow:hidden;pointer-events:none}#yellow{position:fixed;inset:0;overflow:hidden;display:none;z-index:6;background:#ffd206;clip-path:circle(0% at 50% 50%);will-change:transform,clip-path}.five{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.stamp{position:absolute;width:clamp(92px,22vw,162px);height:clamp(92px,22vw,162px);object-fit:contain;opacity:0;filter:drop-shadow(3px 4px 0 #8b10152a);transform:translateX(60vw) rotate(10deg) scale(.76);will-change:transform}
+.phase-fill #yellow{display:block;animation:fill .46s cubic-bezier(.75,0,.2,1) forwards}.phase-fill #entry{pointer-events:none}
+.phase-load #yellow,.phase-settle #yellow,.phase-flight #yellow{display:block;clip-path:circle(160% at 50% 50%)}
+:root{--stamp-duration:733.333ms;--stamp-gap:211.111ms;--stamp-tail:122.223ms;--pack-duration:660ms;--flight-duration:1650ms}.phase-load .stamp{animation:passing var(--stamp-duration) cubic-bezier(.4,0,.25,1) both;animation-delay:calc(var(--i)*var(--stamp-gap))}
+#grouped{position:absolute;top:50%;left:50%;width:min(80vw,520px);height:auto;opacity:0;transform:translate(calc(-50vw - 100%),-50%);pointer-events:none}
+.phase-settle #grouped{opacity:1;animation:group-return var(--pack-duration) cubic-bezier(.15,.72,.27,1) both}
+.phase-flight #grouped{opacity:1;transform:translate(-50%,-50%)}
+.phase-settle .five,.phase-flight .five{display:none}
+#rocket-flight{position:fixed;left:0;top:0;z-index:7;width:min(89vw,62dvh,640px);opacity:0;pointer-events:none;will-change:transform}
+.rocket-art{width:100%;height:auto;display:block;overflow:visible}
+.phase-flight #rocket-flight{opacity:1;animation:rocket-air var(--flight-duration) cubic-bezier(.38,.01,.55,1) both}
+.phase-flight #yellow{clip-path:none;mask-image:url(#air-mask);mask-mode:luminance;mask-repeat:no-repeat;mask-size:100% 100%;-webkit-mask-image:url(#air-mask);-webkit-mask-repeat:no-repeat;-webkit-mask-size:100% 100%}
+.phase-flight #entry,.phase-done #entry,.phase-done #yellow,.phase-done #rocket-flight{display:none}.phase-done #site{z-index:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@keyframes fill{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(160% at 50% 50%)}}@keyframes passing{0%{opacity:0;transform:translateX(62vw) rotate(11deg) scale(.72)}16%{opacity:1}43%{opacity:1;transform:translateX(0) rotate(-5deg) scale(1.12)}83%{opacity:1}100%{opacity:0;transform:translateX(-62vw) rotate(-12deg) scale(.82)}}
+@keyframes group-return{
+0%{transform:translate(calc(-50vw - 100%),-50%)}
+22%{transform:translate(calc(-50vw + 3px),-50%) scaleX(.95)}
+57%{transform:translate(-45%,-50%) rotate(1.8deg) scaleX(1.035)}
+74%{transform:translate(-52.5%,-50%) rotate(-.9deg)}
+88%{transform:translate(-49.4%,-50%) rotate(.35deg)}
+100%{transform:translate(-50%,-50%) rotate(0)}}
+@keyframes rocket-air{
+0%{transform:translate(52vw,150dvh) translate(-50%,-50%) rotate(-18deg)}
+20%{transform:translate(52vw,90dvh) translate(-50%,-50%) rotate(-27deg)}
+100%{transform:translate(34vw,-26dvh) translate(-50%,-50%) rotate(-27deg)}}
+@media(prefers-reduced-motion:reduce){.phase-fill #yellow,.phase-load .stamp,.phase-settle #grouped,.phase-flight #rocket-flight{animation-duration:.01s!important;animation-delay:0s!important}}
+
+#background-music{display:none}
