@@ -2,6 +2,58 @@
 (() => {
 const $=id=>document.getElementById(id);
 const cart=new Map(),catalog=new Map();
+const session=window.TastySession;
+let createdAt=0,lastReminder=0,reminderTimer=0,reminder=null;
+const signature=it=>JSON.stringify([it.name,it.category,it.sub,it.variant,it.price]);
+function writeCart(){
+ if(!cart.size){createdAt=0;lastReminder=0;session.remove("cart");hideReminder();return}
+ if(!session.fresh(createdAt,session.DAY)){createdAt=Date.now();lastReminder=createdAt}
+ session.write("cart",{createdAt,lastReminder,items:[...cart].map(([id,qty])=>({id,qty,signature:signature(catalog.get(id))})),method:method()});
+}
+function readCart(){
+ const stored=session.read("cart");cart.clear();createdAt=0;lastReminder=0;
+ if(!stored||!session.fresh(stored.createdAt,session.DAY)||!Array.isArray(stored.items)){if(stored)session.remove("cart");return}
+ for(const row of stored.items){
+  if(!row||!Number.isInteger(row.qty)||row.qty<=0||row.qty>20)continue;
+  // Do not restore a stale ID to a different product or price.
+  let item=catalog.get(String(row.id));
+  if(!item||signature(item)!==row.signature)item=[...catalog.values()].find(it=>signature(it)===row.signature);
+  if(item)cart.set(item.key,Math.min(20,(cart.get(item.key)||0)+row.qty));
+ }
+ if(!cart.size){session.remove("cart");return}
+ createdAt=stored.createdAt;lastReminder=Number.isFinite(stored.lastReminder)&&stored.lastReminder>=createdAt&&stored.lastReminder<=Date.now()?stored.lastReminder:createdAt;
+ if(stored.method==="pickup"||stored.method==="delivery"){const radio=document.querySelector('input[name="method"][value="'+stored.method+'"]');if(radio)radio.checked=true;}
+}
+function hideReminder(){if(reminder)reminder.hidden=true;clearTimeout(reminderTimer)}
+function checkCart(){
+ const before=JSON.stringify([...cart]),had=cart.size,oldMethod=method();
+ readCart();
+ const changed=before!==JSON.stringify([...cart])||oldMethod!==method();
+ if(changed){if($("cart-dialog").open&&!$("review-stage").hidden)toggleReview(false);render()}
+
+ if(!cart.size){hideReminder();if(had&&$("cart-dialog").open)close();return}
+ if(document.hidden||!document.documentElement.dataset.layoutReady||document.querySelector('dialog[open]')||(window.parent!==window&&window.parent.document.documentElement.dataset.introPhase!=='done'))return;
+ if(Date.now()-lastReminder<session.HOUR)return;
+ lastReminder=Date.now();writeCart();
+ if(!reminder){
+  reminder=node("aside",undefined,"cart-return-note");reminder.dataset.uiControl="";reminder.setAttribute("role","status");
+  const caption=node("span","طلبك لسه محفوظ، كمّل الأوردر!");
+  const action=node("button","كمّل الأوردر"),dismiss=node("button","×");
+  action.type=dismiss.type="button";dismiss.setAttribute("aria-label","إغلاق التذكير");
+  reminder.append(caption,action,dismiss);
+  reminder.style.cssText="position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:430px;margin:auto;z-index:1000;display:flex;align-items:center;gap:9px;background:#fff3db;color:#b40d16;border:2px solid #b40d16;border-radius:18px;padding:12px;box-shadow:0 5px 16px #3005;font:700 15px Cairo,Arial";
+  action.style.cssText="border:0;border-radius:14px;background:#b40d16;color:#fff;padding:8px;white-space:nowrap";
+  dismiss.style.cssText="border:0;background:transparent;color:#b40d16;font-size:24px";
+  action.onclick=()=>{hideReminder();open(true)};dismiss.onclick=hideReminder;
+  document.body.append(reminder);
+ }
+ reminder.hidden=false;reminderTimer=setTimeout(hideReminder,12000);
+}
+window.addEventListener("storage",e=>{if(e.key==="tastybite:v1:cart"||e.key===null)checkCart()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkCart()});
+window.addEventListener("pageshow",checkCart);
+window.addEventListener("focus",checkCart);
+setInterval(checkCart,30000);
 let receiptFile=null,receiptText="",receiptUrl=null,receiptGeneration=0;
 const bagSvg='<svg class="bag-symbol" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h20l3 18H3L6 10Z"/><path d="M11 12V8a5 5 0 0 1 10 0v4"/></svg>';
 const phoneSvg='<svg class="phone-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5c.7-.5 1.7-.3 2.1.5l2.2 4.2c.3.7.1 1.5-.4 2l-1.6 1.4c1.2 2.2 3 4 5.2 5.2l1.4-1.6c.5-.6 1.3-.7 2-.4l4.2 2.2c.8.4 1 1.4.5 2.1l-1.7 2.4c-.6.9-1.7 1.3-2.7 1.1C9.9 20 4 14.1 2.4 6.2c-.2-1 .2-2.1 1.1-2.7Z"/></svg>';
@@ -20,8 +72,8 @@ for(const [index,button] of buttonPrices.entries()){
 function totals(){let quantity=0,total=0;for(const [id,n] of cart){quantity+=n;total+=catalog.get(id).price*n}return{quantity,total}}
 function node(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e}
 function change(id,delta){
- if(!catalog.has(id))return;const old=cart.get(id)||0,newQty=Math.max(0,Math.min(20,old+delta));
- if(newQty)cart.set(id,newQty);else cart.delete(id);render();
+ if(!catalog.has(id))return;readCart();const old=cart.get(id)||0,newQty=Math.max(0,Math.min(20,old+delta));
+ if(newQty)cart.set(id,newQty);else cart.delete(id);writeCart();render();
 }
 function render(){
  const {quantity,total}=totals();
@@ -112,7 +164,7 @@ function setupCheckout(){
  for(const a of document.querySelectorAll(".phones a")){const span=a.querySelector("span");span.innerHTML=phoneSvg;span.setAttribute("aria-hidden","true")}
  $("review-cart").textContent="تأكيد الأوردر";
  const d=document.createElement("p");d.id="delivery-message";$("cart-dialog").querySelector(".cart-small").after(d);
- document.querySelectorAll('input[name="method"]').forEach(e=>e.addEventListener("change",deliveryMessage));
+ document.querySelectorAll('input[name="method"]').forEach(e=>e.addEventListener("change",()=>{deliveryMessage();if(cart.size)writeCart()}));
  const stage=$("review-stage"),title=$("review-title");title.textContent="ريسيت الطلب";
  const panel=document.createElement("div");panel.id="receipt-preview";const brand=node("div","TASTY BITE","receipt-brand");panel.append(brand);
  stage.prepend(panel);for(const el of [title,$("review-list"),$("review-method"),stage.querySelector(".summary")])panel.append(el);
@@ -127,5 +179,5 @@ function setupCheckout(){
  render();
  document.documentElement.dataset.checkoutReady="1";document.dispatchEvent(new Event("tasty:checkout-ready"));
 }
-render();window.addEventListener("load",()=>setTimeout(setupCheckout,0),{once:true});
+readCart();render();window.addEventListener("load",()=>setTimeout(setupCheckout,0),{once:true});
 })();
