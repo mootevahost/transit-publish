@@ -22,7 +22,7 @@ function startMusicAfterReveal(){
  music.muted=false;setMusicLevel(.36,.45);music.play().then(updateMusic).catch(updateMusic)
 }
 music.addEventListener('playing',updateMusic);music.addEventListener('pause',updateMusic);
-function connectMenuMusic(){musicToggle=frame.contentDocument?.querySelector('#music-toggle');if(!musicToggle)return;musicToggle.addEventListener('click',()=>{if(music.paused){setMusicLevel(.36);music.play().then(updateMusic).catch(updateMusic)}else music.pause()});musicToggle.hidden=false;updateMusic()}
+function connectMenuMusic(){const control=frame.contentDocument?.querySelector('#music-toggle');if(!control||control===musicToggle)return;musicToggle=control;musicToggle.addEventListener('click',()=>{if(music.paused){music.muted=false;setMusicLevel(.36);music.play().then(updateMusic).catch(updateMusic)}else music.pause()});musicToggle.hidden=false;updateMusic()}
 function tone(freq1,freq2,start,len,level,type='sine'){
  if(!audio||!master)return;const t=audio.currentTime+start,o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.setValueAtTime(freq1,t);o.frequency.exponentialRampToValueAtTime(Math.max(1,freq2),t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(level,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(master);o.start(t);o.stop(t+len+.02)
 }
@@ -93,6 +93,13 @@ const stage=(name)=>{d.className='phase-'+name;d.dataset.introPhase=name};
 async function run(){if(playing)return;playing=true;enableAudio();primeMusic();hit();const token=++serial;button.disabled=true;document.querySelector('#entry').inert=true;status.textContent='جاري فتح المنيو';stage('fill');await delay(470);if(token!==serial)return;stage('load');const timing=iconTiming();if(!reduced())icons(timing);await delay(timing.travel+4*timing.gap+timing.tail);if(token!==serial)return;stage('settle');if(!reduced())settlePop();await delay(timing.settle);if(token!==serial)return;
  // Wait only if the real saved menu has not finished loading, while the artwork is settled.
  const expiry=performance.now()+2500;while(performance.now()<expiry&&!frame.contentDocument?.documentElement?.dataset.layoutReady){await delay(80);if(token!==serial)return;}
- stage('flight');if(!reduced()){startFlame();startAir(timing.flight);takeoffSound()}await delay(timing.flight);if(token!==serial)return;stopFlame();stage('done');stopAir();connectMenuMusic();startMusicAfterReveal();frame.inert=false;frame.tabIndex=0;status.textContent='المنيو جاهز';playing=false;frame.focus()}
-button.addEventListener('click',run);stage('entry');
+ stage('flight');if(!reduced()){startFlame();startAir(timing.flight);takeoffSound()}await delay(timing.flight);if(token!==serial)return;stopFlame();stage('done');window.TastySession?.introDone();stopAir();connectMenuMusic();startMusicAfterReveal();frame.inert=false;frame.tabIndex=0;status.textContent='المنيو جاهز';playing=false;frame.focus()}
+button.addEventListener('click',run);
+if(window.TastySession?.introRecent()){
+ stage('done');frame.inert=false;frame.tabIndex=0;status.textContent='المنيو جاهز';
+ document.querySelector('#entry').inert=true;
+ // A restored page does not autoplay sound or replay the intro.
+ frame.addEventListener('load',connectMenuMusic);
+ if(frame.contentDocument?.readyState==='complete')connectMenuMusic();
+}else stage('entry');
 })();
