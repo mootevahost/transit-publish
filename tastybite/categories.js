@@ -25,6 +25,20 @@
  let shown=null,trigger=null,placeholder=null,returnY=0,closing=false,opening=false,suppressClickUntil=0,drag=null,spin=0,lastActive=-1,lastAuto=0,hovering=false,keyboardFocus=false,ringVisible=false,pauseUntil=performance.now()+1800;
  const pauseAuto=(ms=4500)=>{pauseUntil=performance.now()+ms;lastAuto=0};
  history.scrollRestoration='manual';
+ const session=window.TastySession;
+ const savedView=session.getView();
+ let restoring=true,saveTimer;
+ function snapshot(){
+  if(restoring)return;
+  session.saveView({scrollY:Math.max(0,window.scrollY),category:shown?trigger?.dataset.category||null:null,categoryY:shown?body.scrollTop:0,spin:active()});
+ }
+ function queueSnapshot(){clearTimeout(saveTimer);saveTimer=setTimeout(snapshot,120)}
+ window.addEventListener('scroll',queueSnapshot,{passive:true});
+ body.addEventListener('scroll',queueSnapshot,{passive:true});
+ document.addEventListener('click',e=>{if(e.target.closest?.('a[href]'))snapshot()},{capture:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)snapshot()});
+ window.addEventListener('pagehide',snapshot);
+ 
  const mod=(n,m)=>((n%m)+m)%m,active=()=>mod(Math.round(spin),N);
  function layout(){
   const w=cards[0].offsetWidth;
@@ -50,7 +64,7 @@
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return Promise.resolve();
   return dlg.animate([{transform:from},{transform:to}],{duration,easing:'cubic-bezier(.2,.78,.25,1)',fill:'none'}).finished.catch(()=>{});
  }
- async function show(card){
+ async function show(card,restoreView=false){
   if(shown||closing||opening)return;
   opening=true;pauseAuto();
   if(search.value){search.value='';search.dispatchEvent(new Event('input'))}
@@ -82,17 +96,17 @@
   cover.dataset.variant='photo';cover.dataset.index=card.dataset.category;
   body.append(cat);dlg.showModal();body.scrollTop=0;
   document.body.classList.add('category-expanded');
-  history.pushState({tastyCategory:card.dataset.category},'',location.pathname+location.search+'#category-'+card.dataset.category);
+  if(!restoreView||!history.state?.tastyCategory)history.pushState({tastyCategory:card.dataset.category},'',location.pathname+location.search+'#category-'+card.dataset.category);
   document.dispatchEvent(new CustomEvent('tasty:category-layout-settled'));
   const target=dlg.getBoundingClientRect();dlg.classList.add('expanding');
-  await animation(transformFrom(sourceRect,target),'none',430);
-  dlg.classList.remove('expanding');opening=false;document.dispatchEvent(new CustomEvent('tasty:category-layout-settled'));$('close-category').focus({preventScroll:true});
+  if(!restoreView)await animation(transformFrom(sourceRect,target),'none',430);
+  dlg.classList.remove('expanding');opening=false;document.dispatchEvent(new CustomEvent('tasty:category-layout-settled'));$('close-category').focus({preventScroll:true});snapshot();
  }
  function restore(){
   if(!shown)return;
   if(dlg.open)dlg.close();
   placeholder.replaceWith(shown);shown=null;document.body.classList.remove('category-expanded');window.scrollTo({top:returnY,behavior:'instant'});
-  trigger?.focus({preventScroll:true});trigger=null;pauseAuto();document.dispatchEvent(new CustomEvent('tasty:category-layout-settled'));
+  trigger?.focus({preventScroll:true});trigger=null;pauseAuto();document.dispatchEvent(new CustomEvent('tasty:category-layout-settled'));snapshot();
  }
  async function close(back=true){
   if(!shown||closing)return;closing=true;
@@ -175,4 +189,22 @@
    position(spin+dt*(1.15/18000),false);
  }
  layout();position(0);requestAnimationFrame(autoplay);
+ async function restoreView(){
+  const view=savedView;
+  if(view){
+   if(Number.isInteger(view.spin))position(mod(view.spin,N),false);
+   window.scrollTo({top:Math.max(0,Number(view.scrollY)||0),behavior:'instant'});
+   if(typeof view.category==='string'){
+    const card=cards.find(c=>c.dataset.category===view.category);
+    if(card){await show(card,true);body.scrollTop=Math.max(0,Number(view.categoryY)||0);}
+   }
+   pauseAuto();
+  }
+  restoring=false;snapshot();
+ }
+ if(document.documentElement.dataset.layoutReady)void restoreView();
+ else {
+  const observer=new MutationObserver(()=>{if(document.documentElement.dataset.layoutReady){observer.disconnect();void restoreView();}});
+  observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-layout-ready']});
+ }
 })();
