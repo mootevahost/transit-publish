@@ -14,7 +14,7 @@
    if(!source)continue;
    const alias=source.cloneNode(true);alias.dataset.studioId='new-bites-dish-'+i;
    [...alias.querySelectorAll('*')].forEach((el,j)=>{el.removeAttribute('id');el.dataset.studioId='new-bites-dish-'+i+'-'+j});
-   const srcs=[...source.querySelectorAll('.add-price')];[...alias.querySelectorAll('.add-price')].forEach((button,j)=>{button.addEventListener('click',()=>srcs[j]?.click());});
+   const srcs=[...source.querySelectorAll('.add-price')];[...alias.querySelectorAll('.add-price')].forEach((button,j)=>{button.addEventListener('click',()=>srcs[j]?.dispatchEvent(new CustomEvent('tasty:add-from',{detail:{button}})));});
    ul.append(alias);
   }
   list.append(cat);
