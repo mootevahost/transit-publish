@@ -67,13 +67,66 @@ for(const [index,button] of buttonPrices.entries()){
  if(!Number.isInteger(item.price)||item.price<=0){button.disabled=true;continue}
  catalog.set(item.key,item);button.dataset.key=item.key;
  button.setAttribute("aria-label","أضف "+item.name+(item.variant?" "+item.variant:"")+"، "+format(item.price));
- button.addEventListener("click",()=>{change(item.key,1);button.classList.add("added");setTimeout(()=>button.classList.remove("added"),150);$("cart-announcement").textContent="تمت إضافة "+item.name});
+ const add=(source)=>{
+  const result=change(item.key,1);if(!result)return;
+  if(!result.changed){$("cart-announcement").textContent="وصلت للحد الأقصى من "+itemName(item);return}
+  source.classList.add("added");setTimeout(()=>source.classList.remove("added"),150);
+  $("cart-announcement").textContent="تمت إضافة "+itemName(item)+"، عدد "+result.quantity;
+  flyQuantity(source,result.quantity);
+ };
+ button.addEventListener("click",()=>add(button));
+ // The featured card aliases real menu items; animate from the visible alias.
+ button.addEventListener("tasty:add-from",e=>add(e.detail?.button||button));
 }
 function totals(){let quantity=0,total=0;for(const [id,n] of cart){quantity+=n;total+=catalog.get(id).price*n}return{quantity,total}}
 function node(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e}
 function change(id,delta){
  if(!catalog.has(id))return;readCart();const old=cart.get(id)||0,newQty=Math.max(0,Math.min(20,old+delta));
+ if(newQty===old){render();return{changed:false,quantity:old}}
  if(newQty)cart.set(id,newQty);else cart.delete(id);writeCart();render();
+ return{changed:true,quantity:newQty};
+}
+// Transform-only feedback: quantities remain the actual per-item/size cart values.
+const activeFlights=new Set();
+const pulseByBag=new WeakMap();
+const feedbackCSS=document.createElement("style");feedbackCSS.id="cart-motion-feedback";
+feedbackCSS.textContent=".tasty-quantity-fly{position:fixed;display:grid;place-items:center;min-width:34px;height:34px;padding:0 7px;border-radius:50%;background:#FFD206;color:#B40D16;border:2px solid #FFF3DB;text-shadow:1px 1px 0 #FFF3DB;box-shadow:3px 5px 0 #B40D16;font:900 23px/1 Cairo,Arial,sans-serif;z-index:2147483640;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity;direction:ltr}.tasty-quantity-fly[hidden]{display:none!important}";
+document.head.append(feedbackCSS);
+function visibleRect(el){
+ if(!el||!el.isConnected)return null;const r=el.getBoundingClientRect();
+ return r.width>0&&r.height>0&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth?r:null;
+}
+function pulseBag(bag,reduced){
+ if(!bag||!bag.isConnected)return;
+ if(reduced||typeof bag.animate!=="function")return;
+ const before=pulseByBag.get(bag);before?.cancel();
+ const anim=bag.animate([{transform:"scale(1)"},{transform:"scale(1.19)",offset:.42},{transform:"scale(1)"}],{duration:250,easing:"ease-out"});
+ pulseByBag.set(bag,anim);
+}
+function flyQuantity(source,quantity){
+ const dialog=source.closest("dialog[open]");
+ const target=dialog?.id==="category-dialog"
+  ? $("category-cart")?.querySelector(".bag-symbol")||$("category-cart")
+  : $("open-cart")?.querySelector(".bag-symbol")||$("open-cart");
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const from=visibleRect(source),to=visibleRect(target);if(!from){pulseBag(target,reduced);return}
+ const badge=node("span",String(quantity),"tasty-quantity-fly");badge.dataset.uiControl="";badge.dataset.itemQuantity=String(quantity);badge.setAttribute("aria-hidden","true");
+ badge.style.left=(from.left+from.width/2)+"px";badge.style.top=(from.top+from.height/2)+"px";
+ (dialog||document.body).append(badge);activeFlights.add(badge);
+ const cleanup=()=>{activeFlights.delete(badge);badge.remove()};
+ // Cap ephemeral particles, never cap/order transactions via animation.
+ if(activeFlights.size>12){const oldest=activeFlights.values().next().value;activeFlights.delete(oldest);oldest.remove()}
+ if(reduced||!to||typeof badge.animate!=="function"){setTimeout(cleanup,700);return}
+ const dx=(to.left+to.width/2)-(from.left+from.width/2),dy=(to.top+to.height/2)-(from.top+from.height/2);
+ const base="translate(-50%,-50%)";
+ const animation=badge.animate([
+  {transform:base+" scale(.70)",opacity:0},
+  {transform:base+" translate(0px,-12px) scale(1.34)",opacity:1,offset:.22},
+  {transform:base+" translate("+dx*.62+"px,"+(dy*.62-24)+"px) scale(.96)",opacity:1,offset:.74},
+  {transform:base+" translate("+dx+"px,"+dy+"px) scale(.34)",opacity:.2}
+ ],{duration:610,easing:"cubic-bezier(.22,.68,.30,1)",fill:"forwards"});
+ animation.finished.then(()=>{cleanup();pulseBag(target,false)},cleanup);
+ setTimeout(cleanup,750);
 }
 function render(){
  const {quantity,total}=totals();
