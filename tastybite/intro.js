@@ -11,9 +11,8 @@ function setMusicLevel(level,fade=.22){
  if(musicGain&&audio){const now=audio.currentTime;musicGain.gain.cancelScheduledValues(now);musicGain.gain.setValueAtTime(musicGain.gain.value,now);musicGain.gain.linearRampToValueAtTime(level,now+fade)}
  else music.volume=level;
 }
-function updateMusic(){const on=!music.paused;if(musicToggle){musicToggle.setAttribute('aria-pressed',String(on));musicToggle.setAttribute('aria-label',on?'إيقاف الموسيقى':'تشغيل الموسيقى')}d.dataset.musicState=on?(music.muted?'armed-silent':'playing'):'paused'}
+function updateMusic(){const on=!music.paused&&!music.muted;if(musicToggle){musicToggle.setAttribute('aria-pressed',String(on));musicToggle.setAttribute('aria-label',on?'إيقاف الموسيقى':'تشغيل الموسيقى')}d.dataset.musicState=on?(music.muted?'armed-silent':'playing'):'paused'}
 function primeMusic(){
- if(audio&&!musicSource){try{musicSource=audio.createMediaElementSource(music);musicGain=audio.createGain();musicGain.gain.value=0;musicSource.connect(musicGain);musicGain.connect(audio.destination)}catch{}}
  // Arm playback during the user's click for mobile browsers, but play no audible music before the reveal.
  music.muted=true;setMusicLevel(0,0);music.play().then(updateMusic).catch(updateMusic)
 }
@@ -22,7 +21,7 @@ function startMusicAfterReveal(){
  music.muted=false;setMusicLevel(.36,.45);music.play().then(updateMusic).catch(updateMusic)
 }
 music.addEventListener('playing',updateMusic);music.addEventListener('pause',updateMusic);
-function connectMenuMusic(){const control=frame.contentDocument?.querySelector('#music-toggle');if(!control||control===musicToggle)return;musicToggle=control;musicToggle.addEventListener('click',()=>{if(music.paused){music.muted=false;setMusicLevel(.36);music.play().then(updateMusic).catch(updateMusic)}else music.pause()});musicToggle.hidden=false;updateMusic()}
+function connectMenuMusic(){const control=frame.contentDocument?.querySelector('#music-toggle');if(!control||control===musicToggle)return;musicToggle=control;musicToggle.addEventListener('click',()=>{if(music.paused||music.muted){music.muted=false;setMusicLevel(.36);music.play().then(updateMusic).catch(updateMusic)}else music.pause()});musicToggle.hidden=false;updateMusic()}
 function tone(freq1,freq2,start,len,level,type='sine'){
  if(!audio||!master)return;const t=audio.currentTime+start,o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.setValueAtTime(freq1,t);o.frequency.exponentialRampToValueAtTime(Math.max(1,freq2),t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(level,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(master);o.start(t);o.stop(t+len+.02)
 }
@@ -94,12 +93,12 @@ async function run(){if(playing)return;playing=true;enableAudio();primeMusic();h
  // Wait only if the real saved menu has not finished loading, while the artwork is settled.
  const expiry=performance.now()+2500;while(performance.now()<expiry&&!frame.contentDocument?.documentElement?.dataset.layoutReady){await delay(80);if(token!==serial)return;}
  stage('flight');if(!reduced()){startFlame();startAir(timing.flight);takeoffSound()}await delay(timing.flight);if(token!==serial)return;stopFlame();stage('done');window.TastySession?.introDone();stopAir();connectMenuMusic();startMusicAfterReveal();frame.inert=false;frame.tabIndex=0;status.textContent='المنيو جاهز';playing=false;frame.focus()}
+frame.addEventListener('load',connectMenuMusic);
 button.addEventListener('click',run);
 if(window.TastySession?.introRecent()){
  stage('done');frame.inert=false;frame.tabIndex=0;status.textContent='المنيو جاهز';
  document.querySelector('#entry').inert=true;
  // A restored page does not autoplay sound or replay the intro.
- frame.addEventListener('load',connectMenuMusic);
  if(frame.contentDocument?.readyState==='complete')connectMenuMusic();
 }else stage('entry');
 })();

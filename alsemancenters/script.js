@@ -43,15 +43,13 @@
     function startIntroAudio() {
         if (!audio) return Promise.resolve(false);
 
-        audio.pause();
-        audio.currentTime = 0;
-
-        return audio.play()
-            .then(() => true)
-            .catch((error) => {
-                console.warn("Intro audio could not be played:", error);
-                return false;
-            });
+        try {
+            audio.pause();
+            audio.currentTime = 0;
+            return Promise.resolve(audio.play()).then(() => true, () => false);
+        } catch {
+            return Promise.resolve(false);
+        }
     }
 
     function waitForAudioEnd() {
@@ -130,10 +128,15 @@
     function playBackgroundMusic() {
         melodyShouldFade = true;
         setMelodyLevel(0);
-        audio.play().catch(() => {
+        try {
+            Promise.resolve(audio.play()).catch(() => {
+                melodyShouldFade = false;
+                updateMusicToggle();
+            });
+        } catch {
             melodyShouldFade = false;
             updateMusicToggle();
-        });
+        }
     }
 
     /* =====================================================
@@ -172,8 +175,8 @@
 
         // Keep the campaign transition on the music tail instead of cutting
         // the soundtrack while the final Arabic line is still appearing.
-        if (await audioStarted) {
-            await waitForAudioEnd();
+        if (await Promise.race([audioStarted, wait(2000).then(() => false)])) {
+            await Promise.race([waitForAudioEnd(), wait(6000)]);
         }
 
         await wait(TIMING.campaignHold);
@@ -317,7 +320,8 @@
     startButton.setAttribute("aria-pressed", "false");
 
     if (audio) {
-        audio.pause();
-        audio.currentTime = 0;
+        try { audio.pause(); audio.currentTime = 0; } catch {}
     }
+    startButton.dataset.gateReady = 'true';
+    if (startButton.dataset.entryRequested === 'true') startExperience();
 })();

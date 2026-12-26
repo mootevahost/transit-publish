@@ -232,5 +232,5 @@ function setupCheckout(){
  render();
  document.documentElement.dataset.checkoutReady="1";document.dispatchEvent(new Event("tasty:checkout-ready"));
 }
-readCart();render();window.addEventListener("load",()=>setTimeout(setupCheckout,0),{once:true});
+readCart();render();if(document.readyState==='complete')setupCheckout();else document.addEventListener('DOMContentLoaded',setupCheckout,{once:true});
 })();
