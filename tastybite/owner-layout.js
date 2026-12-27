@@ -116,7 +116,7 @@ function init(){
   render();
   const missing=Object.entries(state).filter(([d])=>['mobile','desktop'].includes(d)).flatMap(([d,styles])=>Object.keys(styles).filter(k=>!byKey(k)).map(k=>d+':'+k));
   document.documentElement.dataset.ownerLayoutMissing=missing.join(',');
-  const observer=new MutationObserver(()=>{if(doc.querySelector('#category-dialog.expanding'))return;assign();apply()});
+  const observer=new MutationObserver(records=>{const motion='[data-ui-control="category-motion"]';const onlyMotion=records.every(r=>r.target.closest?.(motion)||([...r.addedNodes,...r.removedNodes].length>0&&[...r.addedNodes,...r.removedNodes].every(n=>n.nodeType===1&&n.matches(motion))));if(onlyMotion||doc.querySelector('#category-dialog.expanding'))return;assign();apply()});
   doc.addEventListener('tasty:category-layout-settled',()=>{assign();if(apply())apply();observer.takeRecords()});
   observer.observe(doc.body,{childList:true,subtree:true});
   window.addEventListener('resize',()=>{if(profile()!==device)render()},{passive:true});

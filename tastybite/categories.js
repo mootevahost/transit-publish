@@ -60,16 +60,58 @@
   const dx=from.left+from.width/2-(to.left+to.width/2),dy=from.top+from.height/2-(to.top+to.height/2);
   return 'translate('+dx+'px,'+dy+'px) scale('+Math.max(.04,from.width/to.width)+','+Math.max(.04,from.height/to.height)+')';
  }
- function animation(from,to,duration){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return Promise.resolve();
-  return dlg.animate([{transform:from},{transform:to}],{duration,easing:'cubic-bezier(.2,.78,.25,1)',fill:'none'}).finished.catch(()=>{});
+ // Freeze the carousel card's exact approved appearance as a visual-only layer.
+ // Its children never receive the expanded-header owner overrides during motion.
+ const snapshotProps='display position inset top right bottom left width height min-width min-height max-width max-height box-sizing margin padding border border-radius box-shadow background background-color background-image background-size background-position background-repeat color opacity overflow overflow-x overflow-y clip-path mask-image mask-size mask-position mask-repeat -webkit-mask-image -webkit-mask-size -webkit-mask-position font font-family font-size font-style font-weight font-stretch letter-spacing line-height text-align text-shadow text-transform text-decoration white-space direction writing-mode vertical-align flex flex-direction flex-wrap align-items justify-content justify-items align-content align-self gap row-gap column-gap order grid-template-columns grid-template-rows transform transform-origin transform-box translate rotate scale object-fit object-position filter mix-blend-mode z-index isolation fill fill-opacity stroke stroke-width stroke-opacity shape-rendering paint-order'.split(' ');
+ function copyAppearance(target,computed){
+  for(const key of snapshotProps){const val=computed.getPropertyValue(key);if(val)target.style.setProperty(key,val,'important');}
+ }
+ function captureCard(card){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return null;
+  const w=card.offsetWidth,h=card.offsetHeight;if(!w||!h)return null;
+  const clone=card.cloneNode(true),sources=[card,...card.querySelectorAll('*')],copies=[clone,...clone.querySelectorAll('*')];
+  copies.forEach((el,i)=>{
+   const original=sources[i],computed=getComputedStyle(original);
+   // Strip selectors/identities so neither settled layout nor editor can mutate it.
+   for(const attr of [...el.attributes])if(attr.name==='id'||attr.name==='class'||attr.name.startsWith('data-studio')||attr.name.startsWith('aria-')||attr.name==='tabindex')el.removeAttribute(attr.name);
+   el.removeAttribute('style');copyAppearance(el,computed);
+   el.style.setProperty('animation','none','important');el.style.setProperty('transition','none','important');
+  });
+  // Materialize the card's decorative pseudo layers using their actual computed styling.
+  for(const pseudo of ['::before','::after']){
+   const computed=getComputedStyle(card,pseudo);
+   if(computed.content==='none'||computed.content==='normal')continue;
+   const layer=document.createElement('span');copyAppearance(layer,computed);
+   layer.style.setProperty('pointer-events','none','important');
+   if(pseudo==='::before')clone.prepend(layer);else clone.append(layer);
+  }
+  const overlay=document.createElement('div');overlay.dataset.uiControl='category-motion';overlay.dataset.categoryMotion='1';
+  overlay.setAttribute('aria-hidden','true');overlay.inert=true;
+  overlay.style.cssText='position:absolute;inset:0;z-index:100;overflow:hidden;pointer-events:none;isolation:isolate;contain:paint;';
+  clone.setAttribute('aria-hidden','true');clone.tabIndex=-1;
+  const rootStyle={position:'absolute',inset:'auto',left:'0',top:'0',right:'auto',bottom:'auto',width:w+'px',height:h+'px','min-width':'0','min-height':'0','max-width':'none','max-height':'none',margin:'0',translate:'none',rotate:'none',scale:'none','transform-origin':'0 0','pointer-events':'none'};
+  for(const [k,v] of Object.entries(rootStyle))clone.style.setProperty(k,v,'important');
+  overlay.append(clone);return {overlay,clone,w,h};
+ }
+ async function animation(from,to,duration,visual=null,entering=true){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let fade=null;
+  if(visual){
+   visual.overlay.style.opacity=entering?'1':'0';
+   dlg.append(visual.overlay);
+   visual.clone.style.setProperty('transform','scale('+visual.overlay.clientWidth/visual.w+','+visual.overlay.clientHeight/visual.h+')','important');
+   fade=visual.overlay.animate(entering?[{opacity:1,offset:0},{opacity:1,offset:.28},{opacity:0,offset:1}]:[{opacity:0,offset:0},{opacity:1,offset:.72},{opacity:1,offset:1}],{duration,easing:'linear',fill:'forwards'});
+  }
+  const movement=dlg.animate([{transform:from},{transform:to}],{duration,easing:'cubic-bezier(.2,.78,.25,1)',fill:'none'});
+  try{await Promise.all([movement.finished.catch(()=>{}),fade?.finished.catch(()=>{})]);}
+  finally{if(visual)visual.overlay.remove();}
  }
  async function show(card,restoreView=false){
   if(shown||closing||opening)return;
   opening=true;pauseAuto();
   if(search.value){search.value='';search.dispatchEvent(new Event('input'))}
   const cat=document.getElementById('menu-'+card.dataset.category);if(!cat){opening=false;return}
-  trigger=card;returnY=window.scrollY;const sourceRect=card.getBoundingClientRect();
+  trigger=card;returnY=window.scrollY;const sourceRect=card.getBoundingClientRect();const visual=restoreView?null:captureCard(card);
   placeholder=document.createComment('category-position');cat.before(placeholder);
   shown=cat;
   const name=cat.querySelector('h3').textContent;
@@ -98,9 +140,9 @@
   document.body.classList.add('category-expanded');
   if(!restoreView||!history.state?.tastyCategory)history.pushState({tastyCategory:card.dataset.category},'',location.pathname+location.search+'#category-'+card.dataset.category);
   document.dispatchEvent(new CustomEvent('tasty:category-layout-settled'));
-  const target=dlg.getBoundingClientRect();dlg.classList.add('expanding');
-  if(!restoreView)await animation(transformFrom(sourceRect,target),'none',430);
-  dlg.classList.remove('expanding');opening=false;document.dispatchEvent(new CustomEvent('tasty:category-layout-settled'));$('close-category').focus({preventScroll:true});snapshot();
+  const target=dlg.getBoundingClientRect();
+  if(!restoreView)await animation(transformFrom(sourceRect,target),'none',430,visual,true);
+  opening=false;document.dispatchEvent(new CustomEvent('tasty:category-layout-settled'));$('close-category').focus({preventScroll:true});snapshot();
  }
  function restore(){
   if(!shown)return;
@@ -111,9 +153,9 @@
  async function close(back=true){
   if(!shown||closing)return;closing=true;
   const shouldBack=back&&!!history.state?.tastyCategory;
-  const start=dlg.getBoundingClientRect(),dest=trigger.getBoundingClientRect();
-  dlg.classList.add('expanding');await animation('none',transformFrom(dest,start),330);
-  dlg.classList.remove('expanding');restore();opening=false;
+  const start=dlg.getBoundingClientRect(),dest=trigger.getBoundingClientRect(),visual=captureCard(trigger);
+  await animation('none',transformFrom(dest,start),330,visual,false);
+  restore();opening=false;
   if(shouldBack){history.back();}else closing=false;
  }
  window.addEventListener('popstate',()=>{if(!shown){closing=false;return}if(!history.state?.tastyCategory)void close(false)});
