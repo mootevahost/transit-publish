@@ -1,0 +1,44 @@
+:root{--ink:#1e103b;--ink2:#2a1946;--paper:#fcf9ff;--muted:#595068;--line:#dfd1f3;--max:1248px}
+html{color-scheme:light;overflow-x:clip}body{font-size:1rem}
+html[dir=rtl] body{font-family:Cairo,sans-serif}
+.header{border-color:#301256;background:#fffafc}.header-in{justify-content:space-between}
+.header .nav{height:auto;gap:clamp(10px,1.3vw,21px)}.header .nav a{white-space:nowrap}
+.header .logo{width:clamp(150px,16vw,230px)}.actions{flex:none}.lang,.menu{min-height:44px}
+.header .btn{border-radius:99px;box-shadow:0 3px 0 #281040;min-width:98px}
+.hero{padding:0;background:#405fcc}.hero:before{content:none}.hero .eyebrow{color:white}.hero .button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.pagehero{position:relative;overflow:hidden;background:#f3eaff;border-bottom:2px solid #321b5d}
+.pagehero:after{content:'';pointer-events:none;position:absolute;inset-block:0;inset-inline-end:0;width:32%;opacity:.16;background:linear-gradient(135deg,transparent,#ebcdff),url('assets/board-sky-02.jpg') right center/cover;mask-image:linear-gradient(to left,black,transparent)}
+html[dir=rtl] .pagehero:after{mask-image:linear-gradient(to right,black,transparent)}
+.pagehero .container{position:relative;z-index:1}
+html[dir=ltr] .pagehero h1,html[dir=ltr] .page h2{font-family:"Londrina Solid",sans-serif;font-weight:400;letter-spacing:0}
+html[dir=rtl] .pagehero h1,html[dir=rtl] .page h2{font-family:Zain,Cairo,sans-serif;font-weight:900;letter-spacing:0;line-height:1.12}
+.pagehero h1{filter:none}.pagehero .kicker{font-size:.875rem}
+.section{padding:clamp(38px,5vw,76px) 0;background:#fcf9ff}.section.lavender{background:#f2eaff}.container.section{background:transparent}
+.card{border:2px solid #dfd1f3;box-shadow:0 4px 0 #39206410}.card.dark,.card.purple,.card.yellow{border-color:#2b1748}
+.template .meta p,.notice,.status,.micro{font-size:.94rem}.template .tag{font-size:.82rem}
+.footer{background:#1e103b}.btn.primary{background:#ffd400;color:#1e103b}
+.ctas .plum{color:white}
+.template[hidden]{display:none!important}
+.modaldemo .mockcover{height:52px;background-image:url('assets/board-sky-02.jpg');background-size:cover;background-position:center}
+.demo-controls{display:flex;flex-wrap:wrap;gap:.55rem}.demo-action{background:white;color:#281040;border:2px solid #301256;border-radius:99px;padding:.5rem .9rem;font-weight:700;min-height:44px}.demo-action[aria-pressed=true]{background:#ffd400}
+.demo-detail{margin-block:.75rem .1rem;padding:.7rem .85rem;background:#ffffffc9;border-radius:12px;font-size:.96rem;min-height:49px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid #7a2fff;outline-offset:4px}.hero :focus-visible{outline-color:white}.page h1:focus{outline:none}
+@media(max-width:900px){.header .header-in{gap:10px}.header .navigation{gap:8px}.actions .small{display:none}}
+@media(max-width:780px){.header .header-in{min-height:64px}.header .nav{display:none}.header .nav.open{display:flex;gap:0}.header .nav.open a{padding:11px}.header .logo{width:155px}.hero .copy-area .ctas{gap:8px}.hero .button{min-height:44px;white-space:normal}.hero .eyebrow{background:#391176e8}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Keep both keyboard-sized controls and the wordmark visible on compact handsets. */
+@media(max-width:365px){
+ .header .header-in{width:calc(100% - 24px);gap:6px}
+ .header .logo{width:128px}
+ .header .actions{gap:5px}
+ .header .actions .lang,.header .actions .menu{padding-inline:8px;white-space:nowrap;min-width:44px;min-height:44px}
+}
+
+/* Transparent crop from the approved wordmark; compact header, untouched lettering. */
+.header .logo{width:clamp(133px,10vw,153px);max-height:62px;object-fit:contain}
+@media(max-width:780px){.header .logo{width:124px;max-height:51px}}
+@media(max-width:365px){.header .logo{width:114px;max-height:48px}}
+.footer-wordmark{display:inline-flex;align-items:center;min-height:44px}
+.footer-wordmark img{display:block;width:152px;height:auto;filter:drop-shadow(0 1px 2px #ffffff7a)}

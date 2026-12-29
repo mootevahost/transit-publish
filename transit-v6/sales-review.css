@@ -1,0 +1,17 @@
+.product-card{display:flex; flex-direction:column; gap:12px; min-width:0}
+.product-card ul{padding-inline-start:22px;margin-block:0 8px;line-height:1.65}
+.product-card .btn{margin-top:auto;align-self:flex-start;white-space:normal}
+.product-card h3{font-size:clamp(1.45rem,2.5vw,1.85rem);text-align:start}
+.client-case{overflow:hidden;padding:0!important;display:flex;flex-direction:column;min-width:0}
+.case-shot{height:clamp(240px,34vw,340px);padding:16px 16px 0;background:#e8d9ff;overflow:hidden;display:flex;justify-content:center}
+.case-shot img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border:4px solid #151220;border-bottom:0;border-radius:19px 19px 0 0;box-shadow:4px 4px 0 #17151c}
+.case-content{padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1}
+.case-content p{flex:1}.case-content .pill{align-self:flex-start;white-space:normal}
+.quote-panel{max-width:850px;margin:auto}
+.quote-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.quote-panel label{font-weight:700;display:grid;gap:7px;margin:12px 0}
+.quote-panel input,.quote-panel select,.quote-panel textarea{font:inherit;width:100%;padding:12px;min-height:48px;border:2px solid #201b2c;background:#fff;color:#201b2c;border-radius:12px;box-sizing:border-box}
+.quote-panel textarea{resize:vertical}.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+#quote-result{border-top:2px dashed #b3a3c9;padding-top:16px}
+#copy-status{font-weight:700}.product-card .btn,.case-content .btn{max-width:100%}
+@media(max-width:660px){.quote-grid{grid-template-columns:1fr}.case-shot{height:300px}.contact-actions .btn{width:100%}}

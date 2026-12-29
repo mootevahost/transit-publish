@@ -1,0 +1,124 @@
+.art-reference{background:#4724a1}
+.art-reference .hero-angles{position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(135deg,#942af9,#5120bc 60%,#31116f);opacity:.75;clip-path:polygon(0 9%,20% 0,39% 12%,49% 26%,36% 50%,24% 72%,0 66%)}
+[dir=rtl] .art-reference .hero-angles{transform:scaleX(-1)}
+.art-reference .hero-inside{width:min(1550px,calc(100% - 80px));grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,1fr);column-gap:clamp(5px,1vw,18px);padding:10px 0 0}
+.art-reference .hero-wordmark{width:min(100%,490px);margin:0 0 8px}
+.art-reference .copy-area .eyebrow{display:none}
+html[dir] .art-reference .hero-inside .ref-sash{display:inline-block;max-width:100%;padding:7px 17px 9px;background:#ffdf1c;color:#200e2d;filter:drop-shadow(0 4px 0 #30103a9c);transform:rotate(-5deg);font-size:clamp(1.02rem,2.02vw,2.08rem);letter-spacing:0;line-height:.97;margin:8px 0 16px;clip-path:polygon(1% 4%,98% 0%,99% 19%,97% 27%,100% 60%,98% 87%,99% 100%,1% 96%,0 82%,2% 72%,0 49%);text-align:center}
+html[dir=rtl] .art-reference .hero-inside .ref-sash{transform:rotate(4deg);font-size:clamp(1rem,2.35vw,2.25rem)}
+html[dir] .art-reference h1 .l2{color:#200e2d;font-size:.87em;display:block}
+html[dir] .art-reference .hero .lede,html[dir] .art-reference .lede{max-width:34ch;line-height:1.4}
+.art-reference .ctas{margin-top:16px}.art-reference .replay-arrival{min-height:37px;padding-block:4px}
+.art-reference .setpiece{height:clamp(410px,36.3vw,605px);z-index:2}
+.art-reference .descent-art{width:122%;inset:0 -11%;max-width:none}
+.art-reference .hero-demos{align-self:start;margin-top:28px}
+.art-reference .ref-demos-note{position:absolute;inset-inline-end:0;top:10px;transform:rotate(9deg);padding:6px 10px;z-index:5}
+[dir=rtl] .art-reference .ref-demos-note{transform:rotate(-8deg)}
+.art-reference .phones{gap:4px;padding:0 4% 0 0;margin-inline-start:-2%;margin-block:13px 0}
+.art-reference .phone{border-radius:21px;transform:rotate(8deg);box-shadow:6px 9px #211139a8,inset 0 0 0 2px #725387}
+.art-reference .phone:nth-child(2){transform:rotate(8deg);margin-top:40px}
+.art-reference .phone:nth-child(3){transform:rotate(8deg);margin-top:81px}
+.art-reference .phone-screen{background:#201532;color:#fff;border-radius:15px;min-height:205px;padding-bottom:4px}
+.art-reference .phone-cover{height:clamp(88px,10.5vw,168px)}
+.art-reference .phone-notch{flex:none}.art-reference .phone-cta{text-wrap:wrap;padding:3px 6px;color:#261539;background:#ffe237}
+.art-reference .hero-qr{position:relative;z-index:5;margin:-24px 12px 5px auto;gap:6px;transform:rotate(10deg);background:#fff9ff;border:5px solid #a568ff;box-shadow:4px 8px 0 #472485}
+[dir=rtl] .art-reference .hero-qr{margin:-24px auto 5px 12px;transform:rotate(-9deg)}
+.art-reference .hero-qr img{width:79px;height:79px}
+.art-reference .ref-motion-arrows{position:absolute;inset-inline-start:50%;transform:translateX(-50%);bottom:clamp(196px,18.4vw,319px);width:min(29vw,420px);height:auto;z-index:5;pointer-events:none}
+[dir=rtl] .art-reference .ref-motion-arrows{transform:translateX(50%)}
+.art-reference .hero-strip{width:min(1560px,calc(100% - 73px));gap:2px;padding-block:7px 16px;align-items:end;isolation:isolate}
+.art-reference .hero-strip .chip{display:block;overflow:visible;transform:rotate(-5deg);background:none;border:0;padding:0;box-shadow:none;min-height:0;position:relative}
+.art-reference .hero-strip .chip:nth-child(even){transform:rotate(4deg)}
+.art-reference .hero-strip .chip:nth-child(3){transform:rotate(-3deg)}
+.art-reference .hero-strip .chip:nth-child(4){transform:rotate(3deg)}
+.art-reference .hero-strip .chip:nth-child(5){transform:rotate(-4deg)}
+.art-reference .hero-strip .chip:focus-visible,.art-reference .hero-strip .chip:hover{transform:translateY(-5px);z-index:2;outline:none}
+.art-reference .hero-strip .chip:focus-visible .ref-card-face{outline:3px solid #fff;outline-offset:3px}
+.art-reference .ref-card-face{display:block;position:relative;min-height:clamp(183px,15vw,250px);padding:13px 13px 52px;text-align:start;overflow:hidden;border-radius:17px;background:var(--tile);border:1.8px solid #fff9;box-shadow:inset 0 3px 1px #fff7,inset 0 -7px 0 #200c4929,3px 7px 0 var(--edge),4px 10px 0 #2d12468c;background-image:linear-gradient(153deg,#fff5,transparent 40%,#5c377025 95%)}
+.art-reference .chip-pages{--tile:#ff77c5;--edge:#b93890}.art-reference .chip-qr{--tile:#ffe61b;--edge:#ca8d12}.art-reference .chip-templates{--tile:#cfadff;--edge:#8757c5}.art-reference .chip-links{--tile:#ffa755;--edge:#cd622d}.art-reference .chip-analytics{--tile:#90eecb;--edge:#43947b}.art-reference .chip-booking{--tile:#ff9edd;--edge:#be50a1}
+.art-reference .ref-card-title,.art-reference .ref-card-copy{display:block;position:relative;z-index:2}
+.art-reference .ref-card-title{font-family:"Londrina Solid",sans-serif;font-weight:400;font-size:clamp(1.2rem,2.1vw,2.17rem);line-height:.93;color:#120c16;max-width:10ch}
+[dir=rtl] .art-reference .ref-card-title{font-family:Zain,Cairo,sans-serif;font-weight:900;max-width:11ch;line-height:1.02}
+.art-reference .ref-card-copy{font-weight:700;line-height:1.15;font-size:clamp(.7rem,1.0vw,.95rem);color:#21152e;max-width:18ch;margin-top:7px}
+.art-reference .hero-strip .chip img{position:absolute;inset-inline-end:-2px;bottom:2px;width:clamp(80px,11.2vw,164px);height:clamp(67px,9vw,132px);object-fit:contain;object-position:center bottom;filter:drop-shadow(1px 5px 2px #3c235750)}
+.art-reference .ref-card-go{position:absolute;z-index:2;inset-inline-start:11px;bottom:13px;border-radius:50%;width:29px;height:29px;display:grid;place-items:center;background:white;color:#1b1035}
+.art-reference .ref-card-go svg{width:16px!important;height:16px!important;padding:0!important;background:transparent!important;filter:none!important}
+[dir=rtl] .art-reference .ref-card-go svg{transform:scaleX(-1)}
+.art-reference .ref-journey{position:relative;z-index:3;background:#fff7ea;color:#221338;border-top:3px solid #4d237d;box-shadow:0 -8px 18px #2e145950}
+.art-reference .ref-journey .shell{display:grid;grid-template-columns:1.25fr repeat(4,1fr);align-items:center;gap:16px;padding:13px 0}
+.art-reference .ref-journey strong,.art-reference .ref-journey-step{font-weight:700;line-height:1.08;font-size:1rem}
+.art-reference .ref-journey small{display:block;font-size:.77rem;font-weight:400;margin-top:4px}
+@media(max-width:1050px){.art-reference .hero-inside{width:calc(100% - 44px)}.art-reference .hero-strip{width:calc(100% - 38px)}.art-reference .ref-card-face{padding:10px 9px 46px}.art-reference .ref-card-copy{font-size:.72rem}}
+@media(max-width:790px){.art-reference .hero-inside{grid-template-columns:1fr;width:calc(100% - 34px);gap:8px}.art-reference .hero-wordmark{width:min(70%,250px)}.art-reference .setpiece{height:clamp(270px,98vw,430px)}.art-reference .descent-art{width:104%;inset:0 -2%}.art-reference .hero-demos{margin:6px auto 20px;width:min(100%,360px)}.art-reference .phone:nth-child(2){margin-top:14px}.art-reference .phone:nth-child(3){margin-top:29px}.art-reference .hero-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:calc(100% - 32px);padding-bottom:18px}.art-reference .ref-motion-arrows{display:none}.art-reference .ref-card-face{min-height:166px;padding:10px 8px 47px}.art-reference .hero-strip .chip{transform:none}.art-reference .ref-card-title{font-size:1.28rem}.art-reference .ref-card-copy{font-size:.77rem}.art-reference .hero-strip .chip img{width:87px;height:68px}.art-reference .ref-journey .shell{display:grid;grid-template-columns:1fr 1fr;row-gap:12px}.art-reference .ref-journey strong{grid-column:1/-1}.art-reference .hero-qr img{width:60px;height:60px}.art-reference .hero-angles{clip-path:polygon(0 0,92% 0,100% 15%,64% 29%,0 31%)}}
+@media(prefers-reduced-motion:reduce){.art-reference .hero-strip .chip:hover,.art-reference .hero-strip .chip:focus-visible{transform:none}.art-reference .phone:hover{transform:rotate(8deg)}}
+
+/* Hand-lettered reference accents kept independent of the animated rig. */
+.art-reference .ref-landing-note{position:absolute;z-index:4;inset-inline-start:61%;bottom:clamp(270px,23vw,410px);width:max-content;max-width:15%;padding:8px 13px;background:#fff8ef;box-shadow:2px 5px #35114879;color:#201022;transform:rotate(-10deg);font:400 clamp(.95rem,1.65vw,1.6rem)/.95 "Londrina Solid",sans-serif;clip-path:polygon(0 8%,100% 0,98% 43%,100% 57%,97% 100%,2% 96%,0 90%,2% 51%)}
+[dir=rtl] .art-reference .ref-landing-note{transform:rotate(10deg);font-family:Zain,sans-serif;font-weight:900}
+.art-reference .ref-landing-note span{display:block}
+.art-reference .ref-card-title{max-width:13ch}
+.art-reference .ref-card-copy{max-width:24ch;font-size:clamp(.74rem,1.03vw,1rem);margin-top:5px;line-height:1.09}
+.art-reference .hero-strip .chip img{height:clamp(64px,8.7vw,128px);inset-inline-end:-3px;bottom:0}
+.art-reference .chip-pages .ref-card-title{max-width:13ch}
+.art-reference .chip-pages .ref-card-copy{max-width:18ch}
+.art-reference .chip-pages img{bottom:-3px!important}
+.art-reference .hero-angles{background:linear-gradient(145deg,#9e33f5 0%,#6321d7 40%,#2a1059 82%,#4b1aac);opacity:.72}
+@media(min-width:1070px){.art-reference .descent-art{transform:scale(1.10);transform-origin:center 47%}}
+@media(max-width:790px){.art-reference .ref-landing-note{display:none}.art-reference .ref-card-title{max-width:13ch}.art-reference .ref-card-copy{max-width:20ch}}
+@media(min-width:1080px){
+ body:has(.art-reference) .header{background:linear-gradient(104deg,#fff7fb 22%,#fff7fa 50%,#dbedff 82%,#add6ff);border-bottom-color:#24105288}
+ body:has(.art-reference) .header-in{min-height:61px;width:min(1550px,calc(100% - 75px))}
+ body:has(.art-reference) .header .logo{width:125px;max-height:52px}
+ body:has(.art-reference) .header .nav{margin-inline-start:23px;margin-inline-end:auto;gap:clamp(14px,1.85vw,28px)}
+ body:has(.art-reference) .ref-home-link[aria-current=page]{background:#7a2fff;color:white;border-radius:99px;padding:8px 16px}
+ .art-reference .hero-inside{padding:8px 0 0;min-height:clamp(454px,31vw,518px);width:min(1580px,calc(100% - 75px))}
+ .art-reference .copy-area{align-self:start;padding:3px 0 9px}
+ .art-reference .hero-wordmark{width:min(102%,515px);margin-top:0}
+ .art-reference .setpiece{height:clamp(432px,31vw,510px)}
+ .art-reference .descent-art{height:clamp(510px,38vw,628px);top:-36px;transform:scale(1.065)}
+ .art-reference .hero-demos{margin-top:9px}
+ .art-reference .phone-cover{height:clamp(94px,10.3vw,158px)}
+ .art-reference .phone:nth-child(2){margin-top:39px}
+ .art-reference .phone:nth-child(3){margin-top:70px}
+ .art-reference .hero-qr{margin-top:-27px}
+ .art-reference .ref-demos-note{background:#ff8eea;top:4px;right:-3px;transform:rotate(-11deg)}
+ [dir=rtl] .art-reference .ref-demos-note{left:-3px;right:auto;transform:rotate(11deg)}
+ .art-reference .ref-landing-note{bottom:clamp(257px,21vw,350px)}
+ .art-reference .ref-motion-arrows{bottom:clamp(209px,17vw,295px)}
+ .art-reference .ref-card-face{min-height:clamp(179px,14.6vw,238px)}
+}
+@media(min-width:1080px){
+ .art-reference .hero-inside{min-height:clamp(405px,30.1vw,490px)}
+ .art-reference .setpiece{height:clamp(395px,30vw,490px)}
+ .art-reference .hero-wordmark{width:min(98%,489px)}
+ html[dir] .art-reference .hero-inside .ref-sash{font-size:clamp(1.08rem,1.68vw,1.77rem);margin:6px 0 10px;padding-block:7px;white-space:nowrap}
+ html[dir=rtl] .art-reference .hero-inside .ref-sash{font-size:clamp(1.18rem,1.96vw,2.05rem)}
+ .art-reference .copy-area .replay-arrival{margin-top:6px;min-height:32px;font-size:.76rem}
+ .art-reference .hero-qr img{width:69px;height:69px}
+ .art-reference .ref-card-title{font-size:clamp(1.18rem,1.96vw,2.05rem)}
+ .art-reference .ref-card-copy{font-size:clamp(.71rem,1.02vw,1.02rem)}
+ .art-reference .ref-motion-arrows{bottom:clamp(216px,16.8vw,290px)}
+}
+
+/* Keep Ralph large without clipping the canopy or covering the standing surface. */
+@media(min-width:1080px){
+ .art-reference .hero-inside{min-height:clamp(452px,33.1vw,530px)}
+ .art-reference .setpiece{height:clamp(442px,32.8vw,525px)}
+ .art-reference .descent-art{height:clamp(462px,34vw,570px);top:1px;transform:scale(1.04);transform-origin:center 42%}
+ .art-reference .ref-motion-arrows{bottom:clamp(235px,18.3vw,310px);pointer-events:none}
+}
+.art-reference .ref-card-title,.art-reference .ref-card-copy{text-wrap:pretty}
+.art-reference .hero-strip .chip:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:500px){.art-reference .hero-angles{clip-path:polygon(0 0,92% 0,100% 15%,64% 27%,0 28%)}}
+
+/* Composition calibrated against the 1672×941 Ralph sibling. */
+@media(min-width:1080px){
+ .art-reference .hero-wordmark{width:min(91%,455px);margin-inline-start:-3px;margin-top:14px}
+ .art-reference .hero-demos{margin-top:6px}
+ .art-reference .phone:nth-child(2){margin-top:33px}
+ .art-reference .phone:nth-child(3){margin-top:62px}
+ .art-reference .hero-qr{margin-top:-13px}
+ .art-reference .hero-angles{clip-path:polygon(0 10%,19% 0,35% 6%,47% 23%,37% 39%,24% 63%,0 62%);opacity:.62}
+ .art-reference .ref-motion-arrows{width:clamp(210px,24vw,364px)}
+ .art-reference .ref-landing-note{inset-inline-start:59.8%}
+}
