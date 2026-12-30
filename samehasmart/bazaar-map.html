@@ -49,28 +49,20 @@ body > main:nth-of-type(1) > header:nth-of-type(1) > a:nth-of-type(1){scale:0.60
 #panel > div:nth-of-type(4){scale:0.937 0.937!important;translate:-3px -4px!important}
 h1{translate:-92px 11px!important}
 #scene{scale:0.929 0.929!important}
+</style><style id="sameha-real-map-scoped">
+.gates{grid-template-columns:1fr}.hut{cursor:pointer}.hut .house{fill:#641e32}.hut .roof{fill:#c35c58}.hut.real-green .house{fill:#245342}.hut.real-green .roof{fill:#50a476}.hut:focus-visible .house,.hut:hover .house{stroke:#fff6b3;stroke-width:1.5}.hut .booth-code{font-size:6.2px;stroke-width:.7}.landmark{fill:#f6d7a0;font:800 7.8px system-ui;text-anchor:middle}.map-note-real{font-size:7px;fill:#d1b389;text-anchor:middle}.target .booth-code{font-size:6px;fill:#331726;stroke:none}.target.arrived .booth-code{fill:#fff0d0}.gate .gate-glow,.gate .arch,.gate text{transform:scale(.52);transform-origin:center;transform-box:fill-box}
 </style><script>if(new URLSearchParams(location.search).get('embedded')==='1')document.documentElement.classList.add('embedded');</script>
 <main><header class="page-head"><h1 lang="en" dir="ltr">Mini Map Sameha’s Mart</h1><a class="back" href="./" target="_top">Close <span aria-hidden="true">×</span></a></header>
-<section id="panel" data-theme="1" data-field="b"><p class="hint">الوجهة: <bdi id="destination">موتيفا · B07</bdi></p><span class="label" id="gate-label">مسار الحركه من عند ... </span><div class="gates" aria-labelledby="gate-label" role="group"><button type="button" data-gate="0" aria-pressed="false">البوابة ١</button><button type="button" data-gate="1" aria-pressed="false">البوابة ٢</button><button type="button" data-gate="2" aria-pressed="false">البوابة ٣</button><button type="button" data-gate="3" aria-pressed="false">البوابة ٤</button></div>
-<div id="scene" class="scene"><div class="map-controls" aria-label="تحكم في تكبير الخريطة"><button type="button" id="zoom-in" aria-label="كبّر الخريطة">+</button><button type="button" id="zoom-out" aria-label="صغّر الخريطة" disabled>−</button><button type="button" id="zoom-reset" aria-label="رجّع الخريطة للحجم الأصلي" disabled>⟲</button></div><div class="garland" aria-hidden="true"></div><svg class="map" id="field-map" tabindex="0" viewBox="0 0 560 514" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="حدود ملعب من أعلى، فوقها مداخل وباكيات تجريبية" direction="ltr"><defs><filter id="logo-edge" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius=".75" result="spread"/><feComposite in="spread" in2="SourceAlpha" operator="out" result="edge"/><feFlood flood-color="#ffe0a6" result="signal"/><feComposite in="signal" in2="edge" operator="in"/></filter><radialGradient id="night-floor" cy="41%"><stop stop-color="var(--field-lit)"/><stop offset="1" stop-color="var(--field)"/></radialGradient><pattern id="tiles" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M0 0H15V15" fill="none" stroke="#ffe4a0" stroke-opacity=".10"/></pattern></defs><rect class="pedestal" x="45" y="51" width="470" height="431" rx="25"/><rect class="bg" x="48" y="42" width="464" height="430" rx="24"/><rect x="48" y="42" width="464" height="430" rx="24" fill="url(#tiles)"/><path class="lane" d="M273 42V472 M48 250H512 M73 123H492 M73 250H492 M73 386H492 M73 69H491V449H73Z"/><g id="stalls"></g><path id="guide" class="route-base"/><g id="dots"></g><g id="gatemarks"></g><g id="arrow" hidden><path d="M13 0L-9 -8 -5 0 -9 8Z"/></g><g class="target" id="target"></g></svg><div class="spark" aria-hidden="true"></div><span id="pinch-note" class="pinch-note" dir="rtl" hidden>قرّب أو بعّد بإصبعين</span></div>
-<div id="routeChoices" hidden><button data-route="0" aria-pressed="true">المسار المباشر</button> <button data-route="1" aria-pressed="false">مسار بديل</button></div><div class="actions"><p id="desc" role="status">دوس على بوابة عشان تشوف المسار.</p><button id="replay" disabled>↻ إعادة المسار</button></div><form class="seller-find" id="seller-find"><label for="seller-search">ابحث عن إسم البائع أو رقم باكية علشان توصله اسرع</label><div class="search-line"><input id="seller-search" type="search" placeholder="مثلاً: موتيفا أو B07" autocomplete="off" dir="auto"><button type="submit">بحث</button></div><ul id="seller-results" hidden></ul></form></section></main>
+<section id="panel" data-theme="1" data-field="b"><p class="hint">الوجهة: <bdi id="destination">اختار باكية من الخريطة أو ابحث بالاسم</bdi></p><span class="label" id="gate-label">مسار الحركة من المدخل الموجود بالخريطة </span><div class="gates" aria-labelledby="gate-label" role="group"><button type="button" data-gate="0" aria-pressed="false">GATE · المدخل</button></div>
+<div id="scene" class="scene"><div class="map-controls" aria-label="تحكم في تكبير الخريطة"><button type="button" id="zoom-in" aria-label="كبّر الخريطة">+</button><button type="button" id="zoom-out" aria-label="صغّر الخريطة" disabled>−</button><button type="button" id="zoom-reset" aria-label="رجّع الخريطة للحجم الأصلي" disabled>⟲</button></div><div class="garland" aria-hidden="true"></div><svg class="map" id="field-map" tabindex="0" viewBox="0 0 560 514" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="توزيع باكيات البازار الفعلي حسب الخريطة المرجعية" direction="ltr"><defs><filter id="logo-edge" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius=".75" result="spread"/><feComposite in="spread" in2="SourceAlpha" operator="out" result="edge"/><feFlood flood-color="#ffe0a6" result="signal"/><feComposite in="signal" in2="edge" operator="in"/></filter><radialGradient id="night-floor" cy="41%"><stop stop-color="var(--field-lit)"/><stop offset="1" stop-color="var(--field)"/></radialGradient><pattern id="tiles" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M0 0H15V15" fill="none" stroke="#ffe4a0" stroke-opacity=".10"/></pattern></defs><rect class="pedestal" x="45" y="51" width="470" height="431" rx="25"/><rect class="bg" x="48" y="42" width="464" height="430" rx="24"/><rect x="48" y="42" width="464" height="430" rx="24" fill="url(#tiles)"/><g id="landmarks"></g><g id="stalls"></g><path id="guide" class="route-base"/><g id="dots"></g><g id="gatemarks"></g><g id="arrow" hidden><path d="M13 0L-9 -8 -5 0 -9 8Z"/></g><g class="target" id="target"></g></svg><div class="spark" aria-hidden="true"></div><span id="pinch-note" class="pinch-note" dir="rtl" hidden>قرّب أو بعّد بإصبعين</span></div>
+<div id="routeChoices" hidden><button data-route="0" aria-pressed="true">المسار المباشر</button> <button data-route="1" aria-pressed="false">مسار بديل</button></div><div class="actions"><p id="desc" role="status">اختار باكية ثم المدخل عشان تشوف المسار التقريبي.</p><button id="replay" disabled>↻ إعادة المسار</button></div><form class="seller-find" id="seller-find"><label for="seller-search">ابحث عن إسم البائع أو رقم باكية علشان توصله اسرع</label><div class="search-line"><input id="seller-search" type="search" placeholder="مثلاً: Wonka أو 50" autocomplete="off" dir="auto"><button type="submit">بحث</button></div><ul id="seller-results" hidden></ul></form><small>توزيع الباكيات حسب الخريطة المرجعية؛ بعض الأسماء تحتاج تأكيد. المسارات المرسومة إرشادية تقريبية، مش قياسات ميدانية.</small></section></main>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], ns='http://www.w3.org/2000/svg';
 function S(n,attrs={},tx=''){const x=document.createElementNS(ns,n);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);if(tx)x.textContent=tx;return x}
-const gateNames=['البوابة ١','البوابة ٢','البوابة ٣','البوابة ٤'];
-const starts=[[273,43],[512,250],[273,472],[48,250]];
-const direct4=[[48,250],[273,250],[273,123],[412,123],[412,115]];
-const alternate4=[[48,250],[73,250],[73,69],[273,69],[273,123],[412,123],[412,115]];
-const paths=[
- [[273,43],[273,123],[412,123],[412,115]],
- [[512,250],[491,250],[491,123],[412,123],[412,115]],
- [[273,472],[273,123],[412,123],[412,115]],
- direct4
-];
-const hints=['انزل في الممر النص ولف ناحية منطقة B.','امشي في الممر الجانبي لحد منطقة B.','اطلع في الممر النص لحد منطقة B.','امشي على طول في الممر العرضي، وبعدها لف عند الممر النص ناحية B.'];
-const sx=x=>48+(x-16)*464/328,sy=y=>42+(y-12)*430/202;
-
+const gateNames=['المدخل'];
+const X=x=>48+x*464/1080,Y=y=>101+y*464/1080;
+const starts=[[X(821),Y(656)]];
 const field=$('#field-map'), zIn=$('#zoom-in'),zOut=$('#zoom-out'),zReset=$('#zoom-reset');
 const size=[560,514], view={x:0,y:0,zoom:1}, fingers=new Map();
 let lastGesture=null, dragStart=null, ignoreClickUntil=0;
@@ -125,26 +117,35 @@ field.addEventListener('keydown',e=>{
 });
 
 const params = new URLSearchParams(location.search);
-const brands={1:'8 Street',2:'Black Fox Coffee',3:'Al Shaheen Electric',4:'Hamzawy Holding',5:'Avena Group',6:'Grand Shawerma',7:'UNO',9:'Torinno',10:'Lotfy',11:'Portobello Lounge',12:'Wonka'};
-const boothCode=(area,j)=>'ABCDEF'[area]+String(j+1).padStart(2,'0');
-const sampleSellers=Object.entries(brands).map(([sampleId,name],i)=>({sampleId,name,code:boothCode(Math.floor(i*9/20),i*9%20),logo:'./sellers-polish/logo-samples/'+sampleId+'.webp'}));
-const mooteva={name:'MOOteva Studio',code:'B07',logo:'./sellers-polish/seller-demo/mooteva-wide.svg'};
-const normalize=s=>String(s).toLowerCase().replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[أإآ]/g,'ا').replace(/[\u064b-\u065f]/g,'').replace(/[^a-z0-9\u0600-\u06ff]+/g,'');
+const boothData={"1":{"code":"1","x":669.0,"y":620,"name":"LK Store","color":"red","face":"up","rotation":0,"uncertain":""},"2":{"code":"2","x":631.375,"y":620,"name":"US","color":"red","face":"up","rotation":0,"uncertain":""},"3":{"code":"3","x":593.75,"y":620,"name":"Printz Gallery","color":"red","face":"up","rotation":0,"uncertain":""},"4":{"code":"4","x":556.125,"y":620,"name":"By Eslam Saied","color":"red","face":"up","rotation":0,"uncertain":""},"5":{"code":"5","x":518.5,"y":620,"name":"Diva Store","color":"red","face":"up","rotation":0,"uncertain":""},"6":{"code":"6","x":480.875,"y":620,"name":"4 Cats Brand","color":"red","face":"up","rotation":0,"uncertain":""},"7":{"code":"7","x":443.25,"y":620,"name":"Aya the Stylist","color":"red","face":"up","rotation":0,"uncertain":""},"8":{"code":"8","x":405.625,"y":620,"name":"Gehad Refaat","color":"red","face":"up","rotation":0,"uncertain":""},"9":{"code":"9","x":368.0,"y":620,"name":"نور ستور","color":"red","face":"up","rotation":0,"uncertain":""},"10":{"code":"10","x":330.375,"y":620,"name":"Maka Brand","color":"red","face":"up","rotation":0,"uncertain":""},"11":{"code":"11","x":292.75,"y":620,"name":"Maka Brand","color":"red","face":"up","rotation":0,"uncertain":""},"12":{"code":"12","x":255.125,"y":620,"name":"Sola","color":"red","face":"up","rotation":0,"uncertain":""},"13":{"code":"13","x":217.5,"y":620,"name":"Kangaroo","color":"red","face":"up","rotation":0,"uncertain":""},"14":{"code":"14","x":179.875,"y":620,"name":"Will Be","color":"red","face":"up","rotation":0,"uncertain":""},"15":{"code":"15","x":142.25,"y":620,"name":"رونق","color":"red","face":"up","rotation":0,"uncertain":""},"16":{"code":"16","x":104.625,"y":620,"name":"Alrabia Group","color":"red","face":"up","rotation":0,"uncertain":""},"17":{"code":"17","x":67.0,"y":620,"name":"","color":"red","face":"up","rotation":0,"uncertain":"اسم عربي غير واضح"},"★":{"code":"★","x":706,"y":620,"name":"Meridian tours","color":"red","face":"up","rotation":0,"uncertain":""},"18":{"code":"18","x":26,"y":555,"name":"Modest By Esraa Salama","color":"red","face":"right","rotation":0,"uncertain":""},"19":{"code":"19","x":26,"y":511,"name":"Shirts Land","color":"red","face":"right","rotation":0,"uncertain":""},"20":{"code":"20","x":26,"y":467,"name":"Tata Store","color":"red","face":"right","rotation":0,"uncertain":""},"21":{"code":"21","x":26,"y":423,"name":"Tata Store","color":"red","face":"right","rotation":0,"uncertain":""},"22":{"code":"22","x":26,"y":377,"name":"","color":"red","face":"right","rotation":0,"uncertain":"ES? Brand؛ الحرف الأخير غير واضح"},"23":{"code":"23","x":26,"y":332,"name":"Shine With Maya","color":"red","face":"right","rotation":0,"uncertain":""},"24":{"code":"24","x":26,"y":285,"name":"Dodo Designs","color":"red","face":"right","rotation":0,"uncertain":""},"25":{"code":"25","x":26,"y":238,"name":"Stock Market","color":"red","face":"right","rotation":0,"uncertain":""},"26":{"code":"26","x":26,"y":191,"name":"Rapunzel Wear","color":"red","face":"right","rotation":0,"uncertain":""},"27":{"code":"27","x":26,"y":144,"name":"Carpet House","color":"red","face":"right","rotation":0,"uncertain":""},"28":{"code":"28","x":102,"y":80,"name":"Carpet House","color":"red","face":"down","rotation":0,"uncertain":""},"29":{"code":"29","x":160,"y":80,"name":"Velvet","color":"red","face":"down","rotation":0,"uncertain":""},"30":{"code":"30","x":239,"y":80,"name":"ES Store","color":"red","face":"down","rotation":0,"uncertain":""},"31":{"code":"31","x":297,"y":80,"name":"Rose Langeries","color":"red","face":"down","rotation":0,"uncertain":""},"32":{"code":"32","x":374,"y":80,"name":"3A Store","color":"red","face":"down","rotation":0,"uncertain":""},"33":{"code":"33","x":435,"y":80,"name":"","color":"red","face":"down","rotation":0,"uncertain":"Abeer El… Beauty Bar؛ الاسم الأوسط يحتاج تأكيد"},"34":{"code":"34","x":631,"y":80,"name":"Shiny Lips","color":"red","face":"down","rotation":0,"uncertain":""},"35":{"code":"35","x":712,"y":80,"name":"Shawky Elite","color":"red","face":"down","rotation":0,"uncertain":""},"36":{"code":"36","x":777,"y":80,"name":"Handa Store","color":"red","face":"down","rotation":0,"uncertain":""},"37":{"code":"37","x":838,"y":80,"name":"Astra Labs","color":"red","face":"down","rotation":0,"uncertain":""},"38":{"code":"38","x":908,"y":80,"name":"الألماني","color":"red","face":"down","rotation":0,"uncertain":""},"39":{"code":"39","x":960,"y":80,"name":"الألماني","color":"red","face":"down","rotation":0,"uncertain":""},"40":{"code":"40","x":1020,"y":109,"name":"الألماني","color":"red","face":"left","rotation":0,"uncertain":""},"41":{"code":"41","x":1020,"y":148,"name":"Ziko Quesillo","color":"red","face":"left","rotation":0,"uncertain":""},"42":{"code":"42","x":1020,"y":186,"name":"CO & CO","color":"red","face":"left","rotation":0,"uncertain":""},"43":{"code":"43","x":1020,"y":226,"name":"Cotton Candy","color":"red","face":"left","rotation":0,"uncertain":""},"44":{"code":"44","x":1020,"y":266,"name":"Mini Sandwich","color":"red","face":"left","rotation":0,"uncertain":""},"45":{"code":"45","x":1020,"y":306,"name":"","color":"red","face":"left","rotation":0,"uncertain":"Ailio / Ailio؟"},"46":{"code":"46","x":1020,"y":343,"name":"Tomy Lounge","color":"red","face":"left","rotation":0,"uncertain":""},"47":{"code":"47","x":1020,"y":383,"name":"Bonita","color":"red","face":"left","rotation":0,"uncertain":""},"48":{"code":"48","x":1020,"y":425,"name":"Family Bakes & Tasty Bites","color":"red","face":"left","rotation":0,"uncertain":""},"49":{"code":"49","x":1020,"y":465,"name":"","color":"red","face":"left","rotation":0,"uncertain":"اسم عربي صغير غير مقروء"},"50":{"code":"50","x":1020,"y":505,"name":"Wonka","color":"red","face":"left","rotation":0,"uncertain":""},"51":{"code":"51","x":1020,"y":540,"name":"BBQ","color":"red","face":"left","rotation":0,"uncertain":""},"52":{"code":"52","x":1010,"y":592,"name":"","color":"red","face":"diag","rotation":-44,"uncertain":"الاسم أعلى الحافة مائل وغير واضح"},"53":{"code":"53","x":976,"y":624,"name":"Mera Piercing","color":"red","face":"diag","rotation":-44,"uncertain":""},"54":{"code":"54","x":941,"y":651,"name":"","color":"red","face":"diag","rotation":-44,"uncertain":"الاسم يحجبه السهم الأحمر؛ رقم 54 مؤكد"},"55":{"code":"55","x":871,"y":491,"name":"Pretty You","color":"red","face":"down","rotation":0,"uncertain":""},"56":{"code":"56","x":831,"y":491,"name":"","color":"red","face":"down","rotation":0,"uncertain":"الاسم يحجبه السهم الأحمر"},"57":{"code":"57","x":787,"y":491,"name":"Double H","color":"red","face":"down","rotation":0,"uncertain":""},"58":{"code":"58","x":742,"y":491,"name":"Jood hijab Kuwait","color":"red","face":"down","rotation":0,"uncertain":""},"59":{"code":"59","x":697,"y":491,"name":"DR X","color":"red","face":"down","rotation":0,"uncertain":""},"60":{"code":"60","x":653,"y":491,"name":"Jewels of Joy","color":"red","face":"down","rotation":0,"uncertain":""},"61":{"code":"61","x":611,"y":491,"name":"Kado Store","color":"red","face":"down","rotation":0,"uncertain":""},"62":{"code":"62","x":871,"y":460,"name":"Elshenawy Scarf Store","color":"red","face":"up","rotation":0,"uncertain":""},"63":{"code":"63","x":831,"y":460,"name":"Elshenawy Scarf Store","color":"red","face":"up","rotation":0,"uncertain":""},"64":{"code":"64","x":787,"y":460,"name":"3A Store","color":"red","face":"up","rotation":0,"uncertain":""},"65":{"code":"65","x":742,"y":460,"name":"O.N Brands","color":"red","face":"up","rotation":0,"uncertain":""},"66":{"code":"66","x":697,"y":460,"name":"Glazed","color":"red","face":"up","rotation":0,"uncertain":""},"67":{"code":"67","x":653,"y":460,"name":"Brand Store","color":"red","face":"up","rotation":0,"uncertain":""},"68":{"code":"68","x":611,"y":460,"name":"Cosmetics Bar","color":"red","face":"up","rotation":0,"uncertain":""},"69":{"code":"69","x":870,"y":347,"name":"Meem Boutique","color":"green","face":"up","rotation":0,"uncertain":""},"70":{"code":"70","x":830,"y":347,"name":"عيادات البركة التخصصية / EG Accessories","color":"green","face":"up","rotation":0,"uncertain":""},"71":{"code":"71","x":786,"y":347,"name":"Beauty Home / Latoya","color":"green","face":"up","rotation":0,"uncertain":""},"72":{"code":"72","x":742,"y":347,"name":"Wonder Kids / Avon","color":"green","face":"up","rotation":0,"uncertain":"الحروف الأخيرة بعد Avon غير واضحة"},"73":{"code":"73","x":699,"y":347,"name":"Enora / Mika Hijab Kuwait","color":"green","face":"up","rotation":0,"uncertain":""},"74":{"code":"74","x":657,"y":347,"name":"Pink & Rose","color":"green","face":"up","rotation":0,"uncertain":"الاسم العلوي Nour… غير واضح"},"75":{"code":"75","x":618,"y":347,"name":"","color":"green","face":"up","rotation":0,"uncertain":"الاسمين في الأعلى والأسفل ينتهيان Shein؛ البداية غير مؤكدة"},"76":{"code":"76","x":871,"y":231,"name":"جاليري أنتيكا","color":"red","face":"down","rotation":0,"uncertain":""},"77":{"code":"77","x":827,"y":231,"name":"TREND Store","color":"red","face":"down","rotation":0,"uncertain":""},"78":{"code":"78","x":783,"y":231,"name":"Perte","color":"red","face":"down","rotation":0,"uncertain":""},"79":{"code":"79","x":741,"y":231,"name":"SA STRONG","color":"red","face":"down","rotation":0,"uncertain":""},"80":{"code":"80","x":699,"y":231,"name":"Ola Store","color":"red","face":"down","rotation":0,"uncertain":""},"81":{"code":"81","x":655,"y":231,"name":"Nour Pharmacies","color":"red","face":"down","rotation":0,"uncertain":""},"82":{"code":"82","x":609,"y":231,"name":"Mondial Home","color":"red","face":"down","rotation":0,"uncertain":""},"83":{"code":"83","x":871,"y":200,"name":"SOLIMOUR","color":"red","face":"up","rotation":0,"uncertain":""},"84":{"code":"84","x":827,"y":200,"name":"Pink Shop","color":"red","face":"up","rotation":0,"uncertain":""},"85":{"code":"85","x":783,"y":200,"name":"","color":"red","face":"up","rotation":0,"uncertain":"Ay… Care؛ الاسم الأول غير واضح"},"86":{"code":"86","x":741,"y":200,"name":"Glowyy","color":"red","face":"up","rotation":0,"uncertain":""},"87":{"code":"87","x":699,"y":200,"name":"Nature Alley","color":"red","face":"up","rotation":0,"uncertain":""},"88":{"code":"88","x":655,"y":200,"name":"FK Accessories","color":"red","face":"up","rotation":0,"uncertain":""},"89":{"code":"89","x":609,"y":200,"name":"Luna Cosmetics","color":"red","face":"up","rotation":0,"uncertain":""},"90":{"code":"90","x":453,"y":198,"name":"Rahma Hijabi","color":"red","face":"up","rotation":0,"uncertain":""},"91":{"code":"91","x":410,"y":198,"name":"Dodeka","color":"red","face":"up","rotation":0,"uncertain":""},"92":{"code":"92","x":368,"y":198,"name":"Leena Kids Store","color":"red","face":"up","rotation":0,"uncertain":""},"93":{"code":"93","x":324,"y":198,"name":"","color":"red","face":"up","rotation":0,"uncertain":"Roh… Salem؛ الاسم الأول غير واضح"},"94":{"code":"94","x":280,"y":198,"name":"Mony Store","color":"red","face":"up","rotation":0,"uncertain":""},"95":{"code":"95","x":238,"y":198,"name":"","color":"red","face":"up","rotation":0,"uncertain":"اسم عربي غير واضح"},"96":{"code":"96","x":195,"y":198,"name":"Cats","color":"red","face":"up","rotation":0,"uncertain":""},"97":{"code":"97","x":453,"y":228,"name":"Azza for Accessories","color":"red","face":"down","rotation":0,"uncertain":""},"98":{"code":"98","x":410,"y":228,"name":"Enjy Glam","color":"red","face":"down","rotation":0,"uncertain":""},"99":{"code":"99","x":368,"y":228,"name":"Enjy Glam","color":"red","face":"down","rotation":0,"uncertain":""},"100":{"code":"100","x":324,"y":228,"name":"NoNo’s Bag","color":"red","face":"down","rotation":0,"uncertain":""},"101":{"code":"101","x":280,"y":228,"name":"My Way","color":"red","face":"down","rotation":0,"uncertain":""},"102":{"code":"102","x":238,"y":228,"name":"Salma’s Dokkan","color":"red","face":"down","rotation":0,"uncertain":""},"103":{"code":"103","x":195,"y":228,"name":"Morana Secret","color":"red","face":"down","rotation":0,"uncertain":""},"104":{"code":"104","x":464,"y":344,"name":"Galaxy Store","color":"green","face":"up","rotation":0,"uncertain":""},"105":{"code":"105","x":424,"y":344,"name":"Sara Zaki Store / Cute Corner","color":"green","face":"up","rotation":0,"uncertain":""},"106":{"code":"106","x":387,"y":344,"name":"Lino Kids / Dodo Store","color":"green","face":"up","rotation":0,"uncertain":""},"107":{"code":"107","x":347,"y":344,"name":"Carematic / Noor Concrete","color":"green","face":"up","rotation":0,"uncertain":""},"108":{"code":"108","x":308,"y":344,"name":"Lolo Chanell / Sarsora Store","color":"green","face":"up","rotation":0,"uncertain":""},"109":{"code":"109","x":263,"y":344,"name":"Banda Kids","color":"green","face":"up","rotation":0,"uncertain":"الاسم السفلي غير واضح"},"110":{"code":"110","x":225,"y":344,"name":"Rosa Bella / Double R","color":"green","face":"up","rotation":0,"uncertain":""},"111":{"code":"111","x":188,"y":344,"name":"Yooka","color":"green","face":"up","rotation":0,"uncertain":""},"112":{"code":"112","x":455,"y":461,"name":"","color":"red","face":"up","rotation":0,"uncertain":"Aya …؛ باقي الاسم غير واضح"},"113":{"code":"113","x":410,"y":461,"name":"Essie","color":"red","face":"up","rotation":0,"uncertain":""},"114":{"code":"114","x":367,"y":461,"name":"Be Happy","color":"red","face":"up","rotation":0,"uncertain":""},"115":{"code":"115","x":322,"y":461,"name":"Rosy Lips","color":"red","face":"up","rotation":0,"uncertain":""},"116":{"code":"116","x":280,"y":461,"name":"Dermanova","color":"red","face":"up","rotation":0,"uncertain":""},"117":{"code":"117","x":237,"y":461,"name":"Tag Store","color":"red","face":"up","rotation":0,"uncertain":""},"118":{"code":"118","x":190,"y":461,"name":"RENO’S","color":"red","face":"up","rotation":0,"uncertain":""},"119":{"code":"119","x":455,"y":491,"name":"Yashmak","color":"red","face":"down","rotation":0,"uncertain":""},"120":{"code":"120","x":410,"y":491,"name":"Yashmak","color":"red","face":"down","rotation":0,"uncertain":""},"121":{"code":"121","x":367,"y":491,"name":"Yashmak","color":"red","face":"down","rotation":0,"uncertain":""},"122":{"code":"122","x":322,"y":491,"name":"Roon Store","color":"red","face":"down","rotation":0,"uncertain":""},"123":{"code":"123","x":280,"y":491,"name":"FLORA","color":"red","face":"down","rotation":0,"uncertain":""},"124":{"code":"124","x":237,"y":491,"name":"Salma Shaker Store","color":"red","face":"down","rotation":0,"uncertain":""},"125":{"code":"125","x":190,"y":491,"name":"NUTS","color":"red","face":"down","rotation":0,"uncertain":""}};
+const normalize=s=>String(s??'').toLowerCase().replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/[أإآ]/g,'ا').replace(/[\u064b-\u065f]/g,'').replace(/[^a-z0-9\u0600-\u06ff★]+/g,'');
 const allBooths=new Map();
-let destination, chosen, code='B07';
-for(let area=0;area<6;area++){
- const zx=34+(area%2)*153.5, zy=20+Math.floor(area/2)*(54.6666667+7), mid=zy+54.6666667*.55;
- const block=S('g',{class:'district tone'+area});
- block.append(S('rect',{class:'block',x:sx(zx),y:sy(zy),width:196,height:116,rx:8}),S('text',{class:'zoneName',x:sx(zx)+8,y:sy(zy)+14},'Zone '+'ABCDEF'[area]));
- for(let j=0;j<20;j++){
-  const x=sx(zx+8+(j%10)*11.95), y=sy(j<10?mid-14:mid+4), key=boothCode(area,j);
-  const g=S('g',{class:'hut','data-booth':key});
-  allBooths.set(key,{area,cx:x+7.5,y,aisle:sy(mid),upper:j<10});
-  g.append(S('rect',{x,y:y+4,width:15,height:17,rx:2,class:'house'}),S('path',{d:'M'+(x-1)+' '+(y+5)+'l8.5 -7 8.5 7z',class:'roof'}),S('text',{class:'booth-code',x:x+7.5,y:y+16,textLength:12.2,lengthAdjust:'spacingAndGlyphs'},key));
-  block.append(g);
- }
- $('#stalls').append(block);
+let destination, chosen, code='';
+const W=10,H=10;
+const routeGuide=$('#landmarks');
+function landmark(x,y,w,h,label,stroke='#e4bd80'){
+ const g=S('g');g.append(S('rect',{x:X(x-w/2),y:Y(y-h/2),width:w*464/1080,height:h*464/1080,rx:3,fill:'#392631',stroke,'stroke-width':.8}),S('text',{x:X(x),y:Y(y)+2.4,class:'landmark'},label));routeGuide.append(g);
 }
+// Actual visible landmarks, no invented additional gates.
+landmark(534,103,106,58,'STAGE');
+landmark(308,690,135,36,'KIDS AREA');
+landmark(1000,683,137,39,'PHOTO CORNER');
+landmark(825,622,157,41,'GATE','#8cc898');
+landmark(820,697,128,29,'ENTRANCE');
+routeGuide.append(S('text',{x:X(1050),y:Y(328),class:'landmark',transform:'rotate(90 '+X(1050)+' '+Y(328)+')'},'FOOD COURT'));
+routeGuide.append(S('text',{x:X(531),y:Y(366),class:'landmark',transform:'rotate(90 '+X(531)+' '+Y(366)+')',style:'font-size:9.5px;letter-spacing:1.7px'},'SAMEHA’S MART'));
+const block=S('g',{class:'district'});
+for(const item of Object.values(boothData)){
+ const cx=X(item.x),cy=Y(item.y),x=cx-W/2,y=cy-H/2;
+ const g=S('g',{class:'hut'+(item.color==='green'?' real-green':''),'data-booth':item.code,tabindex:'0',role:'button','aria-label':(item.name?item.name+' · ':'باكية ')+item.code+(item.uncertain?' — اسم يحتاج تأكيد':'')});
+ if(item.rotation)g.setAttribute('transform','rotate('+item.rotation+' '+cx+' '+cy+')');
+ g.append(S('title',{},(item.name?item.name+' · ':'باكية ')+item.code+(item.uncertain?' — الاسم يحتاج تأكيد':'')),S('rect',{x,y,width:W,height:H,rx:1.2,class:'house',stroke:'#edc08f','stroke-width':.45}),S('path',{d:'M'+(x-.6)+' '+(y+.8)+'l'+(W/2+.6)+' -3 '+(W/2+.6)+' 3z',class:'roof'}),S('text',{class:'booth-code',x:cx,y:cy+2.1},item.code));
+ allBooths.set(item.code,{...item,cx,cy,svgY:y});
+ g.addEventListener('click',()=>choose(item));
+ g.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();choose(item);}});
+ block.append(g);
+}
+$('#stalls').append(block);
 const alphaChecks=new Map();
 function hasShapedAlpha(source){
  if(!alphaChecks.has(source))alphaChecks.set(source,new Promise(resolve=>{
@@ -164,40 +165,37 @@ function hasShapedAlpha(source){
 }
 function choose(s){
  const d=allBooths.get(s.code);if(!d)return;
- destination=d;chosen=s;code=s.code;
- $('#destination').textContent=(s.name?s.name+' · ':'')+code;
+ destination=d;chosen={...d,...s};code=s.code;
+ $('#destination').textContent=(s.name?s.name+' · ':'باكية ')+code+(d.uncertain?' · الاسم يحتاج تأكيد':'');
  const parent=$('#target');
- const frame=S('rect',{class:'target-frame',x:d.cx-7.5,y:d.y+4,width:15,height:17,rx:2});
- const label=S('text',{class:'booth-code',x:d.cx,y:d.y+16,textLength:12.2,lengthAdjust:'spacingAndGlyphs'},code);
+ const frame=S('rect',{class:'target-frame',x:d.cx-W/2-1,y:d.cy-H/2-1,width:W+2,height:H+2,rx:2});
+ const label=S('text',{class:'booth-code',x:d.cx,y:d.cy+2.2},code);
+ // Original target pulse, arrival and replay effects preserved.
  const medal=S('g',{class:'seller-medal'});
  if(s.logo){
-  const position={href:s.logo,x:d.cx-21,y:d.y-31,width:42,height:32,preserveAspectRatio:'xMidYMax meet'};
+  const position={href:s.logo,x:d.cx-21,y:d.svgY-32,width:42,height:32,preserveAspectRatio:'xMidYMax meet'};
   const image=S('image',{...position,class:'seller-logo'});
-  const fallback=S('text',{class:'medal-caption',x:d.cx,y:d.y-5,'text-anchor':'middle'},code);
+  const fallback=S('text',{class:'medal-caption',x:d.cx,y:d.svgY-5,'text-anchor':'middle'},code);
   image.addEventListener('error',()=>{image.remove();medal.append(fallback);},{once:true});
   medal.append(image);
-  hasShapedAlpha(s.logo).then(shaped=>{
-   if(shaped&&image.parentNode===medal)medal.prepend(S('image',{...position,class:'radar-ring','aria-hidden':'true'}),S('image',{...position,class:'radar-ring second','aria-hidden':'true'}));
-  });
+  hasShapedAlpha(s.logo).then(shaped=>{if(shaped&&image.parentNode===medal)medal.prepend(S('image',{...position,class:'radar-ring','aria-hidden':'true'}),S('image',{...position,class:'radar-ring second','aria-hidden':'true'}));});
  }
  parent.classList.remove('arrived');parent.replaceChildren(frame,label,medal);
- if(gate>=0)select(gate,route);else $('#desc').textContent="دوس على بوابة القريبه منك و طريقك للبائع .";
+ if(gate>=0)select(gate,route);else $('#desc').textContent="دوس على المدخل الموجود بالخريطة عشان تشوف المسار.";
 }
 const search=$('#seller-search'), results=$('#seller-results');
-const boothSellers=[...allBooths.keys()].map(code=>({code,name:''}));
+const boothSellers=Object.values(boothData);
 function searchMatches(value){
- const q=normalize(value);
- if(!q)return [];
- const source=[mooteva,...sampleSellers,...boothSellers.filter(b=>b.code!=='B07'&&!sampleSellers.some(s=>s.code===b.code))];
- return source.filter(s=>normalize(s.code).includes(q)||normalize(s.name).includes(q)||(s===mooteva&&'موتيفا'.includes(q)))
- .sort((a,b)=>Number(normalize(b.code)===q)-Number(normalize(a.code)===q)).slice(0,8);
+ const q=normalize(value);if(!q)return [];
+ return boothSellers.filter(s=>normalize(s.code).includes(q)||normalize(s.name).includes(q))
+ .sort((a,b)=>Number(normalize(b.code)===q)-Number(normalize(a.code)===q)).slice(0,16);
 }
 function showResults(){
  const matches=searchMatches(search.value);
  results.replaceChildren();results.hidden=!normalize(search.value);
  for(const item of matches){
   const li=document.createElement('li'),button=document.createElement('button');
-  button.type='button';button.textContent=(item.name?item.name+' · ': 'باكية ')+item.code;
+  button.type='button';button.textContent=(item.name?item.name+' · ': 'باكية ')+item.code+(item.uncertain?' · الاسم يحتاج تأكيد':'');
   button.onclick=()=>{choose(item);search.value='';results.hidden=true;search.blur();};
   li.append(button);results.append(li);
  }
@@ -206,18 +204,21 @@ function showResults(){
 }
 search.addEventListener('input',showResults);
 $('#seller-find').addEventListener('submit',e=>{e.preventDefault();const list=showResults();if(list.length===1){choose(list[0]);search.value='';results.hidden=true;search.blur();}});
-function routePoints(i, variant){
- if(!destination)return i===3&&variant===1?alternate4:paths[i];
- const d=destination;
- const end=d.upper?d.y+22:d.y+2;
- const near=d.area%2?491:73;
- const start=starts[i];
- const lead=variant&&i===3?[[73,250],[73,69],[273,69],[273,d.aisle]]:
-   i===0||i===2?[[273,d.aisle]]:
-   i===1?[[491,250],[491,d.aisle]]:
-   d.area%2?[[273,250],[273,d.aisle]]:
-   [[near,250],[near,d.aisle]];
- return [start,...lead,[d.cx,d.aisle],[d.cx,end]].filter((p,j,a)=>!j||p[0]!==a[j-1][0]||p[1]!==a[j-1][1]);
+function routePoints(i,variant){
+ if(!destination)return [];
+ const d=destination,p=[ [821,656],[821,586] ];
+ const n=d.code==='★'?0:Number(d.code);
+ // Schematic aisle routes follow clear corridors in the supplied top-down plan, not surveyed distances.
+ if(n<=17){p.push([d.x,586],[d.x,d.y-16]);}
+ else if(n<=27){p.push([110,586],[110,d.y],[d.x+16,d.y]);}
+ else if(n<=39){const left=d.x<534;p.push([left?130:930,586],[left?130:930,127],[d.x,127],[d.x,d.y+16]);}
+ else if(n<=51){p.push([944,586],[944,d.y],[d.x-16,d.y]);}
+ else if(n<=54){p.push([914,586],[d.x-19,d.y-16]);}
+ else {
+  const aisle=d.face==='down'?d.y+29:d.y-29;
+  p.push([534,586],[534,aisle],[d.x,aisle],[d.x,d.face==='down'?d.y+16:d.y-16]);
+ }
+ return p.map(([x,y])=>[X(x),Y(y)]).filter((p,j,a)=>!j||p[0]!==a[j-1][0]||p[1]!==a[j-1][1]);
 }
 let gate=-1, req=0, route=0;
 function roundedPath(points){
@@ -238,9 +239,9 @@ function select(i, variant=0){
  const points=routePoints(i,variant), guide=$('#guide'), arrow=$('#arrow'), target=$('#target');
  $$('[data-gate]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
  $$('.gate').forEach((m,j)=>{m.classList.toggle('selected',i===j);m.setAttribute('aria-pressed',String(i===j));});
- $('#routeChoices').hidden=i!==3;
+ $('#routeChoices').hidden=true;
  $$('[data-route]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===3&&j===route)));
- $('#desc').textContent=gateNames[i]+' ← '+code+' · تابع السهم المنوّر.';
+ $('#desc').textContent=gateNames[i]+' ← '+code+' · تابع السهم المنوّر (مسار تقريبي).';
  $('#replay').disabled=false;target.classList.remove('arrived');
  guide.setAttribute('d',roundedPath(points));
  const length=guide.getTotalLength(),dots=$('#dots');
@@ -258,14 +259,14 @@ function select(i, variant=0){
   arrow.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+(180/Math.PI*Math.atan2(b.y-a.y,b.x-a.x))+')');
   while(lit<samples.length&&samples[lit][0]<=dist)samples[lit++][1].setAttribute('opacity',1);
   if(t<1)req=requestAnimationFrame(draw);else{
-   arrow.setAttribute('hidden','');target.classList.add('arrived');$('#desc').textContent='وصلت إلى '+(chosen.name?chosen.name+' · ':'')+code+'.';
+   arrow.setAttribute('hidden','');target.classList.add('arrived');$('#desc').textContent='وصلت إلى باكية '+code+(chosen.name?' · '+chosen.name:'')+'.';
   }
  }
  draw(performance.now());
 }
 starts.forEach(([x,y],i)=>{
  const g=S('g',{class:'gate','data-marker':i,transform:'translate('+x+' '+y+')',tabindex:'0',role:'button','aria-label':gateNames[i],'aria-pressed':'false'});
- g.append(S('circle',{r:27,class:'gate-hit'}),S('circle',{r:22,class:'gate-glow'}),S('path',{d:'M-14 15V-3a14 14 0 0 1 28 0v18z',class:'arch'}),S('text',{'text-anchor':'middle',y:9},'١٢٣٤'[i]));
+ g.append(S('circle',{r:27,class:'gate-hit'}),S('circle',{r:22,class:'gate-glow'}),S('path',{d:'M-14 15V-3a14 14 0 0 1 28 0v18z',class:'arch'}),S('text',{'text-anchor':'middle',y:9},'↟'));
  let down, lastTap=0;
  g.addEventListener('pointerdown',e=>{down=[e.pointerId,e.clientX,e.clientY];});
  g.addEventListener('pointerup',e=>{if(down&&e.pointerId===down[0]&&Math.hypot(e.clientX-down[1],e.clientY-down[2])<9&&performance.now()>=ignoreClickUntil&&!lastGesture){lastTap=performance.now();select(i);}down=null;});
@@ -278,7 +279,13 @@ $$('[data-gate]').forEach(b=>b.onclick=()=>select(Number(b.dataset.gate)));
 $('#replay').onclick=()=>{if(gate>=0)select(gate,route);};
 $$('[data-route]').forEach(b=>b.onclick=()=>select(3,Number(b.dataset.route)));
 const requested=params.get('stand'), sampleId=params.get('sample');
-choose(sampleSellers.find(s=>s.code===requested&&s.sampleId===sampleId)||
- (requested==='B07'||!allBooths.has(requested)?mooteva:sampleSellers.find(s=>s.code===requested)||{code:requested,name:''}));
-
+if(sampleId==='12'){
+ // Wonka is the only legacy sample whose brand is verified on this map.
+ choose({...boothData['50'],logo:'./sellers-polish/logo-samples/12.webp'});
+}else if(allBooths.has(requested)){choose(boothData[requested]);}
+else if(requested){
+ // Old sample A01–F20 codes have no real mapping; do not assert fake booth assignments.
+ $('#destination').textContent='اختار البائع أو رقم الباكية الحقيقي';
+ $('#desc').textContent='العينة القديمة لا تحمل رقمًا موثوقًا في الخريطة الفعلية. ابحث بالاسم أو الرقم.';
+}
 </script>

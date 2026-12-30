@@ -119,7 +119,7 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
 #intro #intro-sound-retry[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){#intro #press[data-armed=yes] .sameha-entry-pill::before{animation:none;left:55%}}
 </style><style id="sameha-locked-game-buttons">
-/* Three inert game placeholders fill the existing reserved space below Gift Wheel. */
+/* The live Lilia game uses the reserved space below Gift Wheel. */
 #main.winter-main .es-stack .sameha-locked-games{
  position:absolute;inset-block-start:301px;left:50%;translate:-50% 0;
  width:min(133%,calc(min(100vw,430px) - 36px));display:grid;gap:17px;
@@ -210,8 +210,6 @@ html:has(#main[data-uncovering]){scrollbar-gutter:stable}
  </a>
  <div class="sameha-locked-games" role="group" aria-label="الألعاب">
    <a id="lilia-adventures" class="sameha-locked-game sameha-locked-lilia" href="./lilia/" aria-label="العب مغامرات ليليا | Lilia’s Adventures"><span class="lilia-hover-art" aria-hidden="true"><img class="lilia-hover-panel" src="./lilia-editor-v3-panel.svg" width="354" height="187" alt="" loading="lazy" decoding="async"><img class="lilia-hover-character" src="./lilia-editor-v3-character.svg" width="354" height="187" alt="" loading="lazy" decoding="async"><img class="lilia-hover-foreground" src="./lilia-editor-v3-foreground.svg" width="354" height="187" alt="" loading="lazy" decoding="async"></span></a>
-   <button class="sameha-locked-game" type="button" disabled><span dir="ltr" lang="en">Christmas Tree Jump</span></button>
-   <button class="sameha-locked-game" type="button" disabled><span>السحب</span></button>
  </div>
 </section>
 <nav class="es-social" aria-label="روابط سميحة"><h2 lang="en" dir="ltr">Follow Sameha’s Mart</h2><div id="es-social-links" class="es-social-links"></div></nav>
@@ -835,7 +833,7 @@ btn.onclick=()=>location.reload();window.addEventListener('resize',()=>{if(!stag
 <p class="map-key"><strong id="map-location"></strong><br><span id="map-directions"></span></p>
 <p class="map-footer">ده نموذج للتجربة، مش خريطة إرشاد للمكان. الأسماء والأرقام تجريبية لحد ما يتأكد التوزيع الفعلي.</p>
 </dialog>
-<script type="module" src="./sellers-polish/rail.mjs?v=dec12-rail-loop"></script><dialog id="sameha-lilia-dialog" aria-label="مغامرات ليليا"><iframe id="sameha-lilia-frame" title="لعبة مغامرات ليليا" allow="autoplay"></iframe><div id="sameha-lilia-black" aria-hidden="true"></div></dialog>
+<script type="module" src="./sellers-polish/rail.mjs?v=dec30-real-map"></script><dialog id="sameha-lilia-dialog" aria-label="مغامرات ليليا"><iframe id="sameha-lilia-frame" title="لعبة مغامرات ليليا" allow="autoplay"></iframe><div id="sameha-lilia-black" aria-hidden="true"></div></dialog>
 <script id="sameha-lilia-published">
 (()=>{
  const opener=document.getElementById('lilia-adventures'), dialog=document.getElementById('sameha-lilia-dialog'), frame=document.getElementById('sameha-lilia-frame');
