@@ -477,7 +477,7 @@ const currentCinematicMap=()=>{
  const url=new URL("../bazaar-map.html",import.meta.url);
  url.searchParams.set("stand",currentSeller.code);
  if(currentSeller.sampleId)url.searchParams.set("sample",String(currentSeller.sampleId));
- url.searchParams.set("v","dec30-real-map");
+ url.searchParams.set("v","dec30-tracker-v2");
  cinematicMapLink.href=url.href;
 };
 currentCinematicMap();
@@ -518,7 +518,7 @@ function openCinematicSellerMap(s){
  url.searchParams.set("stand",s.code);
  if(s.sampleId)url.searchParams.set("sample",String(s.sampleId));
  url.searchParams.set("embedded","1");
- url.searchParams.set("v","dec30-real-map");
+ url.searchParams.set("v","dec30-tracker-v2");
  sellerMapFrame.src=url.href;
  if(!sellerMapPreview.open)sellerMapPreview.showModal();
 }
